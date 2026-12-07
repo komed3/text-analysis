@@ -1,5 +1,5 @@
-import type { Segment } from '../types/segment.js';
-import type { Segmenter, SegmenterOptions } from '../types/segmenter.js';
+import type { Segment } from '../types/segment';
+import type { Segmenter, SegmenterOptions } from '../types/segmenter';
 
 
 export class IntlSegmenter implements Segmenter {
