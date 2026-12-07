@@ -30,4 +30,8 @@ export class IntlSegmenterCache {
   public static clear () : void {
     this.cache.clear();
   }
+
+  public static get size () : number {
+    return this.cache.size;
+  }
 }
