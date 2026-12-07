@@ -22,3 +22,11 @@ import { IntlSegmenterCache } from './segmenters/IntlSegmenterCache';
 
 
 export { IntlSegmenter, IntlSegmenterCache, Parser, segmenters };
+
+
+export const textAnalysis = Object.assign( {}, {
+  IntlSegmenter, IntlSegmenterCache, Parser, segmenters
+} );
+
+export default textAnalysis;
+
