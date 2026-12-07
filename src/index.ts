@@ -16,6 +16,9 @@ export type * from './types/segmenter';
 
 import { Parser } from './core/Parser';
 
+import segmenters from './segmenters';
 import { IntlSegmenter } from './segmenters/IntlSegmenter';
 import { IntlSegmenterCache } from './segmenters/IntlSegmenterCache';
-import segmenters from './segmenters';
+
+
+export { IntlSegmenter, IntlSegmenterCache, Parser, segmenters };
