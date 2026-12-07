@@ -1,5 +1,5 @@
-import type { Segment } from '../types/segment.js';
-import type { Segmenter } from '../types/segmenter.js';
+import type { Segment } from '../types/segment';
+import type { Segmenter } from '../types/segmenter';
 
 
 const SEP = /(?:\r\n|[\n\r\u2028\u2029])[^\S\r\n\u2028\u2029]*(?:(?:\r\n|[\n\r\u2028\u2029])[^\S\r\n\u2028\u2029]*)+/g;
