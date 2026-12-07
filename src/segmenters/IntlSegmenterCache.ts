@@ -5,7 +5,7 @@ export class IntlSegmenterCache {
   private static cache = new Map< string, Intl.Segmenter >();
   private static readonly limit = 100;
 
-  public static get ( locale : string | string[] | undefined, granularity : Granularity ) : Intl.Segmenter {
+  public static get ( locale: string | string[] | undefined, granularity: Granularity ) : Intl.Segmenter {
     const locales = Intl.getCanonicalLocales( locale ?? Intl.DateTimeFormat().resolvedOptions().locale );
     const key = `${ JSON.stringify( locales ) }:${ granularity }`, cached = this.cache.get( key );
 
