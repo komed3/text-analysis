@@ -9,3 +9,12 @@ await writeFile( 'dist/cjs/package.json', JSON.stringify( { type: 'commonjs' }, 
 
 await mkdir( 'dist/esm', { recursive: true } );
 await writeFile( 'dist/esm/package.json', JSON.stringify( { type: 'module' }, null, 2 ) );
+
+
+const { name, version } = JSON.parse( await readFile( 'package.json', 'utf8' ) );
+const copyright = ( await readFile( 'LICENSE', 'utf8' ) ).match( /^Copyright[^\r\n]*/m )?.[ 0 ];
+const commit = execFileSync( 'git', [ 'rev-parse', '--short', 'HEAD' ], { encoding: 'utf8' } ).trim();
+const preamble = `/*!\n * ${ name } v${ version }\n * ${ copyright }\n * Build: ${ commit }\n */\n\n`;
+
+const bundle = await readFile( 'dist/bundle.js', 'utf8' );
+await writeFile( 'dist/bundle.js', preamble + bundle );
