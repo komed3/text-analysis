@@ -12,3 +12,9 @@ export interface ParseResult {
   words: Segment[];
   sentences: Segment[];
 }
+
+export interface TextSegmenters {
+  grapheme: Segmenter;
+  word: Segmenter;
+  sentence: Segmenter;
+}
