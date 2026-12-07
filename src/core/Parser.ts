@@ -4,5 +4,9 @@ import segmenter from '../segmenters';
 
 export class TextParser {
   private readonly options: ParserOptions;
-  private readonly segmenters: TextSegmenters;
+  private readonly segmenters: Required< TextSegmenters >;
+
+  public constructor ( options: ParserOptions = {} ) {
+    this.options = options;
+  }
 }
