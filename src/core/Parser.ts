@@ -1,8 +1,8 @@
-import type { Segmenter } from '../types/segmenter';
-import type { ParserOptions, ParseResult } from '../types/parser';
-
-import { IntlSegmenter } from '../segmenters/IntlSegmenter';
 import { ParagraphSegmenter } from '../segmenters/ParagraphSegmenter';
+import { SentenceSegmenter } from '../segmenters/SentenceSegmenter';
+import { WordSegmenter } from '../segmenters/WordSegmenter';
+import type { ParseResult, ParserOptions } from '../types/parser';
+import type { Segmenter } from '../types/segmenter';
 
 
 export class TextParser {
@@ -14,8 +14,8 @@ export class TextParser {
   public constructor ( options: ParserOptions = {} ) {
     this.locale = options.locale;
     this.paragraphs = options.paragraphs ?? new ParagraphSegmenter();
-    this.sentences = options.sentences ?? new IntlSegmenter( 'sentence' );
-    this.words = options.words ?? new IntlSegmenter( 'word' );
+    this.sentences = options.sentences ?? new SentenceSegmenter;
+    this.words = options.words ?? new WordSegmenter;
   }
 
   public parse ( text : string ) : ParseResult {
