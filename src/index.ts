@@ -1,9 +1,0 @@
-/**
- * Text Analysis
- *
- * Library for text analysis, linguistic statistics and readability metrics.
- *
- * @author Paul Köhler (komed3)
- * @license MIT
- * @version 1.0.0
- */
