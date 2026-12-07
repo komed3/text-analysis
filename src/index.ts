@@ -7,3 +7,8 @@
  * @license MIT
  * @version 1.0.0
  */
+
+
+export type * from './types/parser';
+export type * from './types/segment';
+export type * from './types/segmenter';
