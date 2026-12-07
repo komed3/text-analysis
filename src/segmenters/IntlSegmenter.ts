@@ -4,9 +4,21 @@ import { IntlSegmenterCache } from './IntlSegmenterCache';
 
 
 export class IntlSegmenter implements Segmenter {
-  private granularity: Granularity;
+  public constructor ( public readonly granularity : Granularity ) {}
 
-  public constructor ( granularity : Granularity ) {
-    this.granularity = granularity;
+  public segment ( text : string, options?: SegmenterOptions ) : Segment[] {
+    const segmenter = IntlSegmenterCache.get( options?.locale, this.granularity );
+    const segments: Segment[] = [];
+
+    for ( const item of segmenter.segment( text ) ) {
+      segments.push( {
+        text: item.segment,
+        start: item.index,
+        end: item.index + item.segment.length,
+        ...( item.isWordLike === undefined ? {} : { isWordLike: item.isWordLike } )
+      } );
+    }
+
+    return segments;
   }
 }
