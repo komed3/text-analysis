@@ -4,9 +4,9 @@ import { IntlSegmenterCache } from './IntlSegmenterCache';
 
 
 export class IntlSegmenter implements Segmenter {
-  public constructor ( public readonly granularity : Granularity ) {}
+  public constructor ( public readonly granularity: Granularity ) {}
 
-  public segment ( text : string, options?: SegmenterOptions ) : Segment[] {
+  public segment ( text: string, options?: SegmenterOptions ) : Segment[] {
     const segmenter = IntlSegmenterCache.get( options?.locale, this.granularity );
     const segments: Segment[] = [];
 
