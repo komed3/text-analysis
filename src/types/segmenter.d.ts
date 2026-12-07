@@ -1,4 +1,4 @@
-import type { Segment } from './segment.js';
+import type { Segment } from './segment';
 
 
 export interface SegmenterOptions {

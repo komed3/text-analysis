@@ -1,5 +1,5 @@
-import type { Segment } from './segment.js';
-import type { Segmenter } from './segmenter.js';
+import type { Segment } from './segment';
+import type { Segmenter } from './segmenter';
 
 
 export interface ParserOptions {
