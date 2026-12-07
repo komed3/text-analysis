@@ -15,18 +15,18 @@ export type * from './types/segmenter';
 
 
 import { Parser } from './core/Parser';
+import { TextAnalyzer } from './core/TextAnalyzer';
 
 import segmenters from './segmenters';
 import { IntlSegmenter } from './segmenters/IntlSegmenter';
 import { IntlSegmenterCache } from './segmenters/IntlSegmenterCache';
 
 
-export { IntlSegmenter, IntlSegmenterCache, Parser, segmenters };
+export { IntlSegmenter, IntlSegmenterCache, Parser, segmenters, TextAnalyzer };
 
 
-export const textAnalysis = Object.assign( {}, {
+export const analyze = Object.assign( TextAnalyzer, {
   IntlSegmenter, IntlSegmenterCache, Parser, segmenters
 } );
 
-export default textAnalysis;
-
+export default analyze;
