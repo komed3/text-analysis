@@ -8,4 +8,16 @@ export class IntlSegmenter implements Segmenter {
   public constructor ( granularity : 'sentence' | 'word' ) {
     this.granularity = granularity;
   }
+
+  public segment ( text : string, options?: SegmenterOptions ) : Segment[] {
+    const segmenter = new Intl.Segmenter( options?.locale, { granularity: this.granularity } );
+    const segments: Segment[] = [];
+
+    for ( const item of segmenter.segment( text ) ) {
+      if ( this.granularity === 'word' && ! item.isWordLike ) continue;
+      segments.push( { text: item.segment, start: item.index, end: item.index + item.segment.length } );
+    }
+
+    return segments;
+  }
 }
