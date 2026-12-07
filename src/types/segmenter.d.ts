@@ -8,5 +8,5 @@ export interface SegmenterOptions {
 }
 
 export interface Segmenter {
-  segment ( text : string, options?: SegmenterOptions ) : Segment[];
+  segment ( text: string, options?: SegmenterOptions ) : Segment[];
 }
