@@ -7,5 +7,36 @@
     "name": "komed3 (Paul Köhler)",
     "email": "webmaster@komed3.de",
     "url": "https://komed3.de"
+  },
+  "homepage": "https://github.com/komed3/text-analysis",
+  "keywords": [
+    "text-analysis",
+    "text-statistics",
+    "text-processing",
+    "linguistics",
+    "readability",
+    "text-metrics",
+    "unicode",
+    "typescript",
+    "javascript"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/komed3/text-analysis.git"
+  },
+  "bugs": {
+    "url": "https://github.com/komed3/text-analysis/issues"
+  },
+  "funding": {
+    "type": "ko-fi",
+    "url": "https://ko-fi.com/komed3"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
