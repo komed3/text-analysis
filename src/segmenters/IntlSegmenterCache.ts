@@ -26,4 +26,8 @@ export class IntlSegmenterCache {
 
     return segmenter;
   }
+
+  public static clear () : void {
+    this.cache.clear();
+  }
 }
