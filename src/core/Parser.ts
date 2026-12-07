@@ -15,7 +15,7 @@ export class TextParser {
     };
   }
 
-  public parse ( text : string ) : ParseResult {
+  public parse ( text: string ) : ParseResult {
     const options = { locale: this.options.locale };
 
     return {
