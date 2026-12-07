@@ -2,7 +2,7 @@ import segmenter from '../segmenters';
 import type { ParseResult, ParserOptions, TextSegmenters } from '../types/parser';
 
 
-export class TextParser {
+export class Parser {
   private readonly segmenters: Required< TextSegmenters >;
 
   public constructor ( private readonly options: ParserOptions = {} ) {
