@@ -1,12 +1,12 @@
 import type { Segment } from '../types/segment';
-import type { ISegmenter } from '../types/segmenter';
+import type { ISegmenter, SegmenterOptions } from '../types/segmenter';
 
 
 const cache = new Map< string, Intl.Segmenter >();
 
 
 export class IntlSegmenter implements ISegmenter {
-  public constructor () {}
+  public constructor ( private readonly options: SegmenterOptions = {} ) {}
 
   public segment ( text: string ) : readonly Segment[] {
     return [];
