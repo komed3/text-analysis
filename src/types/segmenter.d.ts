@@ -10,4 +10,4 @@ export interface ISegmenter {
   segment ( text: string ) : readonly Segment[];
 }
 
-export type SegmenterCls = new () => ISegmenter;
+export type SegmenterCls = new ( options?: SegmenterOptions ) => ISegmenter;
