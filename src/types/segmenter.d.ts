@@ -6,6 +6,6 @@ export interface SegmenterOptions {
 }
 
 export interface ISegmenter {
-  readonly granularity: Intl.SegmenterOptions[ 'granularity' ];
+  readonly granularity?: Intl.SegmenterOptions[ 'granularity' ];
   segment ( text: string ) : readonly Segment[];
 }
