@@ -10,7 +10,7 @@ export class Parser {
 
   public constructor ( { segmenters, options }: ParserOptions = {} ) {
     this.segmenters = {
-      paragraphs: new ( segmenters?.graphemes ?? Paragraph )( options ),
+      paragraphs: new ( segmenters?.paragraphs ?? Paragraph )( options ),
       sentences: new ( segmenters?.sentences ?? Sentence )( options ),
       words: new ( segmenters?.words ?? Word )( options ),
       graphemes: new ( segmenters?.graphemes ?? Grapheme )( options )
