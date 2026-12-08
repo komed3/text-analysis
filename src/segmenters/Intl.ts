@@ -14,7 +14,7 @@ export class IntlSegmenter {
 
     for ( const item of this.segmenter.segment( text ) ) segments.push( {
       type: cb( item ), text: item.segment, start: item.index,
-      end: item.index + item.segment.length, wordLike: item.isWordLike
+      length: item.segment.length, wordLike: item.isWordLike
     } );
 
     return segments;
