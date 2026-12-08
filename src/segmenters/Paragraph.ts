@@ -11,12 +11,10 @@ export class Paragraph implements ISegmenter {
     let start = 0;
 
     const add = ( end: number ) => {
-      const value = text.slice( start, end ), trimmed = value.trim();
+      if ( end <= start ) return;
 
-      if ( trimmed ) segments.push( {
-        type: 'paragraph', text: trimmed, length: trimmed.length,
-        start: start + ( value.length - value.trimStart().length )
-      } );
+      const value = text.slice( start, end );
+      segments.push( { type: 'paragraph', text: value, start, length: value.length } );
     };
 
     for ( const match of text.matchAll( delimiter ) ) {
