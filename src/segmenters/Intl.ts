@@ -12,9 +12,10 @@ export class IntlSegmenter {
   public segment ( text: string, type: ( item: Intl.SegmentData ) => SegmentType ) : readonly Segment[] {
     const segments: Segment[] = [];
 
-    for ( const item of this.segmenter.segment( text ) ) {
-      segments.push( { type: type( item ), text: item.segment, start: item.index, end: item.index + item.segment.length } );
-    }
+    for ( const item of this.segmenter.segment( text ) ) segments.push( {
+      type: type( item ), text: item.segment, start: item.index,
+      end: item.index + item.segment.length, wordLike: item.isWordLike
+    } );
 
     return segments;
   }
