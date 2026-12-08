@@ -14,9 +14,9 @@ export class Tree {
       let parent = nodes[ 0 ];
 
       for ( const candidate of nodes ) {
-        const { node: current, depth } = candidate;
+        const { node: curr, depth } = candidate;
 
-        if ( depth > parent.depth && current.start <= s.start && current.start + current.length >= end )
+        if ( depth > parent.depth && curr.start <= s.start && curr.start + curr.length >= end )
           parent = candidate;
       }
 
