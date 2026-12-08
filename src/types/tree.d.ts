@@ -9,3 +9,7 @@ export interface TreeNode {
   readonly wordLike?: boolean;
   readonly children: readonly TreeNode[];
 }
+
+export interface MutableTreeNode extends Omit< TreeNode, 'children' > {
+  children: MutableTreeNode[];
+}
