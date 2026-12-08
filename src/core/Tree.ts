@@ -16,10 +16,8 @@ export class Tree {
       for ( const candidate of nodes ) {
         const { node, depth: level } = candidate;
 
-        if ( level > depth && node.start <= segment.start && node.start + node.length >= end ) {
-          parent = node;
-          depth = level;
-        }
+        if ( level > depth && node.start <= segment.start && node.start + node.length >= end )
+          parent = node, depth = level;
       }
 
       const node: MutableTreeNode = { ...segment, children: [] };
@@ -28,9 +26,7 @@ export class Tree {
       nodes.push( { node, depth: depth + 1 } );
     }
 
-    for ( const { node } of nodes )
-      node.children.sort( ( a, b ) => a.start - b.start );
-
+    for ( const { node } of nodes ) node.children.sort( ( a, b ) => a.start - b.start );
     this.root = root;
   }
 }
