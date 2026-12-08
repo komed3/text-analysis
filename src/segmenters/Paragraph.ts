@@ -10,6 +10,15 @@ export class Paragraph implements ISegmenter {
     const segments: Segment[] = [];
     let start = 0;
 
+    const add = ( end: number ) => {
+      const value = text.slice( start, end ), trimmed = value.trim();
+
+      if ( trimmed ) segments.push( {
+        type: 'paragraph', text: trimmed, length: trimmed.length,
+        start: start + ( value.length - value.trimStart().length )
+      } );
+    };
+
     return segments;
   }
 }
