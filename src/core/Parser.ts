@@ -8,14 +8,21 @@ import type { ParseResult, ParserOptions, ParserSegmenters } from '../types/pars
 export class Parser {
   private readonly segmenters: ParserSegmenters;
 
-  public constructor ( { locale, segmenters }: ParserOptions = {} ) {
+  public constructor ( { segmenters, options }: ParserOptions = {} ) {
     this.segmenters = {
-      paragraphs: new ( segmenters?.graphemes ?? Paragraph )(),
-      sentences: new ( segmenters?.sentences ?? Sentence )(),
-      words: new ( segmenters?.words ?? Word )(),
-      graphemes: new ( segmenters?.graphemes ?? Grapheme )()
+      paragraphs: new ( segmenters?.graphemes ?? Paragraph )( options ),
+      sentences: new ( segmenters?.sentences ?? Sentence )( options ),
+      words: new ( segmenters?.words ?? Word )( options ),
+      graphemes: new ( segmenters?.graphemes ?? Grapheme )( options )
     };
   }
 
-  public parse ( text: string ) : ParseResult {}
+  public parse ( text: string ) : ParseResult {
+    const { paragraphs, sentences, words, graphemes } = this.segmenters;
+
+    return {
+      text, paragraphs: paragraphs.segment( text ), sentences: sentences.segment( text ),
+      words: words.segment( text ), graphemes: graphemes.segment( text )
+    };
+  }
 }
