@@ -1,4 +1,4 @@
-import type { Segment } from '../types/segment';
+import type { Segment, SegmentType } from '../types/segment';
 import type { SegmenterOptions } from '../types/segmenter';
 
 
@@ -9,7 +9,7 @@ export class IntlSegmenter {
     this.segmenter = new Intl.Segmenter( options.locale, { granularity } );
   }
 
-  public segment ( text: string ) : readonly Segment[] {
+  public segment ( text: string, type: ( item: Intl.SegmentData ) => SegmentType ) : readonly Segment[] {
     return [];
   }
 }
