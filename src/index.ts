@@ -14,3 +14,13 @@ export type * from './types/segment';
 export type * from './types/segmenter';
 export type * from './types/tree';
 
+
+import { Parser } from './core/Parser';
+import { Grapheme } from './segmenters/Grapheme';
+import { IntlSegmenter } from './segmenters/Intl';
+import { Paragraph } from './segmenters/Paragraph';
+import { Sentence } from './segmenters/Sentence';
+import { Word } from './segmenters/Word';
+
+
+export { Grapheme, IntlSegmenter, Paragraph, Parser, Sentence, Word };
