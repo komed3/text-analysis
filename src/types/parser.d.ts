@@ -1,8 +1,11 @@
 import type { Segment } from './segment';
-import type { ISegmenter, Segmenter, SegmenterOptions } from './segmenter';
+import type { SegmenterLike, SegmenterOptions } from './segmenter';
 
 
-
+export interface ParserOptions {
+  segmenters?: { [ K in 'paragraphs' | 'sentences' | 'words' | 'graphemes' ]?: SegmenterLike };
+  options?: SegmenterOptions;
+}
 
 export interface ParseResult {
   readonly text: string;
