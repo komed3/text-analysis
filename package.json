@@ -61,7 +61,7 @@
     "build:dts": "tsc -p tsconfig.dts.json",
     "build:all": "npm run build:cjs && npm run build:esm && npm run build:dts",
     "format": "prettier --ignore-path \"\" --write \"./dist/**/*\" --log-level warn",
-    "bundle": "esbuild dist/esm/index.js --bundle --minify --legal-comments=none --format=iife --global-name=XXXX --outfile=dist/bundle.js",
+    "bundle": "esbuild dist/esm/index.js --bundle --minify --legal-comments=none --format=iife --global-name=textAnalyzer --outfile=dist/bundle.js",
     "build": "npm run clean && npm run build:all && npm run format && npm run bundle",
     "postbuild": "tsc-alias && node scripts/postbuild.mjs",
     "prepublishOnly": "npm run build",
