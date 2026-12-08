@@ -15,4 +15,21 @@ const surrogate = /^\p{Cs}+$/u;
 const unassigned = /^\p{Cn}+$/u;
 
 
-export const classifySegment = ( { segment, isWordLike }: Intl.SegmentData ) : SegmentType => {}
+export const classifySegment = ( { segment, isWordLike }: Intl.SegmentData ) : SegmentType => {
+  if ( isWordLike ) return number.test( segment ) ? 'number' : 'word';
+
+  if ( whitespace.test( segment ) ) return 'whitespace';
+  if ( emoji.test( segment ) ) return 'emoji';
+  if ( format.test( segment ) ) return 'format';
+  if ( control.test( segment ) ) return 'control';
+  if ( number.test( segment ) ) return 'number';
+  if ( punctuation.test( segment ) ) return 'punctuation';
+  if ( symbol.test( segment ) ) return 'symbol';
+  if ( word.test( segment ) ) return 'word';
+  if ( mark.test( segment ) ) return 'mark';
+  if ( privateUse.test( segment ) ) return 'private';
+  if ( surrogate.test( segment ) ) return 'surrogate';
+  if ( unassigned.test( segment ) ) return 'unassigned';
+
+  return 'other';
+}
