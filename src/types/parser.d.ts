@@ -1,5 +1,5 @@
 import type { Segment } from './segment';
-import type { ISegmenter, SegmenterCls } from './segmenter';
+import type { ISegmenter, SegmenterCls, SegmenterOptions } from './segmenter';
 
 
 export interface ParserSegmenters {
@@ -10,7 +10,7 @@ export interface ParserSegmenters {
 }
 
 export interface ParserOptions {
-  locale?: string | string[];
+  options?: SegmenterOptions;
   segmenters?: {
     paragraphs?: SegmenterCls;
     sentences?: SegmenterCls;
