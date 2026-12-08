@@ -17,8 +17,8 @@ export class IntlSegmenter implements ISegmenter {
     const segments: Segment[] = [];
 
     for ( const item of this.segmenter.segment( text ) ) segments.push( {
-      type: this.cb( item ), text: item.segment, start: item.index,
-      length: item.segment.length, wordLike: item.isWordLike
+      type: this.cb( item ), text: item.segment, start: item.index, length: item.segment.length,
+      ...( item.isWordLike !== undefined ? { wordLike: item.isWordLike } : {} )
     } );
 
     return segments;
