@@ -9,20 +9,27 @@ export class Tree {
     const root: MutableTreeNode = { type: 'text', text, start: 0, length: text.length, children: [] };
     const nodes: { node: MutableTreeNode; depth: number }[] = [ { node: root, depth: 0 } ];
 
-    for ( const segments of [ paragraphs, sentences, words, graphemes ] ) for ( const s of segments ) {
-      const node: MutableTreeNode = { ...s, children: [] }, end = s.start + s.length;
-      let parent = nodes[ 0 ];
+    for ( const segments of [ paragraphs, sentences, words, graphemes ] ) for ( const segment of segments ) {
+      const end = segment.start + segment.length;
+      let parent = root, depth = 0;
 
       for ( const candidate of nodes ) {
-        const { node: curr, depth } = candidate;
+        const { node, depth: level } = candidate;
 
-        if ( depth > parent.depth && curr.start <= s.start && curr.start + curr.length >= end )
-          parent = candidate;
+        if ( level > depth && node.start <= segment.start && node.start + node.length >= end ) {
+          parent = node;
+          depth = level;
+        }
       }
 
-      parent.node.children.push( node );
-      nodes.push( { node, depth: parent.depth + 1 } );
+      const node: MutableTreeNode = { ...segment, children: [] };
+
+      parent.children.push( node );
+      nodes.push( { node, depth: depth + 1 } );
     }
+
+    for ( const { node } of nodes )
+      node.children.sort( ( a, b ) => a.start - b.start );
 
     this.root = root;
   }
