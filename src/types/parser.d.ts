@@ -1,17 +1,22 @@
 import type { Segment } from './segment';
-import type { ISegmenter } from './segmenter';
+import type { ISegmenter, SegmenterCls } from './segmenter';
 
 
 export interface ParserSegmenters {
-  paragraphs?: ISegmenter;
-  sentences?: ISegmenter;
-  words?: ISegmenter;
-  graphemes?: ISegmenter;
+  paragraphs: ISegmenter;
+  sentences: ISegmenter;
+  words: ISegmenter;
+  graphemes: ISegmenter;
 }
 
 export interface ParserOptions {
   locale?: string | string[];
-  segmenters?: ParserSegmenters;
+  segmenters?: {
+    paragraphs?: SegmenterCls;
+    sentences?: SegmenterCls;
+    words?: SegmenterCls;
+    graphemes?: SegmenterCls;
+  };
 }
 
 export interface ParseResult {
