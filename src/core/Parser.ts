@@ -1,10 +1,13 @@
-import { Grapheme } from '../segmenters/Grapheme';
 import { Paragraph } from '../segmenters/Paragraph';
-import { Sentence } from '../segmenters/Sentence';
-import { Word } from '../segmenters/Word';
-import type { ParseResult, ParserOptions } from '../types/parser';
+import { resolveSegmenter } from '../segmenters/resolve';
+import type { ParserOptions } from '../types/parser';
+import type { ISegmenter } from '../types/segmenter';
 
 
 export class Parser {
-  
+  private readonly paragraphs: ISegmenter;
+
+  public constructor ( { segmenters, options }: ParserOptions = {} ) {
+    this.paragraphs = new ( resolveSegmenter( segmenters?.paragraphs ?? Paragraph ) )( options );
+  }
 }
