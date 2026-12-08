@@ -4,7 +4,7 @@ import { IntlSegmenter } from './Intl';
 
 
 export class Sentence extends IntlSegmenter implements ISegmenter {
-  protected getType () : SegmentType {
+  protected override getType () : SegmentType {
     return 'sentence';
   }
 
