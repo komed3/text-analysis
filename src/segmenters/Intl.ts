@@ -13,7 +13,7 @@ export class IntlSegmenter {
     const segments: Segment[] = [];
 
     for ( const item of this.segmenter.segment( text ) ) {
-      //
+      segments.push( { type: type( item ), text: item.segment, start: item.index, end: item.index + item.segment.length } );
     }
 
     return segments;
