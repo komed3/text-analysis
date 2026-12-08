@@ -1,12 +1,12 @@
 import type { Segment, SegmentType } from '../types/segment';
-import type { SegmenterOptions } from '../types/segmenter';
+import type { ISegmenter, SegmenterOptions } from '../types/segmenter';
 
 
-export class IntlSegmenter {
+export class IntlSegmenter implements ISegmenter {
   private readonly segmenter: Intl.Segmenter;
 
   public constructor (
-    granularity: Intl.SegmenterOptions[ 'granularity' ],
+    public readonly granularity: Intl.SegmenterOptions[ 'granularity' ],
     private readonly cb: ( item: Intl.SegmentData ) => SegmentType,
     { locale }: SegmenterOptions = {}
   ) {
