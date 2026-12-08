@@ -16,6 +16,7 @@ export type * from './types/tree';
 
 
 import { Parser } from './core/Parser';
+import { TextAnalyzer } from './core/TextAnalyzer';
 import { Grapheme } from './segmenters/Grapheme';
 import { IntlSegmenter } from './segmenters/Intl';
 import { Paragraph } from './segmenters/Paragraph';
@@ -23,4 +24,11 @@ import { Sentence } from './segmenters/Sentence';
 import { Word } from './segmenters/Word';
 
 
-export { Grapheme, IntlSegmenter, Paragraph, Parser, Sentence, Word };
+export { Grapheme, IntlSegmenter, Paragraph, Parser, Sentence, TextAnalyzer, Word };
+
+
+export const textAnalyzer = Object.assign( TextAnalyzer, {
+  Grapheme, IntlSegmenter, Paragraph, Parser, Sentence, Word
+} );
+
+export default textAnalyzer;
