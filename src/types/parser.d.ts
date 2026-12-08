@@ -2,12 +2,16 @@ import type { Segment } from './segment';
 import type { ISegmenter } from './segmenter';
 
 
-export interface ParserOptions {
-  locale?: string | string[];
+export interface ParserSegmenters {
   paragraphs?: ISegmenter;
   sentences?: ISegmenter;
   words?: ISegmenter;
   graphemes?: ISegmenter;
+}
+
+export interface ParserOptions {
+  locale?: string | string[];
+  segmenters?: ParserSegmenters;
 }
 
 export interface ParseResult {
