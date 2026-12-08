@@ -19,6 +19,12 @@ export class Paragraph implements ISegmenter {
       } );
     };
 
+    for ( const match of text.matchAll( delimiter ) ) {
+      add( match.index );
+      start = match.index + match[ 0 ].length;
+    }
+
+    add( text.length );
     return segments;
   }
 }
