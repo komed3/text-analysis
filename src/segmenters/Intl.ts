@@ -10,6 +10,12 @@ export class IntlSegmenter {
   }
 
   public segment ( text: string, type: ( item: Intl.SegmentData ) => SegmentType ) : readonly Segment[] {
-    return [];
+    const segments: Segment[] = [];
+
+    for ( const item of this.segmenter.segment( text ) ) {
+      //
+    }
+
+    return segments;
   }
 }
