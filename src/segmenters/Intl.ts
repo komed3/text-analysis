@@ -5,15 +5,19 @@ import type { SegmenterOptions } from '../types/segmenter';
 export class IntlSegmenter {
   private readonly segmenter: Intl.Segmenter;
 
-  public constructor ( granularity: Intl.SegmenterOptions[ 'granularity' ], { locale }: SegmenterOptions = {} ) {
+  public constructor (
+    granularity: Intl.SegmenterOptions[ 'granularity' ],
+    private readonly cb: ( item: Intl.SegmentData ) => SegmentType,
+    { locale }: SegmenterOptions = {}
+  ) {
     this.segmenter = new Intl.Segmenter( locale, { granularity } );
   }
 
-  public segment ( text: string, cb: ( item: Intl.SegmentData ) => SegmentType ) : readonly Segment[] {
+  public segment ( text: string ) : readonly Segment[] {
     const segments: Segment[] = [];
 
     for ( const item of this.segmenter.segment( text ) ) segments.push( {
-      type: cb( item ), text: item.segment, start: item.index,
+      type: this.cb( item ), text: item.segment, start: item.index,
       length: item.segment.length, wordLike: item.isWordLike
     } );
 
