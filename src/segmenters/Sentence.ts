@@ -3,5 +3,5 @@ import { IntlSegmenter } from './Intl';
 
 
 export class Sentence extends IntlSegmenter implements ISegmenter {
-  public constructor ( options?: SegmenterOptions ) { super() }
+  public constructor ( options?: SegmenterOptions ) { super( 'sentence', options ) }
 }
