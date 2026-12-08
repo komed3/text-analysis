@@ -3,7 +3,7 @@ import type { SegmenterLike, SegmenterOptions } from './segmenter';
 
 
 export interface ParserOptions {
-  segmenters?: { [ K in 'paragraphs' | 'sentences' | 'words' | 'graphemes' ]?: SegmenterLike };
+  segmenters?: { [ K in 'paragraph' | 'sentence' | 'word' | 'grapheme' ]?: SegmenterLike };
   options?: SegmenterOptions;
 }
 
