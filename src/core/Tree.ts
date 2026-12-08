@@ -23,5 +23,7 @@ export class Tree {
       parent.node.children.push( node );
       nodes.push( { node, depth: parent.depth + 1 } );
     }
+
+    this.root = root;
   }
 }
