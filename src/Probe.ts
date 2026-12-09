@@ -3,7 +3,7 @@ import { TextParser } from './parsing/TextParser';
 import { Tree } from './parsing/Tree';
 import { EnglishSyllabifier, resolveSyllabifier } from './syllables';
 import type { ParserResult } from './types/parser';
-import type { ProbeOptions } from './types/probe';
+import type { ProbeOptions, ProbeStats } from './types/probe';
 import type { SyllableIterator } from './types/syllables';
 import type { TreeNode } from './types/tree';
 
@@ -21,8 +21,11 @@ export class Probe {
     this.syllables = resolveSyllabifier( syllabifier ).each( this.result.words, syllables );
   }
 
-  public get stats () : TextMetrics {
-    return this.textMetrics ??= new TextMetrics( this.result );
+  public get stats () : ProbeStats {
+    return {
+      text: this.textMetrics ??= new TextMetrics( this.result ),
+      syllables: {}
+    };
   }
 }
 
