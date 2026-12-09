@@ -15,5 +15,6 @@ const onsets = [
 
 export class English implements ISyllabifier {
   public syllabify ( word: string ) : SyllabificationResult {
+    if ( ! word ) return createSyllabificationResult( word, [] );
   }
 }
