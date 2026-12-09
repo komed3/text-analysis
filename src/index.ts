@@ -19,18 +19,24 @@ import { Parser } from './core/Parser';
 import { TextAnalyzer } from './core/TextAnalyzer';
 import { Tree } from './core/Tree';
 
+import { classifySegment } from './segmenters/classify';
 import { Grapheme } from './segmenters/Grapheme';
 import { IntlSegmenter } from './segmenters/Intl';
 import { Paragraph } from './segmenters/Paragraph';
+import { resolveSegmenter } from './segmenters/resolve';
 import { Sentence } from './segmenters/Sentence';
 import { Word } from './segmenters/Word';
 
 
-export { Grapheme, IntlSegmenter, Paragraph, Parser, Sentence, TextAnalyzer, Tree, Word };
+export {
+  classifySegment, Grapheme, IntlSegmenter, Paragraph, Parser,
+  resolveSegmenter, Sentence, TextAnalyzer, Tree, Word
+};
 
 
 export const textAnalyzer = Object.assign( TextAnalyzer, {
-  Grapheme, IntlSegmenter, Paragraph, Parser, Sentence, Tree, Word
+  classifySegment, Grapheme, IntlSegmenter, Paragraph, Parser,
+  resolveSegmenter, Sentence, Tree, Word
 } );
 
 export default textAnalyzer;
