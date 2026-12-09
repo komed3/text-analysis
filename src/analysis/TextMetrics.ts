@@ -1,4 +1,4 @@
-import type { Stats } from '../types/analysis';
+import type { Metric } from '../types/analysis';
 import type { ParserResult } from '../types/parser';
 
 
@@ -17,15 +17,15 @@ export class TextMetrics {
   public readonly emoji: number;
   public readonly lineBreaks: number;
 
-  public readonly words: Stats;
-  public readonly sentences: Stats;
-  public readonly paragraphs: Stats;
+  public readonly words: Metric;
+  public readonly sentences: Metric;
+  public readonly paragraphs: Metric;
 
   public readonly shortestWord: string;
   public readonly longestWord: string;
   public readonly wordLengthDistribution: Readonly< Record< number, number > >;
 
-  private getStats ( values: readonly number[] ) : Stats {
+  private getStats ( values: readonly number[] ) : Metric {
     if ( ! values.length ) return { count: 0, total: 0, average: 0, median: 0, min: 0, max: 0 };
 
     const sorted = [ ...values ].sort( ( a, b ) => a - b ), count = sorted.length;

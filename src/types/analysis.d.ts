@@ -1,4 +1,4 @@
-export interface Stats {
+export interface Metric {
   readonly count: number;
   readonly total: number;
   readonly average: number;
