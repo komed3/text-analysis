@@ -13,3 +13,7 @@ export interface SyllabificationResult {
 export interface ISyllabifier {
   syllabify ( word: string ) : SyllabificationResult;
 }
+
+export type SyllabifierType = 'english' | 'german';
+export type Syllabifier = new () => ISyllabifier;
+export type SyllabifierLike = ISyllabifier | Syllabifier | SyllabifierType;
