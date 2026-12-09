@@ -22,5 +22,5 @@ export const resolveSegmenter = ( segmenter: SegmenterLike, options?: SegmenterO
   if ( segmenter === 'word' ) return new WordSegmenter( options );
   if ( segmenter === 'grapheme' ) return new GraphemeSegmenter( options );
 
-  throw new TypeError( `Invalid segmenter: ${ segmenter }` );
+  throw new TypeError( `Invalid segmenter: ${ JSON.stringify( segmenter ) }` );
 }
