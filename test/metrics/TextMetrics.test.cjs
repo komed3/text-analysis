@@ -82,4 +82,13 @@ test( 'TextMetrics', async t => {
     assert.equal( metrics.longestWord, 'three' );
     assert.deepEqual( metrics.wordLengthDistribution, { 3: 2, 5: 1 } );
   } );
+
+  await t.test( 'calculates sentence lengths in words', () => {
+    const metrics = analyze( 'One two. Three.' );
+
+    assert.equal( metrics.sentences, 2 );
+    assert.equal( metrics.averageSentenceLength, 1.5 );
+    assert.equal( metrics.shortestSentenceLength, 1 );
+    assert.equal( metrics.longestSentenceLength, 2 );
+  } );
 } );
