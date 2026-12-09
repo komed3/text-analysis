@@ -17,4 +17,6 @@ export const resolveSyllabifier = ( syllabifier: SyllabifierLike ) : ISyllabifie
   if ( typeof syllabifier === 'string' && syllabifier in factory ) return factory[ syllabifier ]();
   if ( typeof syllabifier === 'function' ) return new syllabifier();
   if ( typeof syllabifier === 'object' && 'syllabify' in syllabifier ) return syllabifier;
+
+  throw new TypeError( `Invalid syllabifier: ${ JSON.stringify( syllabifier ) }` );
 }
