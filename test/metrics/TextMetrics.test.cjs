@@ -66,4 +66,8 @@ test( 'TextMetrics', async t => {
     assert.equal( metrics.emoji, 1 );
     assert.equal( metrics.symbols, 0 );
   } );
+
+  await t.test( 'counts line breaks including CRLF as one', () => {
+    assert.equal( analyze( 'A\r\nB\nC\rD\u2028E\u2029' ).lineBreaks, 5 );
+  } );
 } );
