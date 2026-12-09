@@ -39,4 +39,18 @@ export class TextMetrics {
   public readonly medianParagraphLength: number;
   public readonly shortestParagraphLength: number;
   public readonly longestParagraphLength: number;
+
+  private getStats ( values: readonly number[] ) {
+    if ( ! values.length ) return { total: 0, average: 0, median: 0, min: 0, max: 0 };
+
+    const sorted = [ ...values ].sort( ( a, b ) => a - b );
+    const total = sorted.reduce( ( sum, value ) => sum + value, 0 );
+    const middle = Math.floor( sorted.length / 2 );
+
+    return {
+      total, average: total / sorted.length,
+      median: sorted.length % 2 ? sorted[ middle ] : ( sorted[ middle - 1 ] + sorted[ middle ] ) / 2,
+      min: sorted[ 0 ], max: sorted[ sorted.length - 1 ]
+    };
+  }
 }
