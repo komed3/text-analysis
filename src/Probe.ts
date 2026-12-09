@@ -1,3 +1,4 @@
+import { SyllableMetrics } from './analysis/SyllableMetrics';
 import { TextMetrics } from './analysis/TextMetrics';
 import { TextParser } from './parsing/TextParser';
 import { Tree } from './parsing/Tree';
@@ -14,6 +15,7 @@ export class Probe {
   public readonly syllables: SyllableIterator;
 
   private textMetrics?: TextMetrics;
+  private syllableMetrics?: SyllableMetrics;
 
   public constructor ( public readonly text: string, { parser, syllabifier = EnglishSyllabifier, syllables }: ProbeOptions = {} ) {
     this.result = new TextParser( parser ).parse( text );
@@ -24,7 +26,7 @@ export class Probe {
   public get stats () : ProbeStats {
     return {
       text: this.textMetrics ??= new TextMetrics( this.result ),
-      syllables: {}
+      syllables: this.syllableMetrics ??= new SyllableMetrics()
     };
   }
 }
