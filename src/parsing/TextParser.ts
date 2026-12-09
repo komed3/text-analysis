@@ -1,5 +1,5 @@
 import { resolveSegmenter } from '../segmentation';
-import { ParserOptions } from '../types/parser';
+import type { ParseResult, ParserOptions } from '../types/parser';
 import type { ISegmenter } from '../types/segments';
 
 
@@ -14,5 +14,15 @@ export class TextParser {
     this.sentence = resolveSegmenter( segmenters?.sentence ?? 'sentence', options );
     this.word = resolveSegmenter( segmenters?.word ?? 'word', options );
     this.grapheme = resolveSegmenter( segmenters?.grapheme ?? 'grapheme', options );
+  }
+
+  public parse ( text: string ) : ParseResult {
+    return {
+      text,
+      paragraphs: this.paragraph.segment( text ),
+      sentences: this.sentence.segment( text ),
+      words: this.word.segment( text ),
+      graphemes: this.grapheme.segment( text )
+    };
   }
 }
