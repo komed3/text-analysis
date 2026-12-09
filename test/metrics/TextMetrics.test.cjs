@@ -70,4 +70,16 @@ test( 'TextMetrics', async t => {
   await t.test( 'counts line breaks including CRLF as one', () => {
     assert.equal( analyze( 'A\r\nB\nC\rD\u2028E\u2029' ).lineBreaks, 5 );
   } );
+
+  await t.test( 'calculates word lengths in graphemes', () => {
+    const metrics = analyze( 'one two. three' );
+
+    assert.equal( metrics.words, 3 );
+    assert.equal( metrics.averageWordLength, 11 / 3 );
+    assert.equal( metrics.shortestWordLength, 3 );
+    assert.equal( metrics.longestWordLength, 5 );
+    assert.equal( metrics.shortestWord, 'one' );
+    assert.equal( metrics.longestWord, 'three' );
+    assert.deepEqual( metrics.wordLengthDistribution, { 3: 2, 5: 1 } );
+  } );
 } );
