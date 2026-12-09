@@ -97,5 +97,15 @@ export class TextMetrics implements TextMetricsResult {
 
       paragraphLengths.push( count );
     }
+
+    this.codeUnits = text.length;
+    this.characters = graphemes.length;
+    this.letters = letters;
+    this.numbers = numbers;
+    this.whitespace = whitespace;
+    this.punctuation = punctuation;
+    this.symbols = symbols;
+    this.emoji = emoji;
+    this.lineBreaks = text.match( lineBreak )?.length ?? 0;
   }
 }
