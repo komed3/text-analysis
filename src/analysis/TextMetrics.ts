@@ -107,5 +107,9 @@ export class TextMetrics {
 
       paragraphLengths.push( count );
     }
+
+    const wordStats = this.getStats( wordLengths );
+    const sentenceStats = this.getStats( sentenceLengths );
+    const paragraphStats = this.getStats( paragraphLengths );
   }
 }
