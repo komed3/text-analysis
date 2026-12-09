@@ -2,6 +2,7 @@ import type { TextLengthStats, TextMetricsResult } from '../types/metrics/text';
 import type { ParseResult } from '../types/parser';
 
 
+const emptySentence = /^\s*$/u;
 const lineBreak = /\r\n|[\n\r\u2028\u2029]/gu;
 
 
@@ -44,6 +45,8 @@ export class TextMetrics implements TextMetricsResult {
   }
 
   public constructor ( { text, sentences, paragraphs, words, graphemes }: ParseResult ) {
+    sentences = sentences.filter( ( { text } ) => ! emptySentence.test( text ) );
+
     const wordSegments = words.filter( ( { type, wordLike } ) => wordLike || type === 'word' || type === 'number' );
     const wordLengths: number[] = [], sentenceLengths: number[] = [], paragraphLengths: number[] = [];
     const distribution: Record< number, number > = {};
