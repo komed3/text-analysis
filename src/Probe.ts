@@ -11,7 +11,7 @@ export class Probe {
   public readonly result: ParserResult;
 
   public constructor ( public readonly text: string, private readonly options: ProbeOptions = {} ) {
-    this.result = new TextParser( options?.parser ).parse( text );
+    this.result = new TextParser( options.parser ).parse( text );
   }
 
   public tree () : TreeNode {
