@@ -7,14 +7,17 @@ import type { TreeNode } from './types/tree';
 
 export class Probe {
   public readonly result: ParserResult;
+  public treeNode?: TreeNode;
 
   public constructor ( public readonly text: string, private readonly options?: ProbeOptions ) {
     this.result = new TextParser( options?.parser ).parse( text );
   }
 
   public tree () : TreeNode {
-    return new Tree( this.result ).root;
+    return this.treeNode ??= new Tree( this.result ).root;
   }
+
+  //
 }
 
 
