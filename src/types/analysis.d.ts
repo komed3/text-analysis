@@ -6,3 +6,23 @@ export interface Metric {
   readonly min: number;
   readonly max: number;
 }
+
+export interface TextMetrics {
+  readonly codeUnits: number;
+  readonly characters: number;
+  readonly letters: number;
+  readonly numbers: number;
+  readonly whitespace: number;
+  readonly punctuation: number;
+  readonly symbols: number;
+  readonly emoji: number;
+  readonly lineBreaks: number;
+  readonly words: Metric;
+  readonly sentences: Metric;
+  readonly paragraphs: Metric;
+  readonly shortestWord: string;
+  readonly longestWord: string;
+  readonly wordLengthDistribution: Readonly< Record< number, number > >;
+}
+
+export interface SyllableMetrics {}
