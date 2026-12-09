@@ -10,5 +10,5 @@ export interface ProbeOptions {
 }
 
 export interface ProbeStats extends TextMetrics {
-  syllables: SyllablesMetrics;
+  readonly syllables: SyllablesMetrics;
 }
