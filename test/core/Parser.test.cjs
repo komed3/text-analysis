@@ -35,4 +35,9 @@ test( 'Parser', async t => {
       [ [ 'A', 0, 1 ], [ '😀', 1, 2 ], [ 'e\u0301', 3, 2 ], [ '!', 5, 1 ] ]
     );
   } );
+
+  await t.test( 'supports locale options', () => {
+    const result = new Parser( { options: { locale: 'de' } } ).parse( 'Hallöchen Welt.' );
+    assert.deepEqual( result.words.map( ( { text } ) => text ), [ 'Hallöchen', ' ', 'Welt', '.' ] );
+  } );
 } );
