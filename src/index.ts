@@ -19,20 +19,20 @@ import { TextParser } from './parsing/TextParser';
 import { Tree } from './parsing/Tree';
 import segmenter, { GraphemeSegmenter, ParagraphSegmenter, resolveSegmenter, SentenceSegmenter, WordSegmenter } from './segmentation';
 import syllabifier, { EnglishSyllabifier, GermanSyllabifier, resolveSyllabifier } from './syllables';
-import { analyze, factory, TextAnalyzer } from './TextAnalyzer';
+import { factory, probe, TextAnalyzer } from './TextAnalyzer';
 
 
 export {
-  analyze, EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter,
-  ParagraphSegmenter, resolveSegmenter, resolveSyllabifier, segmenter,
-  SentenceSegmenter, syllabifier, TextAnalyzer, TextParser, Tree, WordSegmenter
+  EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter, ParagraphSegmenter,
+  probe, resolveSegmenter, resolveSyllabifier, segmenter, SentenceSegmenter, syllabifier,
+  TextAnalyzer, TextParser, Tree, WordSegmenter
 };
 
 
 const textprobe = Object.assign( TextAnalyzer, {
-  analyze, EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter,
-  ParagraphSegmenter, resolveSegmenter, resolveSyllabifier, segmenter,
-  SentenceSegmenter, syllabifier, TextParser, Tree, WordSegmenter
+  EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter, ParagraphSegmenter,
+  probe, resolveSegmenter, resolveSyllabifier, segmenter, SentenceSegmenter, syllabifier,
+  TextParser, Tree, WordSegmenter
 } );
 
 export default textprobe;

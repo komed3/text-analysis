@@ -1,5 +1,5 @@
 export class TextAnalyzer {}
 
 
-export const analyze = () => {};
+export const probe = () => {};
 export const factory = () => {};
