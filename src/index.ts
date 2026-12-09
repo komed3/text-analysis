@@ -9,10 +9,14 @@
  */
 
 
+export type * from './types/parser';
 export type * from './types/segments';
 export type * from './types/syllables';
+export type * from './types/tree';
 
 
+import { TextParser } from './parsing/TextParser';
+import { Tree } from './parsing/Tree';
 import segmenter, { GraphemeSegmenter, ParagraphSegmenter, resolveSegmenter, SentenceSegmenter, WordSegmenter } from './segmentation';
 import syllabifier, { EnglishSyllabifier, GermanSyllabifier, resolveSyllabifier } from './syllables';
 
@@ -20,5 +24,5 @@ import syllabifier, { EnglishSyllabifier, GermanSyllabifier, resolveSyllabifier 
 export {
   EnglishSyllabifier, GermanSyllabifier, GraphemeSegmenter, ParagraphSegmenter,
   resolveSegmenter, resolveSyllabifier, segmenter, SentenceSegmenter, syllabifier,
-  WordSegmenter
+  TextParser, Tree, WordSegmenter
 };
