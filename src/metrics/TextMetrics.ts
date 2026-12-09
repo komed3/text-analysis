@@ -59,5 +59,19 @@ export class TextMetrics implements TextMetricsResult {
       else if ( type === 'symbol' ) symbols++;
       else if ( type === 'emoji' ) emoji++;
     }
+
+    for ( const { text, start, length } of wordSegments ) {
+      const end = start + length;
+      let len = 0;
+
+      while ( graphemeIndex < graphemes.length && graphemes[ graphemeIndex ].start < start ) graphemeIndex++;
+      while ( graphemeIndex < graphemes.length && graphemes[ graphemeIndex ].start < end ) len++, graphemeIndex++;
+
+      wordLengths.push( len );
+      distribution[ len ] = ( distribution[ len ] ?? 0 ) + 1;
+
+      if ( len < shortestLength ) shortestWord = text, shortestLength = len;
+      if ( len > longestLength ) longestWord = text, longestLength = len;
+    }
   }
 }
