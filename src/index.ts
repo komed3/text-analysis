@@ -30,18 +30,24 @@ import { resolveSegmenter } from './segmenters/resolve';
 import { Sentence } from './segmenters/Sentence';
 import { Word } from './segmenters/Word';
 
+import { English } from './syllabifiers/English';
+import { German } from './syllabifiers/German';
+import { resolveSyllabifier } from './syllabifiers/resolve';
+
 import { TextMetrics } from './metrics/TextMetrics';
 
 
 export {
-  classifySegment, Grapheme, IntlSegmenter, Paragraph, Parser,
-  resolveSegmenter, Sentence, TextAnalyzer, TextMetrics, Tree, Word
+  classifySegment, English, German, Grapheme, IntlSegmenter,
+  Paragraph, Parser, resolveSegmenter, resolveSyllabifier,
+  Sentence, TextAnalyzer, TextMetrics, Tree, Word
 };
 
 
 export const textAnalyzer = Object.assign( TextAnalyzer, {
-  classifySegment, Grapheme, IntlSegmenter, Paragraph, Parser,
-  resolveSegmenter, Sentence, TextMetrics, Tree, Word
+  classifySegment, English, German, Grapheme, IntlSegmenter,
+  Paragraph, Parser, resolveSegmenter, resolveSyllabifier,
+  Sentence, TextMetrics, Tree, Word
 } );
 
 export default textAnalyzer;
