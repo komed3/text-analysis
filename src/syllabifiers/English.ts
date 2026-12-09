@@ -16,5 +16,12 @@ const onsets = [
 export class English implements ISyllabifier {
   public syllabify ( word: string ) : SyllabificationResult {
     if ( ! word ) return createSyllabificationResult( word, [] );
+
+    const nuclei = [ ...word.matchAll( vowels ) ].map( match => ( {
+      start: match.index ?? 0, end: ( match.index ?? 0 ) + match[ 0 ].length
+    } ) );
+
+    if ( nuclei.length > 1 && /[b-df-hj-np-tv-z]e$/iu.test( word ) && ! /(?:le|ye|ue|oe|ee)$/iu.test( word ) )
+      if ( nuclei[ nuclei.length - 1 ].end === word.length ) nuclei.pop();
   }
 }
