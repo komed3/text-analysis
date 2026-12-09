@@ -85,5 +85,27 @@ export class TextMetrics {
       if ( length < shortestLen ) shortestWord = text, shortestLen = length;
       if ( length > longestLen ) longestWord = text, longestLen = length;
     }
+
+    let wordIdx = 0;
+
+    for ( const { start, end } of validSentences ) {
+      let count = 0;
+
+      while ( wordIdx < wordSegments.length && wordSegments[ wordIdx ].start < start ) wordIdx++;
+      while ( wordIdx < wordSegments.length && wordSegments[ wordIdx ].start < end ) count++, wordIdx++;
+
+      sentenceLengths.push( count );
+    }
+
+    wordIdx = 0;
+
+    for ( const { start, end } of paragraphs ) {
+      let count = 0;
+
+      while ( wordIdx < wordSegments.length && wordSegments[ wordIdx ].start < start ) wordIdx++;
+      while ( wordIdx < wordSegments.length && wordSegments[ wordIdx ].start < end ) count++, wordIdx++;
+
+      paragraphLengths.push( count );
+    }
   }
 }
