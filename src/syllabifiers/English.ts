@@ -11,3 +11,9 @@ const onsets = [
   'sl', 'sm', 'sn', 'sp', 'st', 'sw', 'th', 'tr',
   'tw', 'wh', 'wr'
 ];
+
+
+export class English implements ISyllabifier {
+  public syllabify ( word: string ) : SyllabificationResult {
+  }
+}
