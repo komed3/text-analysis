@@ -10,3 +10,12 @@
 
 
 export type * from './types/segmentation';
+
+
+import segmenter, { GraphemeSegmenter, ParagraphSegmenter, resolveSegmenter, SentenceSegmenter, WordSegmenter } from './segmentation';
+
+
+export {
+  GraphemeSegmenter, ParagraphSegmenter, resolveSegmenter, segmenter, SentenceSegmenter, WordSegmenter
+};
+
