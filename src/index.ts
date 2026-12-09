@@ -9,6 +9,7 @@
  */
 
 
+export type * from './types/analysis';
 export type * from './types/parser';
 export type * from './types/probe';
 export type * from './types/segments';
@@ -16,6 +17,7 @@ export type * from './types/syllables';
 export type * from './types/tree';
 
 
+import { TextMetrics } from './analysis/TextMetrics';
 import { TextParser } from './parsing/TextParser';
 import { Tree } from './parsing/Tree';
 import { factory, probe, Probe } from './Probe';
@@ -26,14 +28,16 @@ import syllabifier, { EnglishSyllabifier, GermanSyllabifier, resolveSyllabifier 
 export {
   EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter,
   ParagraphSegmenter, probe, Probe, resolveSegmenter, resolveSyllabifier,
-  segmenter, SentenceSegmenter, syllabifier, TextParser, Tree, WordSegmenter
+  segmenter, SentenceSegmenter, syllabifier, TextMetrics, TextParser,
+  Tree, WordSegmenter
 };
 
 
 export const textprobe = Object.assign( Probe, {
   EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter,
-  ParagraphSegmenter, probe, resolveSegmenter, resolveSyllabifier, segmenter,
-  SentenceSegmenter, syllabifier, TextParser, Tree, WordSegmenter
+  ParagraphSegmenter, probe, resolveSegmenter, resolveSyllabifier,
+  segmenter, SentenceSegmenter, syllabifier, TextMetrics, TextParser,
+  Tree, WordSegmenter
 } );
 
 export default textprobe;
