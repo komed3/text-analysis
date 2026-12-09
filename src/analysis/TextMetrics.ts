@@ -138,5 +138,12 @@ export class TextMetrics {
     this.medianSentenceLength = sentenceStats.median;
     this.shortestSentenceLength = sentenceStats.min;
     this.longestSentenceLength = sentenceStats.max;
+
+    this.paragraphs = paragraphs.length;
+    this.totalParagraphLength = paragraphStats.total;
+    this.averageParagraphLength = paragraphStats.average;
+    this.medianParagraphLength = paragraphStats.median;
+    this.shortestParagraphLength = paragraphStats.min;
+    this.longestParagraphLength = paragraphStats.max;
   }
 }
