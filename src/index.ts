@@ -10,12 +10,15 @@
 
 
 export type * from './types/segments';
+export type * from './types/syllables';
 
 
 import segmenter, { GraphemeSegmenter, ParagraphSegmenter, resolveSegmenter, SentenceSegmenter, WordSegmenter } from './segmentation';
+import syllabifier, { EnglishSyllabifier, GermanSyllabifier, resolveSyllabifier } from './syllables';
 
 
 export {
-  GraphemeSegmenter, ParagraphSegmenter, resolveSegmenter, segmenter, SentenceSegmenter, WordSegmenter
+  EnglishSyllabifier, GermanSyllabifier, GraphemeSegmenter, ParagraphSegmenter,
+  resolveSegmenter, resolveSyllabifier, segmenter, SentenceSegmenter, syllabifier,
+  WordSegmenter
 };
-
