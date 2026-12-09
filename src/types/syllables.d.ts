@@ -1,9 +1,13 @@
 import type { Segment } from './segments';
 
 
-export interface Syllable {
-  readonly text: string;
+export interface Nucleus {
   readonly start: number;
+  readonly end: number;
+}
+
+export interface Syllable extends Nucleus {
+  readonly text: string;
   readonly length: number;
 }
 
