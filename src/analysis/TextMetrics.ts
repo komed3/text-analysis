@@ -59,5 +59,18 @@ export class TextMetrics {
     const wordSegments = words.filter( ( { type, wordLike } ) => wordLike || type === 'word' || type === 'number' );
     const wordLengths: number[] = [], sentenceLengths: number[] = [], paragraphLengths: number[] = [];
     const distribution: Record< number, number > = {};
+
+    let graphemeIdx = 0;
+    let letters = 0, numbers = 0, whitespace = 0, punctuation = 0, symbols = 0, emoji = 0;
+    let shortestWord = '', longestWord = '', shortestLen = Infinity, longestLen = 0;
+
+    for ( const { type } of graphemes ) {
+      if ( type === 'word' ) letters++;
+      else if ( type === 'number' ) numbers++;
+      else if ( type === 'whitespace' ) whitespace++;
+      else if ( type === 'punctuation' ) punctuation++;
+      else if ( type === 'symbol' ) symbols++;
+      else if ( type === 'emoji' ) emoji++;
+    }
   }
 }
