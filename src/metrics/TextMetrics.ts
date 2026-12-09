@@ -35,6 +35,14 @@ export class TextMetrics implements TextMetricsResult {
   public readonly shortestParagraphLength: number;
   public readonly longestParagraphLength: number;
 
+  private getStats ( values: readonly number[] ) : TextLengthStats {
+    if ( ! values.length ) return { average: 0, min: 0, max: 0 };
+
+    let min = values[ 0 ], max = values[ 0 ], total = 0;
+    for ( const v of values ) min = Math.min( min, v ), max = Math.max( max, v ), total += v;
+    return { average: total / values.length, min, max };
+  }
+
   public constructor ( { text, sentences, paragraphs, words, graphemes }: ParseResult ) {
     const wordSegments = words.filter( ( { type, wordLike } ) => wordLike || type === 'word' || type === 'number' );
     const wordLengths: number[] = [], sentenceLengths: number[] = [], paragraphLengths: number[] = [];
