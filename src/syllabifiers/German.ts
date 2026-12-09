@@ -17,20 +17,16 @@ export class German implements ISyllabifier {
     if ( ! word ) return createSyllabificationResult( word, [] );
 
     const nuclei = [ ...word.matchAll( vowels ) ].map( match => ( {
-      start: match.index ?? 0,
-      end: ( match.index ?? 0 ) + match[ 0 ].length
+      start: match.index ?? 0, end: ( match.index ?? 0 ) + match[ 0 ].length
     } ) );
 
     const boundaries: number[] = [];
 
     for ( let i = 0; i < nuclei.length - 1; i++ ) {
       const cluster = word.slice( nuclei[ i ].end, nuclei[ i + 1 ].start ).toLowerCase();
-
       if ( ! cluster ) continue;
 
-      const onset = onsets.find( value => cluster.endsWith( value ) );
-      const onsetLength = onset?.length ?? 1;
-
+      const onsetLength = onsets.find( v => cluster.endsWith( v ) )?.length ?? 1;
       boundaries.push( nuclei[ i + 1 ].start - onsetLength );
     }
 
