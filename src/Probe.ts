@@ -3,15 +3,13 @@ import { Tree } from './parsing/Tree';
 import { EnglishSyllabifier, resolveSyllabifier } from './syllables';
 import type { ParserResult } from './types/parser';
 import type { ProbeOptions } from './types/probe';
-import type { SyllableIterator } from './types/syllables';
+import type { SyllabifierLike, SyllabifierOptions, SyllableIterator } from './types/syllables';
 import type { TreeNode } from './types/tree';
 
 
 export class Probe {
   public readonly result: ParserResult;
-
   private treeNode?: TreeNode;
-  private syllableIterator?: SyllableIterator;
 
   public constructor ( public readonly text: string, private readonly options: ProbeOptions = {} ) {
     this.result = new TextParser( options?.parser ).parse( text );
@@ -21,9 +19,9 @@ export class Probe {
     return this.treeNode ??= new Tree( this.result ).root;
   }
 
-  public syllables () : SyllableIterator {
-    const { syllabifier = EnglishSyllabifier, options } = this.options.syllables ?? {};
-    return this.syllableIterator ??= resolveSyllabifier( syllabifier ).each( this.result.words, options );
+  public syllables ( syllabifier?: SyllabifierLike, options?: SyllabifierOptions ) : SyllableIterator {
+    return resolveSyllabifier( syllabifier ?? this.options.syllables?.syllabifier ?? EnglishSyllabifier )
+      .each( this.result.words, { ...this.options.syllables?.options, ...options } );
   }
 }
 
