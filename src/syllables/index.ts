@@ -1,3 +1,4 @@
+import type { ISyllabifier, SyllabifierLike } from '../types/syllables';
 import { EnglishSyllabifier } from './EnglishSyllabifier';
 import { GermanSyllabifier } from './GermanSyllabifier';
 
@@ -10,3 +11,9 @@ const factory = {
 
 export { EnglishSyllabifier, GermanSyllabifier };
 export default factory;
+
+
+export const resolveSyllabifier = ( syllabifier: SyllabifierLike ) : ISyllabifier => {
+  if ( typeof syllabifier === 'function' ) return new syllabifier();
+  if ( typeof syllabifier === 'object' && 'syllabify' in syllabifier ) return syllabifier;
+}
