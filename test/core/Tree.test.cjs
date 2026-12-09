@@ -24,4 +24,19 @@ test( 'Tree', async t => {
     assert.equal( word.wordLike, true );
     assert.deepEqual( word.children.map( ( { text} ) => text ), [ 'F', 'i', 'r', 's', 't' ] );
   } );
+
+  await t.test( 'sorts sibling nodes by their source position', () => {
+    const tree = new Tree( {
+      text: 'abcdef',
+      paragraphs: [ { type: 'paragraph', text: 'abcdef', start: 0, length: 6 } ],
+      sentences: [
+        { type: 'sentence', text: 'def', start: 3, length: 3 },
+        { type: 'sentence', text: 'abc', start: 0, length: 3 }
+      ],
+      words: [],
+      graphemes: []
+    } );
+
+    assert.deepEqual( tree.root.children[ 0 ].children.map( ( { text } ) => text ), [ 'abc', 'def' ] );
+  } );
 } );
