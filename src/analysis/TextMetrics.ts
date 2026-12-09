@@ -111,5 +111,15 @@ export class TextMetrics {
     const wordStats = this.getStats( wordLengths );
     const sentenceStats = this.getStats( sentenceLengths );
     const paragraphStats = this.getStats( paragraphLengths );
+
+    this.codeUnits = text.length;
+    this.characters = graphemes.length;
+    this.letters = letters;
+    this.numbers = numbers;
+    this.whitespace = whitespace;
+    this.punctuation = punctuation;
+    this.symbols = symbols;
+    this.emoji = emoji;
+    this.lineBreaks = text.match( lineBreak )?.length ?? 0;
   }
 }
