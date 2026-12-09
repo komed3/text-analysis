@@ -13,4 +13,11 @@ test( 'English syllabification', async t => {
     assert.deepEqual( result.syllables.map( ( { text } ) => text ), [ 'rab', 'bit' ] );
     assert.equal( result.count, 2 );
   } );
+
+  await t.test( 'splits words with multiple syllables', () => {
+    const result = syllabifier.syllabify( 'banana' );
+
+    assert.deepEqual( result.syllables.map( ( { text } ) => text ), [ 'ba', 'na', 'na' ] );
+    assert.equal( result.count, 3 );
+  } );
 } );
