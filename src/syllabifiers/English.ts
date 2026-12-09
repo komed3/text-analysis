@@ -3,6 +3,7 @@ import { createSyllabificationResult } from './result';
 
 
 const vowels = /eau|igh|ai|ay|au|aw|ea|ee|ei|ey|ie|oa|oe|oi|oo|ou|ow|ue|ui|oy|[aeiouy]/giu;
+const silentE = /[b-df-hj-np-tv-z]e$/iu, silentEExceptions = /(?:le|ye|ue|oe|ee)$/iu;
 
 const onsets = [
   'spl', 'spr', 'squ', 'str', 'scr', 'shr', 'thr',
@@ -21,7 +22,7 @@ export class English implements ISyllabifier {
       start: match.index ?? 0, end: ( match.index ?? 0 ) + match[ 0 ].length
     } ) );
 
-    if ( nuclei.length > 1 && /[b-df-hj-np-tv-z]e$/iu.test( word ) && ! /(?:le|ye|ue|oe|ee)$/iu.test( word ) )
+    if ( nuclei.length > 1 && silentE.test( word ) && ! silentEExceptions.test( word ) )
       if ( nuclei[ nuclei.length - 1 ].end === word.length ) nuclei.pop();
 
     const boundaries: number[] = [];
