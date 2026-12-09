@@ -7,3 +7,31 @@ const { TextMetrics } = require( '../../dist/cjs/metrics/TextMetrics.js' );
 
 
 const analyze = text => new TextMetrics( new Parser().parse( text ) );
+
+
+test( 'TextMetrics', async t => {
+  await t.test( 'returns zero values for empty input', () => {
+    const metrics = analyze( '' );
+
+    assert.equal( metrics.codeUnits, 0 );
+    assert.equal( metrics.characters, 0 );
+    assert.equal( metrics.words, 0 );
+    assert.equal( metrics.sentences, 0 );
+    assert.equal( metrics.paragraphs, 0 );
+
+    assert.equal( metrics.averageWordLength, 0 );
+    assert.equal( metrics.shortestWordLength, 0 );
+    assert.equal( metrics.longestWordLength, 0 );
+    assert.equal( metrics.shortestWord, '' );
+    assert.equal( metrics.longestWord, '' );
+    assert.deepEqual( metrics.wordLengthDistribution, {} );
+
+    assert.equal( metrics.averageSentenceLength, 0 );
+    assert.equal( metrics.shortestSentenceLength, 0 );
+    assert.equal( metrics.longestSentenceLength, 0 );
+
+    assert.equal( metrics.averageParagraphLength, 0 );
+    assert.equal( metrics.shortestParagraphLength, 0 );
+    assert.equal( metrics.longestParagraphLength, 0 );
+  } );
+} );
