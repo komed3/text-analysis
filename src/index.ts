@@ -27,3 +27,12 @@ export {
   ParagraphSegmenter, resolveSegmenter, resolveSyllabifier, segmenter,
   SentenceSegmenter, syllabifier, TextAnalyzer, TextParser, Tree, WordSegmenter
 };
+
+
+const textAnalysis = Object.assign( TextAnalyzer, {
+  analyze, EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter,
+  ParagraphSegmenter, resolveSegmenter, resolveSyllabifier, segmenter,
+  SentenceSegmenter, syllabifier, TextParser, Tree, WordSegmenter
+} );
+
+export default textAnalysis;
