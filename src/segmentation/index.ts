@@ -14,4 +14,13 @@ export default ( {
 
 
 export const resolveSegmenter = ( segmenter: SegmenterLike, options?: SegmenterOptions ) : ISegmenter => {
+  if ( typeof segmenter === 'function' ) return new segmenter( options );
+  if ( typeof segmenter === 'object' && 'segment' in segmenter ) return segmenter;
+
+  if ( segmenter === 'paragraph' ) return new ParagraphSegmenter();
+  if ( segmenter === 'sentence' ) return new SentenceSegmenter( options );
+  if ( segmenter === 'word' ) return new WordSegmenter( options );
+  if ( segmenter === 'grapheme' ) return new GraphemeSegmenter( options );
+
+  throw new TypeError( `Invalid segmenter: ${ segmenter }` );
 }
