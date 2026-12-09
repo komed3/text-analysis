@@ -17,18 +17,13 @@ export class TextMetrics {
   public readonly emoji: number;
   public readonly lineBreaks: number;
 
-  public readonly words: number;
-  public readonly totalWordLength: number;
-  public readonly averageWordLength: number;
-  public readonly medianWordLength: number;
-  public readonly shortestWordLength: number;
-  public readonly longestWordLength: number;
+  public readonly words: Stats;
+  public readonly sentences: Stats;
+  public readonly paragraphs: Stats;
+
   public readonly shortestWord: string;
   public readonly longestWord: string;
   public readonly wordLengthDistribution: Readonly< Record< number, number > >;
-
-  public readonly sentences: Stats;
-  public readonly paragraphs: Stats;
 
   private getStats ( values: readonly number[] ) : Stats {
     if ( ! values.length ) return { count: 0, total: 0, average: 0, median: 0, min: 0, max: 0 };
@@ -96,8 +91,6 @@ export class TextMetrics {
       paragraphLengths.push( count );
     }
 
-    const wordStats = this.getStats( wordLengths );
-
     this.codeUnits = text.length;
     this.characters = graphemes.length;
     this.letters = letters;
@@ -108,17 +101,12 @@ export class TextMetrics {
     this.emoji = emoji;
     this.lineBreaks = text.match( lineBreak )?.length ?? 0;
 
-    this.words = wordSegments.length;
-    this.totalWordLength = wordStats.total;
-    this.averageWordLength = wordStats.average;
-    this.medianWordLength = wordStats.median;
-    this.shortestWordLength = wordStats.min;
-    this.longestWordLength = wordStats.max;
+    this.words = this.getStats( wordLengths );
+    this.sentences = this.getStats( sentenceLengths );
+    this.paragraphs = this.getStats( paragraphLengths );
+
     this.shortestWord = shortestWord;
     this.longestWord = longestWord;
     this.wordLengthDistribution = distribution;
-
-    this.sentences = this.getStats( sentenceLengths );
-    this.paragraphs = this.getStats( paragraphLengths );
   }
 }
