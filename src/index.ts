@@ -12,6 +12,7 @@
 export type * from './types/parser';
 export type * from './types/segment';
 export type * from './types/segmenter';
+export type * from './types/syllabifier';
 export type * from './types/tree';
 
 export type * from './types/metrics/text';
