@@ -1,4 +1,4 @@
-import type { ISyllabifier, Nucleus } from '../types/syllables';
+import type { ISyllabifier, Nucleus, SyllableResult } from '../types/syllables';
 
 
 export abstract class Syllabifier implements ISyllabifier {
@@ -6,4 +6,8 @@ export abstract class Syllabifier implements ISyllabifier {
   protected abstract readonly onsets: readonly string[];
 
   protected adjustNuclei ( word: string, nuclei: Nucleus[] ) : void {}
+
+  public syllabify ( word: string ) : SyllableResult {
+    if ( ! word ) return { word, syllables: [], count: 0 };
+  }
 }
