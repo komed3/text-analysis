@@ -1,0 +1,15 @@
+import type { SegmentType } from './segments';
+
+
+export interface TreeNode {
+  readonly type: 'text' | SegmentType;
+  readonly text: string;
+  readonly start: number;
+  readonly length: number;
+  readonly wordLike?: boolean;
+  readonly children: readonly TreeNode[];
+}
+
+export interface MutableTreeNode extends Omit< TreeNode, 'children' > {
+  children: MutableTreeNode[];
+}
