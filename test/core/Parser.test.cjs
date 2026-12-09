@@ -40,4 +40,18 @@ test( 'Parser', async t => {
     const result = new Parser( { options: { locale: 'de' } } ).parse( 'Hallöchen Welt.' );
     assert.deepEqual( result.words.map( ( { text } ) => text ), [ 'Hallöchen', ' ', 'Welt', '.' ] );
   } );
+
+  await t.test( 'supports custom segmenters', () => {
+    class CustomSegmenter { segment ( text ) {
+      return [ { type: 'word', text, start: 0, length: text.length } ];
+    } }
+
+    const result = new Parser( { segmenters: {
+      paragraph: CustomSegmenter, sentence: CustomSegmenter,
+      word: CustomSegmenter, grapheme: CustomSegmenter
+    } } ).parse( 'custom' );
+
+    for ( const key of [ 'paragraphs', 'sentences', 'words', 'graphemes' ] )
+      assert.deepEqual( result[ key ], [ { type: 'word', text: 'custom', start: 0, length: 6 } ] );
+  } );
 } );
