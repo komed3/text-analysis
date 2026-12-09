@@ -9,7 +9,7 @@
  */
 
 
-export type * from './types/segmentation';
+export type * from './types/segments';
 
 
 import segmenter, { GraphemeSegmenter, ParagraphSegmenter, resolveSegmenter, SentenceSegmenter, WordSegmenter } from './segmentation';

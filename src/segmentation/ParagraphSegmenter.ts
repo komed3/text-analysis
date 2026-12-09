@@ -1,4 +1,4 @@
-import type { ISegmenter, Segment } from '../types/segmentation';
+import type { ISegmenter, Segment } from '../types/segments';
 
 
 const delimiter = /(?:\r\n|[\n\r\u2028\u2029])(?:[^\S\r\n\u2028\u2029]*(?:\r\n|[\n\r\u2028\u2029]))+/gu;

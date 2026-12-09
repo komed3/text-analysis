@@ -1,4 +1,4 @@
-import type { ISegmenter, SegmenterOptions } from '../types/segmentation';
+import type { ISegmenter, SegmenterOptions } from '../types/segments';
 import { IntlSegmenter } from './IntlSegmenter';
 
 

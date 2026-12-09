@@ -1,4 +1,4 @@
-import type { ISegmenter, SegmenterLike, SegmenterOptions } from '../types/segmentation';
+import type { ISegmenter, SegmenterLike, SegmenterOptions } from '../types/segments';
 import { GraphemeSegmenter } from './GraphemeSegmenter';
 import { ParagraphSegmenter } from './ParagraphSegmenter';
 import { SentenceSegmenter } from './SentenceSegmenter';

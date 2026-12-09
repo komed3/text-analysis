@@ -1,4 +1,4 @@
-import type { ISegmenter, Segment, SegmenterOptions, SegmentType } from '../types/segmentation';
+import type { ISegmenter, Segment, SegmenterOptions, SegmentType } from '../types/segments';
 
 
 const whitespace = /^\p{White_Space}+$/u;
