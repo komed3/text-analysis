@@ -9,6 +9,6 @@ export interface ISegmenter {
   segment ( text: string ) : readonly Segment[];
 }
 
-export type Segmenter = new ( options?: SegmenterOptions ) => ISegmenter;
 export type SegmenterType = 'paragraph' | 'sentence' | 'word' | 'grapheme';
+export type Segmenter = new ( options?: SegmenterOptions ) => ISegmenter;
 export type SegmenterLike = ISegmenter | Segmenter | SegmenterType;
