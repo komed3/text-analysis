@@ -1,5 +1,5 @@
 import type { Segment } from '../types/segments';
-import type { ISyllabifier, Nucleus, SyllableIterator, SyllableResult } from '../types/syllables';
+import type { ISyllabifier, Nucleus, SyllabifierOptions, SyllableIterator, SyllableResult } from '../types/syllables';
 
 
 export abstract class Syllabifier implements ISyllabifier {
@@ -35,7 +35,12 @@ export abstract class Syllabifier implements ISyllabifier {
     return { word, syllables, count: syllables.length };
   }
 
-  public *each ( segments: readonly Segment[] ) : SyllableIterator {
-    for ( const { text } of segments ) yield this.syllabify( text );
+  public *each ( segments: readonly Segment[], { types = [ 'word' ] }: SyllabifierOptions = {} ) : SyllableIterator {
+    for ( const { type, text, length } of segments ) {
+      if ( ! types.includes( type ) ) continue;
+
+      if ( type === 'word' ) yield this.syllabify( text );
+      else yield { word: text, syllables: [ { text, start: 0, end: length, length } ], count: 1 };
+    }
   }
 }
