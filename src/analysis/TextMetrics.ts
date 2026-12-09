@@ -1,4 +1,4 @@
-import type { Metric } from '../types/analysis';
+import type { Metric, TextMetrics as ITextMetrics } from '../types/analysis';
 import type { ParserResult } from '../types/parser';
 
 
@@ -6,7 +6,7 @@ const emptySentence = /^\s*$/u;
 const lineBreak = /\r\n|[\n\r\u2028\u2029]/gu;
 
 
-export class TextMetrics {
+export class TextMetrics implements ITextMetrics {
   public readonly codeUnits: number;
   public readonly characters: number;
   public readonly letters: number;
