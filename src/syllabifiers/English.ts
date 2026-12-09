@@ -23,5 +23,17 @@ export class English implements ISyllabifier {
 
     if ( nuclei.length > 1 && /[b-df-hj-np-tv-z]e$/iu.test( word ) && ! /(?:le|ye|ue|oe|ee)$/iu.test( word ) )
       if ( nuclei[ nuclei.length - 1 ].end === word.length ) nuclei.pop();
+
+    const boundaries: number[] = [];
+
+    for ( let i = 0; i < nuclei.length - 1; i++ ) {
+      const cluster = word.slice( nuclei[ i ].end, nuclei[ i + 1 ].start ).toLowerCase();
+      if ( ! cluster ) continue;
+
+      const onsetLength = onsets.find( v => cluster.endsWith( v ) )?.length ?? 1;
+      boundaries.push( nuclei[ i + 1 ].start - onsetLength );
+    }
+
+    return createSyllabificationResult( word, boundaries );
   }
 }
