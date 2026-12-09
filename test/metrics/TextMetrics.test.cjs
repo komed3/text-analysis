@@ -91,4 +91,13 @@ test( 'TextMetrics', async t => {
     assert.equal( metrics.shortestSentenceLength, 1 );
     assert.equal( metrics.longestSentenceLength, 2 );
   } );
+
+  await t.test( 'calculates paragraph lengths in words', () => {
+    const metrics = analyze( 'One.\n\nTwo three.' );
+
+    assert.equal( metrics.paragraphs, 2 );
+    assert.equal( metrics.averageParagraphLength, 1.5 );
+    assert.equal( metrics.shortestParagraphLength, 1 );
+    assert.equal( metrics.longestParagraphLength, 2 );
+  } );
 } );
