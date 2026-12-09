@@ -20,5 +20,5 @@ export class Probe {
 }
 
 
-export const probe = ( text: string ) => new Probe( text );
-export const factory = () => ( text: string ) => probe( text );
+export const probe = ( text: string, options?: ProbeOptions ) => new Probe( text, options );
+export const factory = ( options?: ProbeOptions ) => ( text: string ) => probe( text, options );
