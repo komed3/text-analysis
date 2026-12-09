@@ -131,5 +131,12 @@ export class TextMetrics {
     this.shortestWord = shortestWord;
     this.longestWord = longestWord;
     this.wordLengthDistribution = distribution;
+
+    this.sentences = validSentences.length;
+    this.totalSentenceLength = sentenceStats.total;
+    this.averageSentenceLength = sentenceStats.average;
+    this.medianSentenceLength = sentenceStats.median;
+    this.shortestSentenceLength = sentenceStats.min;
+    this.longestSentenceLength = sentenceStats.max;
   }
 }
