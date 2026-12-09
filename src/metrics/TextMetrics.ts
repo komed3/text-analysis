@@ -50,5 +50,14 @@ export class TextMetrics implements TextMetricsResult {
 
     let graphemeIndex = 0, letters = 0, numbers = 0, whitespace = 0, punctuation = 0, symbols = 0, emoji = 0;
     let shortestWord = '', longestWord = '', shortestLength = Infinity, longestLength = 0;
+
+    for ( const { type } of graphemes ) {
+      if ( type === 'word' ) letters++;
+      else if ( type === 'number' ) numbers++;
+      else if ( type === 'whitespace' ) whitespace++;
+      else if ( type === 'punctuation' ) punctuation++;
+      else if ( type === 'symbol' ) symbols++;
+      else if ( type === 'emoji' ) emoji++;
+    }
   }
 }
