@@ -9,4 +9,14 @@ test( 'Parser', async t => {
   await t.test( 'parses empty input', () => {
     assert.deepEqual( new Parser().parse( '' ), { text: '', paragraphs: [], sentences: [], words: [], graphemes: [] } );
   } );
+
+  await t.test( 'parses paragraphs, sentences, words and graphemes', () => {
+    const result = new Parser().parse( 'Hello world. Goodbye!' );
+
+    assert.equal( result.text, 'Hello world. Goodbye!' );
+    assert.equal( result.paragraphs.length, 1 );
+    assert.equal( result.sentences.length, 2 );
+    assert.deepEqual( result.words.map( ( { text } ) => text ), [ 'Hello', ' ', 'world', '.', ' ', 'Goodbye', '!' ] );
+    assert.deepEqual( result.graphemes.map( ( { text } ) => text ).join( '' ), result.text );
+  } );
 } );
