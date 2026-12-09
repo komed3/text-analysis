@@ -1,5 +1,5 @@
-import type { ParseResult } from '../types/parser';
 import type { TextLengthStats, TextMetricsResult } from '../types/metrics/text';
+import type { ParseResult } from '../types/parser';
 
 
 const lineBreak = /\r\n|[\n\r\u2028\u2029]/gu;
@@ -122,5 +122,13 @@ export class TextMetrics implements TextMetricsResult {
     this.shortestWord = shortestWord;
     this.longestWord = longestWord;
     this.wordLengthDistribution = distribution;
+
+    this.averageSentenceLength = sentenceStats.average;
+    this.shortestSentenceLength = sentenceStats.min;
+    this.longestSentenceLength = sentenceStats.max;
+
+    this.averageParagraphLength = paragraphStats.average;
+    this.shortestParagraphLength = paragraphStats.min;
+    this.longestParagraphLength = paragraphStats.max;
   }
 }
