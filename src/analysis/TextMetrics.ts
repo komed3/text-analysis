@@ -72,5 +72,18 @@ export class TextMetrics {
       else if ( type === 'symbol' ) symbols++;
       else if ( type === 'emoji' ) emoji++;
     }
+
+    for ( const { text, start, end } of wordSegments ) {
+      let length = 0;
+
+      while ( graphemeIdx < graphemes.length && graphemes[ graphemeIdx ].start < start ) graphemeIdx++;
+      while ( graphemeIdx < graphemes.length && graphemes[ graphemeIdx ].start < end ) length++, graphemeIdx++;
+
+      wordLengths.push( length );
+      distribution[ length ] = ( distribution[ length ] ?? 0 ) + 1;
+
+      if ( length < shortestLen ) shortestWord = text, shortestLen = length;
+      if ( length > longestLen ) longestWord = text, longestLen = length;
+    }
   }
 }
