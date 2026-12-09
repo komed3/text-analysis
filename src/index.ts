@@ -14,6 +14,8 @@ export type * from './types/segment';
 export type * from './types/segmenter';
 export type * from './types/tree';
 
+export type * from './types/metrics/text';
+
 
 import { Parser } from './core/Parser';
 import { TextAnalyzer } from './core/TextAnalyzer';
@@ -27,16 +29,18 @@ import { resolveSegmenter } from './segmenters/resolve';
 import { Sentence } from './segmenters/Sentence';
 import { Word } from './segmenters/Word';
 
+import { TextMetrics } from './metrics/TextMetrics';
+
 
 export {
   classifySegment, Grapheme, IntlSegmenter, Paragraph, Parser,
-  resolveSegmenter, Sentence, TextAnalyzer, Tree, Word
+  resolveSegmenter, Sentence, TextAnalyzer, TextMetrics, Tree, Word
 };
 
 
 export const textAnalyzer = Object.assign( TextAnalyzer, {
   classifySegment, Grapheme, IntlSegmenter, Paragraph, Parser,
-  resolveSegmenter, Sentence, Tree, Word
+  resolveSegmenter, Sentence, TextMetrics, Tree, Word
 } );
 
 export default textAnalyzer;
