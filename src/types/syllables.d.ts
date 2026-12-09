@@ -1,4 +1,5 @@
-import { Segment } from './segments';
+import type { Segment } from './segments';
+
 
 export interface Syllable {
   readonly text: string;
@@ -18,3 +19,7 @@ export interface ISyllabifier {
   syllabify ( word: string ) : SyllableResult;
   each ( segments: readonly Segment[] ) : SyllableIterator;
 }
+
+export type SyllabifierType = 'english' | 'german';
+export type Syllabifier = new () => ISyllabifier;
+export type SyllabifierLike = ISyllabifier | Syllabifier | SyllabifierType;
