@@ -121,5 +121,15 @@ export class TextMetrics {
     this.symbols = symbols;
     this.emoji = emoji;
     this.lineBreaks = text.match( lineBreak )?.length ?? 0;
+
+    this.words = wordSegments.length;
+    this.totalWordLength = wordStats.total;
+    this.averageWordLength = wordStats.average;
+    this.medianWordLength = wordStats.median;
+    this.shortestWordLength = wordStats.min;
+    this.longestWordLength = wordStats.max;
+    this.shortestWord = shortestWord;
+    this.longestWord = longestWord;
+    this.wordLengthDistribution = distribution;
   }
 }
