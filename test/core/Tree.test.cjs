@@ -39,4 +39,14 @@ test( 'Tree', async t => {
 
     assert.deepEqual( tree.root.children[ 0 ].children.map( ( { text } ) => text ), [ 'abc', 'def' ] );
   } );
+
+  await t.test( 'preserves Unicode graphemes and UTF-16 offsets', () => {
+    const tree = new Tree( new Parser().parse( 'A😀e\u0301!' ) );
+    const sentence = tree.root.children[ 0 ].children[ 0 ];
+
+    assert.deepEqual(
+      sentence.children.map( node => node.children.map( ( { text, start, length } ) => [ text, start, length ] ) ),
+      [ [ [ 'A', 0, 1 ] ], [ [ '😀', 1, 2 ] ], [ [ 'e\u0301', 3, 2 ] ], [ [ '!', 5, 1 ] ] ]
+    );
+  } );
 } );
