@@ -55,4 +55,15 @@ test( 'TextMetrics', async t => {
     assert.equal( metrics.punctuation, 1 );
     assert.equal( metrics.words, 2 );
   } );
+
+  await t.test( 'counts character categories', () => {
+    const metrics = analyze( 'Ab 123! 😀' );
+
+    assert.equal( metrics.letters, 2 );
+    assert.equal( metrics.numbers, 3 );
+    assert.equal( metrics.whitespace, 2 );
+    assert.equal( metrics.punctuation, 1 );
+    assert.equal( metrics.emoji, 1 );
+    assert.equal( metrics.symbols, 0 );
+  } );
 } );
