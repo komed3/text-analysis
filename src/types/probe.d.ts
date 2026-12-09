@@ -4,8 +4,6 @@ import type { SyllabifierLike, SyllabifierOptions } from './syllables';
 
 export interface ProbeOptions {
   parser?: ParserOptions;
-  syllables?: {
-    syllabifier?: SyllabifierLike;
-    options?: SyllabifierOptions;
-  };
+  syllabifier?: SyllabifierLike;
+  syllables?: SyllabifierOptions;
 }
