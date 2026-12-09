@@ -9,14 +9,13 @@ import type { TreeNode } from './types/tree';
 
 export class Probe {
   public readonly result: ParserResult;
-  private treeNode?: TreeNode;
 
   public constructor ( public readonly text: string, private readonly options: ProbeOptions = {} ) {
     this.result = new TextParser( options?.parser ).parse( text );
   }
 
   public tree () : TreeNode {
-    return this.treeNode ??= new Tree( this.result ).root;
+    return new Tree( this.result ).root;
   }
 
   public syllables ( syllabifier?: SyllabifierLike, options?: SyllabifierOptions ) : SyllableIterator {
