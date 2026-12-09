@@ -1,4 +1,5 @@
-import type { ISyllabifier, Nucleus, SyllableResult } from '../types/syllables';
+import type { Segment } from '../types/segments';
+import type { ISyllabifier, Nucleus, SyllableIterator, SyllableResult } from '../types/syllables';
 
 
 export abstract class Syllabifier implements ISyllabifier {
@@ -32,5 +33,9 @@ export abstract class Syllabifier implements ISyllabifier {
     } );
 
     return { word, syllables, count: syllables.length };
+  }
+
+  public *each ( segments: readonly Segment[] ) : SyllableIterator {
+    for ( const { text } of segments ) yield this.syllabify( text );
   }
 }
