@@ -14,6 +14,7 @@ export default factory;
 
 
 export const resolveSyllabifier = ( syllabifier: SyllabifierLike ) : ISyllabifier => {
+  if ( typeof syllabifier === 'string' && syllabifier in factory ) return factory[ syllabifier ]();
   if ( typeof syllabifier === 'function' ) return new syllabifier();
   if ( typeof syllabifier === 'object' && 'syllabify' in syllabifier ) return syllabifier;
 }
