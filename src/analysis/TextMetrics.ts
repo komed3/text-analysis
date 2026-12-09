@@ -53,4 +53,11 @@ export class TextMetrics {
       min: sorted[ 0 ], max: sorted[ sorted.length - 1 ]
     };
   }
+
+  public constructor ( { text, sentences, paragraphs, words, graphemes }: ParserResult ) {
+    const validSentences = sentences.filter( ( { text } ) => ! emptySentence.test( text ) );
+    const wordSegments = words.filter( ( { type, wordLike } ) => wordLike || type === 'word' || type === 'number' );
+    const wordLengths: number[] = [], sentenceLengths: number[] = [], paragraphLengths: number[] = [];
+    const distribution: Record< number, number > = {};
+  }
 }
