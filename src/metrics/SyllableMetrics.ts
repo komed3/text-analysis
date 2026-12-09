@@ -5,10 +5,11 @@ import type { SyllabificationResult } from '../types/syllabifier';
 
 
 export class SyllableMetrics implements SyllableMetricsResult {
+  public readonly results: readonly SyllabificationResult[];
+
   public readonly words: number;
   public readonly numbers: number;
   public readonly syllables: number;
-  public readonly results: readonly SyllabificationResult[];
 
   public constructor ( { words }: ParseResult, { syllabifier, numbersAsSyllable = false }: SyllableMetricsOptions ) {
     const engine = resolveSyllabifier( syllabifier ), results: SyllabificationResult[] = [];
@@ -26,5 +27,11 @@ export class SyllableMetrics implements SyllableMetricsResult {
         numberCount++, syllableCount++;
       }
     }
+
+    this.results = results;
+
+    this.words = wordCount;
+    this.numbers = numberCount;
+    this.syllables = syllableCount;
   }
 }
