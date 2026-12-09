@@ -13,5 +13,8 @@ export abstract class Syllabifier implements ISyllabifier {
     const nuclei: Nucleus[] = [ ...word.matchAll( this.vowels ) ].map( match => ( {
       start: match.index ?? 0, end: ( match.index ?? 0 ) + match[ 0 ].length
     } ) );
+
+    this.adjustNuclei( word, nuclei );
+    const boundaries: number[] = [];
   }
 }
