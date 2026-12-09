@@ -9,3 +9,7 @@ export interface SyllabificationResult {
   readonly syllables: readonly Syllable[];
   readonly count: number;
 }
+
+export interface ISyllabifier {
+  syllabify ( word: string ) : SyllabificationResult;
+}
