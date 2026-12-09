@@ -29,10 +29,10 @@ export {
 };
 
 
-const textAnalysis = Object.assign( TextAnalyzer, {
+const textprobe = Object.assign( TextAnalyzer, {
   analyze, EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter,
   ParagraphSegmenter, resolveSegmenter, resolveSyllabifier, segmenter,
   SentenceSegmenter, syllabifier, TextParser, Tree, WordSegmenter
 } );
 
-export default textAnalysis;
+export default textprobe;
