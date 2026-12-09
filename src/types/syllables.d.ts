@@ -13,7 +13,6 @@ export interface Syllable extends Nucleus {
 
 export interface SyllabifierOptions {
   types?: readonly SegmentType[];
-  counts?: Partial< Record< SegmentType, boolean > >;
 }
 
 export interface SyllableResult {
