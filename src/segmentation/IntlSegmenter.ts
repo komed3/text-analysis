@@ -19,7 +19,7 @@ export class IntlSegmenter implements ISegmenter {
       const length = item.segment.length;
 
       segments.push( {
-        type: this.getType( item ), text: item.segment, start: item.index, end: item.index + length, length: length,
+        type: this.getType( item ), text: item.segment, start: item.index, end: item.index + length, length,
         ...( item.isWordLike !== undefined ? { wordLike: item.isWordLike } : {} )
       } );
     }
