@@ -1,4 +1,4 @@
-import type { Segment } from './segments';
+import type { Segment, SegmentType } from './segments';
 
 
 export interface Nucleus {
@@ -11,6 +11,11 @@ export interface Syllable extends Nucleus {
   readonly length: number;
 }
 
+export interface SyllabifierOptions {
+  types?: readonly SegmentType[];
+  counts?: Partial< Record< SegmentType, boolean > >;
+}
+
 export interface SyllableResult {
   readonly word: string;
   readonly syllables: readonly Syllable[];
@@ -21,7 +26,7 @@ export type SyllableIterator = Iterable< SyllableResult >;
 
 export interface ISyllabifier {
   syllabify ( word: string ) : SyllableResult;
-  each ( segments: readonly Segment[] ) : SyllableIterator;
+  each ( segments: readonly Segment[], options?: SyllabifierOptions ) : SyllableIterator;
 }
 
 export type SyllabifierType = 'english' | 'german';
