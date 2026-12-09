@@ -1,4 +1,4 @@
-import type { ProbeOptions } from './types/Probe';
+import type { ProbeOptions } from './types/probe';
 
 
 export class Probe {
