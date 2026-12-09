@@ -100,4 +100,15 @@ test( 'TextMetrics', async t => {
     assert.equal( metrics.shortestParagraphLength, 1 );
     assert.equal( metrics.longestParagraphLength, 2 );
   } );
+
+  await t.test( 'handles sentences and paragraphs without words', () => {
+    const metrics = analyze( '!!!\n\n???' );
+
+    assert.equal( metrics.words, 0 );
+    assert.equal( metrics.sentences, 3 );
+    assert.equal( metrics.paragraphs, 2 );
+
+    assert.equal( metrics.averageSentenceLength, 0 );
+    assert.equal( metrics.averageParagraphLength, 0 );
+  } );
 } );
