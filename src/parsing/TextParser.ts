@@ -1,5 +1,5 @@
 import { resolveSegmenter } from '../segmentation';
-import type { ParseResult, ParserOptions } from '../types/parser';
+import type { ParserOptions, ParserResult } from '../types/parser';
 import type { ISegmenter } from '../types/segments';
 
 
@@ -16,7 +16,7 @@ export class TextParser {
     this.grapheme = resolveSegmenter( segmenters?.grapheme ?? 'grapheme', options );
   }
 
-  public parse ( text: string ) : ParseResult {
+  public parse ( text: string ) : ParserResult {
     return {
       text,
       paragraphs: this.paragraph.segment( text ),
