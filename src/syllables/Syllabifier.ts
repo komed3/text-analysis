@@ -9,5 +9,9 @@ export abstract class Syllabifier implements ISyllabifier {
 
   public syllabify ( word: string ) : SyllableResult {
     if ( ! word ) return { word, syllables: [], count: 0 };
+
+    const nuclei: Nucleus[] = [ ...word.matchAll( this.vowels ) ].map( match => ( {
+      start: match.index ?? 0, end: ( match.index ?? 0 ) + match[ 0 ].length
+    } ) );
   }
 }
