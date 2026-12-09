@@ -26,4 +26,13 @@ test( 'Parser', async t => {
     assert.deepEqual( result.paragraphs.map( ( { text } ) => text ), [ 'First paragraph.', 'Second paragraph.' ] );
     assert.equal( result.paragraphs[ 1 ].start, 20 );
   } );
+
+  await t.test( 'preserves Unicode graphemes and UTF-16 offsets', () => {
+    const result = new Parser().parse( 'A😀e\u0301!' );
+
+    assert.deepEqual(
+      result.graphemes.map( ( { text, start, length } ) => [ text, start, length ] ),
+      [ [ 'A', 0, 1 ], [ '😀', 1, 2 ], [ 'e\u0301', 3, 2 ], [ '!', 5, 1 ] ]
+    );
+  } );
 } );
