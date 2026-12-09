@@ -24,5 +24,13 @@ export abstract class Syllabifier implements ISyllabifier {
       const onsetLength = this.onsets.find( v => cluster.endsWith( v ) )?.length ?? 1;
       boundaries.push( nuclei[ i + 1 ].start - onsetLength );
     }
+
+    const positions = [ 0, ...boundaries, word.length ];
+    const syllables = positions.slice( 0, -1 ).map( ( start, i ) => {
+      const end = positions[ i + 1 ];
+      return { text: word.slice( start, end ), start, end, length: end - start };
+    } );
+
+    return { word, syllables, count: syllables.length };
   }
 }
