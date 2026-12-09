@@ -18,6 +18,6 @@ const preamble = `/*!\n * ${ name } v${ version }\n * ${ copyright }\n * Build: 
 
 const bundle = await readFile( 'dist/bundle.js', 'utf8' );
 const renamed = bundle.replace( 'var textprobe=(()=>{', 'var _textprobe=(()=>{' );
-if ( renamed === escaped ) throw new Error( 'Bundle entry point not found.' );
+if ( renamed === bundle ) throw new Error( 'Bundle entry point not found.' );
 
 await writeFile( 'dist/bundle.js', preamble + renamed + 'var textprobe=_textprobe.default;\n' );
