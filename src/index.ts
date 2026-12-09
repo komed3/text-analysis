@@ -10,6 +10,7 @@
 
 
 export type * from './types/parser';
+export type * from './types/probe';
 export type * from './types/segments';
 export type * from './types/syllables';
 export type * from './types/tree';
@@ -17,22 +18,22 @@ export type * from './types/tree';
 
 import { TextParser } from './parsing/TextParser';
 import { Tree } from './parsing/Tree';
+import { factory, probe, Probe } from './Probe';
 import segmenter, { GraphemeSegmenter, ParagraphSegmenter, resolveSegmenter, SentenceSegmenter, WordSegmenter } from './segmentation';
 import syllabifier, { EnglishSyllabifier, GermanSyllabifier, resolveSyllabifier } from './syllables';
-import { factory, probe, TextAnalyzer } from './TextAnalyzer';
 
 
 export {
-  EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter, ParagraphSegmenter,
-  probe, resolveSegmenter, resolveSyllabifier, segmenter, SentenceSegmenter, syllabifier,
-  TextAnalyzer, TextParser, Tree, WordSegmenter
+  EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter,
+  ParagraphSegmenter, probe, Probe, resolveSegmenter, resolveSyllabifier,
+  segmenter, SentenceSegmenter, syllabifier, TextParser, Tree, WordSegmenter
 };
 
 
-export const textprobe = Object.assign( TextAnalyzer, {
-  EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter, ParagraphSegmenter,
-  probe, resolveSegmenter, resolveSyllabifier, segmenter, SentenceSegmenter, syllabifier,
-  TextParser, Tree, WordSegmenter
+export const textprobe = Object.assign( Probe, {
+  EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter,
+  ParagraphSegmenter, probe, resolveSegmenter, resolveSyllabifier, segmenter,
+  SentenceSegmenter, syllabifier, TextParser, Tree, WordSegmenter
 } );
 
 export default textprobe;
