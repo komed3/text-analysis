@@ -98,6 +98,10 @@ export class TextMetrics implements TextMetricsResult {
       paragraphLengths.push( count );
     }
 
+    const wordStats = this.getStats( wordLengths );
+    const sentenceStats = this.getStats( sentenceLengths );
+    const paragraphStats = this.getStats( paragraphLengths );
+
     this.codeUnits = text.length;
     this.characters = graphemes.length;
     this.letters = letters;
@@ -111,5 +115,12 @@ export class TextMetrics implements TextMetricsResult {
     this.words = wordSegments.length;
     this.sentences = sentences.length;
     this.paragraphs = paragraphs.length;
+
+    this.averageWordLength = wordStats.average;
+    this.shortestWordLength = wordStats.min;
+    this.longestWordLength = wordStats.max;
+    this.shortestWord = shortestWord;
+    this.longestWord = longestWord;
+    this.wordLengthDistribution = distribution;
   }
 }
