@@ -6,7 +6,7 @@ export interface ParserOptions {
   options?: SegmenterOptions;
 }
 
-export interface ParseResult {
+export interface ParserResult {
   readonly text: string;
   readonly paragraphs: readonly Segment[];
   readonly sentences: readonly Segment[];
