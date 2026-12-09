@@ -1,4 +1,4 @@
-import type { SyllableMetrics, TextMetrics } from './analysis';
+import type { SyllablesMetrics, TextMetrics } from './analysis';
 import type { ParserOptions } from './parser';
 import type { SyllabifierLike, SyllabifierOptions } from './syllables';
 
@@ -10,5 +10,5 @@ export interface ProbeOptions {
 }
 
 export interface ProbeStats extends TextMetrics {
-  syllables: SyllableMetrics;
+  syllables: SyllablesMetrics;
 }

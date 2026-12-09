@@ -25,4 +25,4 @@ export interface TextMetrics {
   readonly wordLengthDistribution: Readonly< Record< number, number > >;
 }
 
-export interface SyllableMetrics {}
+export interface SyllablesMetrics {}
