@@ -15,6 +15,7 @@ export type * from './types/segmenter';
 export type * from './types/syllabifier';
 export type * from './types/tree';
 
+export type * from './types/metrics/syllable';
 export type * from './types/metrics/text';
 
 
@@ -34,20 +35,21 @@ import { English } from './syllabifiers/English';
 import { German } from './syllabifiers/German';
 import { resolveSyllabifier } from './syllabifiers/resolve';
 
+import { SyllableMetrics } from './metrics/SyllableMetrics';
 import { TextMetrics } from './metrics/TextMetrics';
 
 
 export {
-  classifySegment, English, German, Grapheme, IntlSegmenter,
-  Paragraph, Parser, resolveSegmenter, resolveSyllabifier,
-  Sentence, TextAnalyzer, TextMetrics, Tree, Word
+  classifySegment, English, German, Grapheme, IntlSegmenter, Paragraph,
+  Parser, resolveSegmenter, resolveSyllabifier, Sentence, SyllableMetrics,
+  TextAnalyzer, TextMetrics, Tree, Word
 };
 
 
 export const textAnalyzer = Object.assign( TextAnalyzer, {
-  classifySegment, English, German, Grapheme, IntlSegmenter,
-  Paragraph, Parser, resolveSegmenter, resolveSyllabifier,
-  Sentence, TextMetrics, Tree, Word
+  classifySegment, English, German, Grapheme, IntlSegmenter, Paragraph,
+  Parser, resolveSegmenter, resolveSyllabifier, Sentence, SyllableMetrics,
+  TextMetrics, Tree, Word
 } );
 
 export default textAnalyzer;
