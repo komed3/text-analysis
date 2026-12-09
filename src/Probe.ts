@@ -9,7 +9,9 @@ import type { TreeNode } from './types/tree';
 
 export class Probe {
   public readonly result: ParserResult;
-  public treeNode?: TreeNode;
+
+  private treeNode?: TreeNode;
+  private syllableIterator?: SyllableIterator;
 
   public constructor ( public readonly text: string, private readonly options: ProbeOptions = {} ) {
     this.result = new TextParser( options?.parser ).parse( text );
@@ -20,8 +22,8 @@ export class Probe {
   }
 
   public syllables () : SyllableIterator {
-    const { syllabifier, options } = this.options.syllables ?? {};
-    return resolveSyllabifier( syllabifier ?? EnglishSyllabifier ).each( this.result.words, options );
+    const { syllabifier = EnglishSyllabifier, options } = this.options.syllables ?? {};
+    return this.syllableIterator ??= resolveSyllabifier( syllabifier ).each( this.result.words, options );
   }
 }
 
