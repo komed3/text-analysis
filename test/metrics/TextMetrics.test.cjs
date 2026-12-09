@@ -44,4 +44,15 @@ test( 'TextMetrics', async t => {
     assert.equal( metrics.sentences, 2 );
     assert.equal( metrics.paragraphs, 1 );
   } );
+
+  await t.test( 'counts Unicode graphemes correctly', () => {
+    const metrics = analyze( 'A😀e\u0301!' );
+
+    assert.equal( metrics.codeUnits, 6 );
+    assert.equal( metrics.characters, 4 );
+    assert.equal( metrics.letters, 2 );
+    assert.equal( metrics.emoji, 1 );
+    assert.equal( metrics.punctuation, 1 );
+    assert.equal( metrics.words, 2 );
+  } );
 } );
