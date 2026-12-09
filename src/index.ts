@@ -19,10 +19,11 @@ import { TextParser } from './parsing/TextParser';
 import { Tree } from './parsing/Tree';
 import segmenter, { GraphemeSegmenter, ParagraphSegmenter, resolveSegmenter, SentenceSegmenter, WordSegmenter } from './segmentation';
 import syllabifier, { EnglishSyllabifier, GermanSyllabifier, resolveSyllabifier } from './syllables';
+import { analyze, factory, TextAnalyzer } from './TextAnalyzer';
 
 
 export {
-  EnglishSyllabifier, GermanSyllabifier, GraphemeSegmenter, ParagraphSegmenter,
-  resolveSegmenter, resolveSyllabifier, segmenter, SentenceSegmenter, syllabifier,
-  TextParser, Tree, WordSegmenter
+  analyze, EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter,
+  ParagraphSegmenter, resolveSegmenter, resolveSyllabifier, segmenter,
+  SentenceSegmenter, syllabifier, TextAnalyzer, TextParser, Tree, WordSegmenter
 };
