@@ -8,8 +8,8 @@ import type { TreeNode } from './types/tree';
 export class Probe {
   public readonly result: ParserResult;
 
-  public constructor ( public readonly text: string, options?: ProbeOptions ) {
-    this.result = new TextParser().parse( text );
+  public constructor ( public readonly text: string, private readonly options?: ProbeOptions ) {
+    this.result = new TextParser( options?.parser ).parse( text );
   }
 
   public tree () : TreeNode {
