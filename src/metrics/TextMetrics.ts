@@ -34,4 +34,13 @@ export class TextMetrics implements TextMetricsResult {
   public readonly averageParagraphLength: number;
   public readonly shortestParagraphLength: number;
   public readonly longestParagraphLength: number;
+
+  public constructor ( { text, sentences, paragraphs, words, graphemes }: ParseResult ) {
+    const wordSegments = words.filter( ( { type, wordLike } ) => wordLike || type === 'word' || type === 'number' );
+    const wordLengths: number[] = [], sentenceLengths: number[] = [], paragraphLengths: number[] = [];
+    const distribution: Record< number, number > = {};
+
+    let graphemeIndex = 0, letters = 0, numbers = 0, whitespace = 0, punctuation = 0, symbols = 0, emoji = 0;
+    let shortestWord = '', longestWord = '', shortestLength = Infinity, longestLength = 0;
+  }
 }
