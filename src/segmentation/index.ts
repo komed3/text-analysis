@@ -1,4 +1,4 @@
-import type { SegmenterOptions } from '../types/segmentation';
+import type { ISegmenter, SegmenterLike, SegmenterOptions } from '../types/segmentation';
 import { GraphemeSegmenter } from './GraphemeSegmenter';
 import { ParagraphSegmenter } from './ParagraphSegmenter';
 import { SentenceSegmenter } from './SentenceSegmenter';
@@ -11,3 +11,7 @@ export default ( {
   word: ( options?: SegmenterOptions ) => new WordSegmenter( options ),
   grapheme: ( options?: SegmenterOptions ) => new GraphemeSegmenter( options )
 } ) as const;
+
+
+export const resolveSegmenter = ( segmenter: SegmenterLike, options?: SegmenterOptions ) : ISegmenter => {
+}
