@@ -25,7 +25,7 @@ export class Probe {
 
   public get stats () : ProbeStats {
     return {
-      text: this.textMetrics ??= new TextMetrics( this.result ),
+      ...( this.textMetrics ??= new TextMetrics( this.result ) ),
       syllables: this.syllableMetrics ??= new SyllableMetrics()
     };
   }
