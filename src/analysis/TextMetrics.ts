@@ -1,3 +1,4 @@
+import type { Stats } from '../types/analysis';
 import type { ParserResult } from '../types/parser';
 
 
@@ -26,31 +27,18 @@ export class TextMetrics {
   public readonly longestWord: string;
   public readonly wordLengthDistribution: Readonly< Record< number, number > >;
 
-  public readonly sentences: number;
-  public readonly totalSentenceLength: number;
-  public readonly averageSentenceLength: number;
-  public readonly medianSentenceLength: number;
-  public readonly shortestSentenceLength: number;
-  public readonly longestSentenceLength: number;
+  public readonly sentences: Stats;
+  public readonly paragraphs: Stats;
 
-  public readonly paragraphs: number;
-  public readonly totalParagraphLength: number;
-  public readonly averageParagraphLength: number;
-  public readonly medianParagraphLength: number;
-  public readonly shortestParagraphLength: number;
-  public readonly longestParagraphLength: number;
+  private getStats ( values: readonly number[] ) : Stats {
+    if ( ! values.length ) return { count: 0, total: 0, average: 0, median: 0, min: 0, max: 0 };
 
-  private getStats ( values: readonly number[] ) {
-    if ( ! values.length ) return { total: 0, average: 0, median: 0, min: 0, max: 0 };
-
-    const sorted = [ ...values ].sort( ( a, b ) => a - b );
-    const total = sorted.reduce( ( sum, value ) => sum + value, 0 );
-    const middle = Math.floor( sorted.length / 2 );
+    const sorted = [ ...values ].sort( ( a, b ) => a - b ), count = sorted.length;
+    const total = sorted.reduce( ( sum, v ) => sum + v, 0 ), middle = Math.floor( count / 2 );
 
     return {
-      total, average: total / sorted.length,
-      median: sorted.length % 2 ? sorted[ middle ] : ( sorted[ middle - 1 ] + sorted[ middle ] ) / 2,
-      min: sorted[ 0 ], max: sorted[ sorted.length - 1 ]
+      count, total, average: total / count, min: sorted[ 0 ], max: sorted[ count - 1 ],
+      median: count % 2 ? sorted[ middle ] : ( sorted[ middle - 1 ] + sorted[ middle ] ) / 2
     };
   }
 
@@ -109,8 +97,6 @@ export class TextMetrics {
     }
 
     const wordStats = this.getStats( wordLengths );
-    const sentenceStats = this.getStats( sentenceLengths );
-    const paragraphStats = this.getStats( paragraphLengths );
 
     this.codeUnits = text.length;
     this.characters = graphemes.length;
@@ -132,18 +118,7 @@ export class TextMetrics {
     this.longestWord = longestWord;
     this.wordLengthDistribution = distribution;
 
-    this.sentences = validSentences.length;
-    this.totalSentenceLength = sentenceStats.total;
-    this.averageSentenceLength = sentenceStats.average;
-    this.medianSentenceLength = sentenceStats.median;
-    this.shortestSentenceLength = sentenceStats.min;
-    this.longestSentenceLength = sentenceStats.max;
-
-    this.paragraphs = paragraphs.length;
-    this.totalParagraphLength = paragraphStats.total;
-    this.averageParagraphLength = paragraphStats.average;
-    this.medianParagraphLength = paragraphStats.median;
-    this.shortestParagraphLength = paragraphStats.min;
-    this.longestParagraphLength = paragraphStats.max;
+    this.sentences = this.getStats( sentenceLengths );
+    this.paragraphs = this.getStats( paragraphLengths );
   }
 }
