@@ -48,8 +48,8 @@ export class TextMetrics implements TextMetricsResult {
     const wordLengths: number[] = [], sentenceLengths: number[] = [], paragraphLengths: number[] = [];
     const distribution: Record< number, number > = {};
 
-    let graphemeIndex = 0, letters = 0, numbers = 0, whitespace = 0, punctuation = 0, symbols = 0, emoji = 0;
-    let shortestWord = '', longestWord = '', shortestLength = Infinity, longestLength = 0;
+    let graphemeIdx = 0, letters = 0, numbers = 0, whitespace = 0, punctuation = 0, symbols = 0, emoji = 0;
+    let shortestWord = '', longestWord = '', shortestLen = Infinity, longestLen = 0;
 
     for ( const { type } of graphemes ) {
       if ( type === 'word' ) letters++;
@@ -64,14 +64,14 @@ export class TextMetrics implements TextMetricsResult {
       const end = start + length;
       let len = 0;
 
-      while ( graphemeIndex < graphemes.length && graphemes[ graphemeIndex ].start < start ) graphemeIndex++;
-      while ( graphemeIndex < graphemes.length && graphemes[ graphemeIndex ].start < end ) len++, graphemeIndex++;
+      while ( graphemeIdx < graphemes.length && graphemes[ graphemeIdx ].start < start ) graphemeIdx++;
+      while ( graphemeIdx < graphemes.length && graphemes[ graphemeIdx ].start < end ) len++, graphemeIdx++;
 
       wordLengths.push( len );
       distribution[ len ] = ( distribution[ len ] ?? 0 ) + 1;
 
-      if ( len < shortestLength ) shortestWord = text, shortestLength = len;
-      if ( len > longestLength ) longestWord = text, longestLength = len;
+      if ( len < shortestLen ) shortestWord = text, shortestLen = len;
+      if ( len > longestLen ) longestWord = text, longestLen = len;
     }
   }
 }
