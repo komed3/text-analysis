@@ -1,7 +1,8 @@
 import { TextParser } from './parsing/TextParser';
 import { Tree } from './parsing/Tree';
-import { EnglishSyllabifier } from './syllables';
+import { EnglishSyllabifier, resolveSyllabifier } from './syllables';
 import type { ParserResult } from './types/parser';
+import type { ProbeOptions } from './types/probe';
 import type { SyllableIterator } from './types/syllables';
 import type { TreeNode } from './types/tree';
 
@@ -11,10 +12,10 @@ export class Probe {
   public readonly tree: TreeNode;
   public readonly syllables: SyllableIterator;
 
-  public constructor ( text: string ) {
-    this.result = new TextParser().parse( text );
+  public constructor ( text: string, { parser, syllabifier = EnglishSyllabifier, syllables }: ProbeOptions = {} ) {
+    this.result = new TextParser( parser ).parse( text );
     this.tree = new Tree( this.result ).root;
-    this.syllables = new EnglishSyllabifier().each( this.result.words );
+    this.syllables = resolveSyllabifier( syllabifier ).each( this.result.words, syllables );
   }
 }
 
