@@ -13,7 +13,9 @@ const factory = {
 } as const;
 
 
+export { GraphemeSegmenter, ParagraphSegmenter, SentenceSegmenter, WordSegmenter };
 export default factory;
+
 
 export const resolveSegmenter = ( segmenter: SegmenterLike, options?: SegmenterOptions ) : ISegmenter => {
   if ( typeof segmenter === 'string' && segmenter in factory ) return factory[ segmenter ]( options );
