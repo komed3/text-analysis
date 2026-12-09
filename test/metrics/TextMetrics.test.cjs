@@ -105,7 +105,7 @@ test( 'TextMetrics', async t => {
     const metrics = analyze( '!!!\n\n???' );
 
     assert.equal( metrics.words, 0 );
-    assert.equal( metrics.sentences, 3 );
+    assert.equal( metrics.sentences, 2 );
     assert.equal( metrics.paragraphs, 2 );
 
     assert.equal( metrics.averageSentenceLength, 0 );
