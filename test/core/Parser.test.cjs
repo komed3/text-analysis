@@ -19,4 +19,11 @@ test( 'Parser', async t => {
     assert.deepEqual( result.words.map( ( { text } ) => text ), [ 'Hello', ' ', 'world', '.', ' ', 'Goodbye', '!' ] );
     assert.deepEqual( result.graphemes.map( ( { text } ) => text ).join( '' ), result.text );
   } );
+
+  await t.test( 'preserves paragraph boundaries and line endings', () => {
+    const result = new Parser().parse( 'First paragraph.\r\n\r\nSecond paragraph.' );
+
+    assert.deepEqual( result.paragraphs.map( ( { text } ) => text ), [ 'First paragraph.', 'Second paragraph.' ] );
+    assert.equal( result.paragraphs[ 1 ].start, 20 );
+  } );
 } );
