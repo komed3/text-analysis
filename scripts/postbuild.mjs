@@ -17,4 +17,7 @@ const commit = execFileSync( 'git', [ 'rev-parse', '--short', 'HEAD' ], { encodi
 const preamble = `/*!\n * ${ name } v${ version }\n * ${ copyright }\n * Build: ${ commit }\n */\n\n`;
 
 const bundle = await readFile( 'dist/bundle.js', 'utf8' );
-await writeFile( 'dist/bundle.js', preamble + bundle );
+const renamed = bundle.replace( 'var textprobe=(()=>{', 'var _textprobe=(()=>{' );
+if ( renamed === escaped ) throw new Error( 'Bundle entry point not found.' );
+
+await writeFile( 'dist/bundle.js', preamble + renamed + 'var textprobe=_textprobe.default;\n' );
