@@ -16,5 +16,13 @@ export abstract class Syllabifier implements ISyllabifier {
 
     this.adjustNuclei( word, nuclei );
     const boundaries: number[] = [];
+
+    for ( let i = 0; i < nuclei.length - 1; i++ ) {
+      const cluster = word.slice( nuclei[ i ].end, nuclei[ i + 1 ].start ).toLowerCase();
+      if ( ! cluster ) continue;
+
+      const onsetLength = this.onsets.find( v => cluster.endsWith( v ) )?.length ?? 1;
+      boundaries.push( nuclei[ i + 1 ].start - onsetLength );
+    }
   }
 }
