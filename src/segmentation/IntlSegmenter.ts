@@ -12,5 +12,18 @@ export class IntlSegmenter implements ISegmenter {
     this.segmenter = new Intl.Segmenter( locale, { granularity } );
   }
 
-  public segment ( text: string ) : readonly Segment[] {}
+  public segment ( text: string ) : readonly Segment[] {
+    const segments: Segment[] = [];
+
+    for ( const item of this.segmenter.segment( text ) ) {
+      const length = item.segment.length;
+
+      segments.push( {
+        type: this.getType( item ), text: item.segment, start: item.index, end: item.index + length, length: length,
+        ...( item.isWordLike !== undefined ? { wordLike: item.isWordLike } : {} )
+      } );
+    }
+
+    return segments;
+  }
 }
