@@ -107,5 +107,9 @@ export class TextMetrics implements TextMetricsResult {
     this.symbols = symbols;
     this.emoji = emoji;
     this.lineBreaks = text.match( lineBreak )?.length ?? 0;
+
+    this.words = wordSegments.length;
+    this.sentences = sentences.length;
+    this.paragraphs = paragraphs.length;
   }
 }
