@@ -13,7 +13,7 @@ export class Probe {
   public readonly tree: TreeNode;
   public readonly syllables: SyllableIterator;
 
-  private _textMetrics?: TextMetrics;
+  private textMetrics?: TextMetrics;
 
   public constructor ( public readonly text: string, { parser, syllabifier = EnglishSyllabifier, syllables }: ProbeOptions = {} ) {
     this.result = new TextParser( parser ).parse( text );
@@ -21,8 +21,8 @@ export class Probe {
     this.syllables = resolveSyllabifier( syllabifier ).each( this.result.words, syllables );
   }
 
-  public get textMetrics () : TextMetrics {
-    return this._textMetrics ??= new TextMetrics( this.result );
+  public get stats () : TextMetrics {
+    return this.textMetrics ??= new TextMetrics( this.result );
   }
 }
 
