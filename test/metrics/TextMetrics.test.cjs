@@ -34,4 +34,14 @@ test( 'TextMetrics', async t => {
     assert.equal( metrics.shortestParagraphLength, 0 );
     assert.equal( metrics.longestParagraphLength, 0 );
   } );
+
+  await t.test( 'counts text units and structural elements', () => {
+    const metrics = analyze( 'Hello world. Goodbye!' );
+
+    assert.equal( metrics.codeUnits, 21 );
+    assert.equal( metrics.characters, 21 );
+    assert.equal( metrics.words, 3 );
+    assert.equal( metrics.sentences, 2 );
+    assert.equal( metrics.paragraphs, 1 );
+  } );
 } );
