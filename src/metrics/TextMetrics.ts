@@ -73,5 +73,29 @@ export class TextMetrics implements TextMetricsResult {
       if ( len < shortestLen ) shortestWord = text, shortestLen = len;
       if ( len > longestLen ) longestWord = text, longestLen = len;
     }
+
+    let wordIdx = 0;
+
+    for ( const { start, length } of sentences ) {
+      const end = start + length;
+      let count = 0;
+
+      while ( wordIdx < wordSegments.length && wordSegments[ wordIdx ].start < start ) wordIdx++;
+      while ( wordIdx < wordSegments.length && wordSegments[ wordIdx ].start < end ) count++, wordIdx++;
+
+      sentenceLengths.push( count );
+    }
+
+    wordIdx = 0;
+
+    for ( const { start, length } of paragraphs ) {
+      const end = start + length;
+      let count = 0;
+
+      while ( wordIdx < wordSegments.length && wordSegments[ wordIdx ].start < start ) wordIdx++;
+      while ( wordIdx < wordSegments.length && wordSegments[ wordIdx ].start < end ) count++, wordIdx++;
+
+      paragraphLengths.push( count );
+    }
   }
 }
