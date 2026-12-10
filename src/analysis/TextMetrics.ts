@@ -26,4 +26,22 @@ export class TextMetrics implements ITextMetrics {
   public readonly uppercase: number;
   public readonly uppercaseRatio: number;
   public readonly hasNumbers: boolean;
+
+  public constructor ( private readonly result: ParserResult ) {}
+
+  public wordLengthDistribution () : Distribution {}
+
+  public sentenceLengthDistribution () : Distribution {}
+
+  public paragraphLengthDistribution () : Distribution {}
+
+  public wordFrequency () : Frequency {}
+
+  public uniqueWords () : readonly string[] {}
+
+  public hapaxLegomena () : readonly string[] {}
+
+  public shortWords () : readonly string[] {}
+
+  public longWords () : readonly string[] {}
 }
