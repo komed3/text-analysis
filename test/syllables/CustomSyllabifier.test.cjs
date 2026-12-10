@@ -23,4 +23,9 @@ test( 'CustomSyllabifier', async t => {
       word: 'custom', start: 0, syllables: [ { text: 'custom', start: 0, end: 6, length: 6 } ], count: 1
     } );
   } );
+
+  await t.test( 'returns a custom syllabifier instance unchanged', async () => {
+    const syllabifier = new CustomSyllabifier();
+    strictEqual( resolveSyllabifier( syllabifier ), syllabifier );
+  } );
 } );
