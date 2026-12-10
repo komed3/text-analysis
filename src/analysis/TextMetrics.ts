@@ -13,25 +13,6 @@ export class TextMetrics implements ITextMetrics {
   private readonly wordSegments: readonly Segment[];
   private frequency?: Frequency;
 
-  private getRangeLengths ( segments: readonly Segment[], valide?: ( segment: Segment ) => boolean ) : number[] {
-    const len = this.wordSegments.length, lengths: number[] = [];
-    let idx = 0;
-
-    for ( const segment of segments ) {
-      if ( valide && ! valide( segment ) ) continue;
-
-      const { start, end } = segment;
-      let count = 0;
-
-      while ( idx < len && this.wordSegments[ idx ].start < start ) idx++;
-      while ( idx < len && this.wordSegments[ idx ].start < end ) count++, idx++;
-
-      lengths.push( count );
-    }
-
-    return lengths;
-  }
-
   public readonly codeUnits: number;
   public readonly characters: number;
   public readonly letters: number;
