@@ -12,3 +12,15 @@ class CustomSyllabifier {
 
   each () { return [] }
 }
+
+
+test( 'CustomSyllabifier', async t => {
+  await t.test( 'resolves a custom syllabifier class', async () => {
+    const syllabifier = resolveSyllabifier( CustomSyllabifier );
+
+    ok( syllabifier instanceof CustomSyllabifier );
+    deepEqual( syllabifier.syllabify( 'custom' ), {
+      word: 'custom', start: 0, syllables: [ { text: 'custom', start: 0, end: 6, length: 6 } ], count: 1
+    } );
+  } );
+} );
