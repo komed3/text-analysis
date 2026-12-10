@@ -16,3 +16,7 @@ require( './syllables/GermanSyllabifier.test.cjs' );
 
 require( './parsing/TextParser.test.cjs' );
 require( './parsing/Tree.test.cjs' );
+
+// --- analysis ---
+
+require( './analysis/TextMetrics.test.cjs' );
