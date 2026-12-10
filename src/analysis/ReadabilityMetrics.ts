@@ -76,4 +76,8 @@ export class ReadabilityMetrics {
   public gunningFog () : number {
     return this.words && this.sentences ? 0.4 * ( this.wordsPerSentence + this.polysyllabicWords / this.syllabifiedWords * 100 ) : 0;
   }
+
+  public smog () : number {
+    return this.words && this.sentences && this.syllabifiedWords ? 1.043 * Math.sqrt( this.polysyllabicWords * 30 / this.sentences ) + 3.1291 : 0;
+  }
 }
