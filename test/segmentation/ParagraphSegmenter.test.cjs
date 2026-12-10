@@ -28,4 +28,8 @@ test( 'ParagraphSegmenter', async t => {
       { type: 'paragraph', text: 'Two', start: 5, end: 8, length: 3 }
     ] );
   } );
+
+  await t.test( 'returns no segments for empty text', async () => {
+    deepEqual( segmenter.segment( '' ), [] );
+  } );
 } );
