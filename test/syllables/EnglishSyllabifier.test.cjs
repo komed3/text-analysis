@@ -18,4 +18,10 @@ test( 'EnglishSyllabifier', async t => {
     deepEqual( syllabifier.syllabify( 'beautiful' ).syllables.map( ( { text } ) => text ), [ 'beau', 'ti', 'ful' ] );
     deepEqual( syllabifier.syllabify( 'teacher' ).syllables.map( ( { text } ) => text ), [ 'tea', 'cher' ] );
   } );
+
+  await t.test( 'handles silent e', async () => {
+    deepEqual( syllabifier.syllabify( 'make' ).syllables.map( ( { text } ) => text ), [ 'make' ] );
+    deepEqual( syllabifier.syllabify( 'fire' ).syllables.map( ( { text } ) => text ), [ 'fire' ] );
+    deepEqual( syllabifier.syllabify( 'table' ).syllables.map( ( { text } ) => text ), [ 'ta', 'ble' ] );
+  } );
 } );
