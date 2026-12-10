@@ -42,4 +42,8 @@ export class ReadabilityMetrics {
   public fleschDE () : number {
     return this.words && this.sentences ? 180 - this.wordsPerSentence - 58.5 * this.syllablesPerWord : 0;
   }
+
+  public fleschKincaid () : number {
+    return this.words && this.sentences ? 0.39 * this.wordsPerSentence + 11.8 * this.syllablesPerWord - 15.59 : 0;
+  }
 }
