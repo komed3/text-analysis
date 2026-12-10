@@ -99,9 +99,13 @@ export class TextMetrics implements ITextMetrics {
     }, Object.create( null ) );
   }
 
-  public uniqueWords () : readonly string[] {}
+  public uniqueWords () : readonly string[] {
+    return Object.keys( this.wordFrequency() );
+  }
 
-  public hapaxLegomena () : readonly string[] {}
+  public hapaxLegomena () : readonly string[] {
+    return Object.entries( this.wordFrequency() ).filter( ( [ , c ] ) => c === 1 ).map( ( [ w ] ) => w );
+  }
 
   public shortWords () : readonly string[] {}
 
