@@ -34,11 +34,18 @@ export interface ITextMetrics {
   wordLengthDistribution () : Distribution;
   sentenceLengthDistribution () : Distribution;
   paragraphLengthDistribution () : Distribution;
+
   wordFrequency () : Frequency;
+
   uniqueWords () : readonly string[];
   hapaxLegomena () : readonly string[];
-  shortWords () : readonly string[];
-  longWords () : readonly string[];
+
+  shortWords ( max?: number ) : readonly string[];
+  longWords ( min?: number ) : readonly string[];
+  shortWordRatio ( max?: number ) : number;
+  longWordRatio ( min?: number ) : number;
+
+  honoresR () : number;
 }
 
 export interface ISyllablesMetrics extends Metric {
