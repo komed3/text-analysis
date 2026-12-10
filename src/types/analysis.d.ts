@@ -42,7 +42,11 @@ export interface ITextMetrics {
 }
 
 export interface ISyllablesMetrics extends Metric {
+  readonly words: Metric;
+
   readonly shortestSyllable: string;
   readonly longestSyllable: string;
-  readonly syllableLengthDistribution: Distribution;
+
+  syllableLengthDistribution () : Distribution;
+  syllablesPerWordDistribution () : Distribution;
 }
