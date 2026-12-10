@@ -32,7 +32,7 @@ export class ReadabilityMetrics {
     );
 
     this.letters = text.letters;
-    this.characters = text.letters + text.numbers;
+    this.characters = text.characters - text.whitespace;
   }
 
   public fleschReadingEase () : number {
@@ -92,7 +92,7 @@ export class ReadabilityMetrics {
   }
 
   public smog () : number {
-    return this.words && this.sentences && this.syllabifiedWords
+    return this.sentences >= 30 && this.syllabifiedWords
       ? 1.043 * Math.sqrt( this.polysyllabicWords * 30 / this.sentences ) + 3.1291
       : 0;
   }
