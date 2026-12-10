@@ -54,4 +54,14 @@ export class SyllablesMetrics implements ISyllablesMetrics {
   public syllablesPerWordDistribution () : Distribution {
     return getDistribution( this.wordLengths );
   }
+
+  public monosyllabicWords () : number {
+    return this.syllablesPerWordDistribution()[ 1 ] ?? 0;
+  }
+
+  public polysyllabicWords ( min: number = 3 ) : number {
+    return Object.entries( this.syllablesPerWordDistribution() ).reduce(
+      ( total, [ c, words ] ) => Number( c ) >= min ? total + words : total, 0
+    );
+  }
 }
