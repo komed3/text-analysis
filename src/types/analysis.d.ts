@@ -56,4 +56,7 @@ export interface ISyllablesMetrics extends Metric {
 
   syllableLengthDistribution () : Distribution;
   syllablesPerWordDistribution () : Distribution;
+
+  monosyllabicWords () : number;
+  polysyllabicWords ( min?: number ) : number;
 }
