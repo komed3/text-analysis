@@ -33,25 +33,12 @@ test( 'GermanSyllabifier', async t => {
     deepEqual( [ ...syllabifier.each( [
       { type: 'word', text: 'Banane', start: 3, end: 9, length: 6 },
       { type: 'number', text: '123', start: 10, end: 13, length: 3 }
-    ] ) ], [
-      {
-        word: 'Banane',
-        start: 3,
-        syllables: [
-          { text: 'Ba', start: 0, end: 2, length: 2 },
-          { text: 'na', start: 2, end: 4, length: 2 },
-          { text: 'ne', start: 4, end: 6, length: 2 }
-        ],
-        count: 3
-      },
-      {
-        word: '123',
-        start: 10,
-        syllables: [
-          { text: '123', start: 0, end: 3, length: 3 }
-        ],
-        count: 1
-      }
-    ] );
+    ] ) ], [ { word: 'Banane', start: 3, syllables: [
+      { text: 'Ba', start: 0, end: 2, length: 2 },
+      { text: 'na', start: 2, end: 4, length: 2 },
+      { text: 'ne', start: 4, end: 6, length: 2 }
+    ], count: 3 }, { word: '123', start: 10, syllables: [
+      { text: '123', start: 0, end: 3, length: 3 }
+    ], count: 1 } ] );
   } );
 } );
