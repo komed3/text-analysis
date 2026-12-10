@@ -8,26 +8,24 @@ export class Tree {
 
   public constructor ( { text, paragraphs, sentences, words, graphemes }: ParserResult, syllables: SyllableIterator = [] ) {
     const root: MutableTreeNode = { type: 'text', text, start: 0, end: text.length, length: text.length, children: [] };
-    const nodes: { node: MutableTreeNode; depth: number }[] = [ { node: root, depth: 0 } ], results = [ ...syllables ];
+    const nodes = [ root ];
 
-    const syllableSegments = words.flatMap( ( { start }, i ) => results[ i ]?.syllables.map( part => ( {
+    const syllableSegments = [ ...syllables ].flatMap( ( { start, syllables } ) => syllables.map( part => ( {
       type: 'syllable' as const, ...part, start: start + part.start, end: start + part.end
-    } ) ) ?? [] );
+    } ) ) );
 
-    for ( const segments of [ paragraphs, sentences, words, syllableSegments, graphemes ] ) for ( const segment of segments ) {
-      let parent = root, depth = 0;
+    const segments = [ ...paragraphs, ...sentences, ...words, ...syllableSegments, ...graphemes ]
+      .sort( ( a, b ) => a.start - b.start || b.end - a.end );
 
-      for ( const { node, depth: level } of nodes )
-        if ( level > depth && node.start <= segment.start && node.end >= segment.end )
-          parent = node, depth = level;
+    for ( const segment of segments ) {
+      while ( nodes.length > 1 && ( nodes.at( -1 )!.start > segment.start || nodes.at( -1 )!.end < segment.end ) )
+        nodes.pop();
 
       const node: MutableTreeNode = { ...segment, children: [] };
-
-      parent.children.push( node );
-      nodes.push( { node, depth: depth + 1 } );
+      nodes.at( -1 )!.children.push( node );
+      nodes.push( node );
     }
 
-    for ( const { node: { children } } of nodes ) children.sort( ( a, b ) => a.start - b.start );
     this.root = root;
   }
 }
