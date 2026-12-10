@@ -19,10 +19,12 @@ export const getRangeLengths = ( ranges: readonly Segment[], segments: readonly 
   const length = segments.length, lengths: number[] = [];
   let idx = 0;
 
-  for ( const { start, end, ...segment } of ranges ) {
-    if ( valid && ! valid( { start, end, ...segment } ) ) continue;
+  for ( const segment of ranges ) {
+    if ( valid && ! valid( segment ) ) continue;
 
+    const { start, end } = segment;
     let count = 0;
+
     while ( idx < length && segments[ idx ].start < start ) idx++;
     while ( idx < length && segments[ idx ].start < end ) count++, idx++;
 
