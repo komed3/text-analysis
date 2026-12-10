@@ -7,6 +7,8 @@ export interface Metric {
   readonly max: number;
 }
 
+export type Distribution = Readonly< Record< number, number > >;
+
 export interface ITextMetrics {
   readonly codeUnits: number;
   readonly characters: number;
@@ -22,7 +24,11 @@ export interface ITextMetrics {
   readonly paragraphs: Metric;
   readonly shortestWord: string;
   readonly longestWord: string;
-  readonly wordLengthDistribution: Readonly< Record< number, number > >;
+  readonly wordLengthDistribution: Distribution;
 }
 
-export interface ISyllablesMetrics {}
+export interface ISyllablesMetrics extends Metric {
+  readonly shortestSyllable: string;
+  readonly longestSyllable: string;
+  readonly syllableLengthDistribution: Distribution;
+}
