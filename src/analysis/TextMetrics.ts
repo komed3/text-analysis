@@ -90,7 +90,14 @@ export class TextMetrics implements ITextMetrics {
     return getDistribution( getRangeLengths( this.result.paragraphs, this.wordSegments ) );
   }
 
-  public wordFrequency () : Frequency {}
+  public wordFrequency () : Frequency {
+    return this.frequency ??= this.wordSegments.reduce< Record< string, number > >( ( freq, { text } ) => {
+      const word = text.normalize( 'NFC' ).toLowerCase();
+      freq[ word ] = ( freq[ word ] ?? 0 ) + 1;
+
+      return freq;
+    }, Object.create( null ) );
+  }
 
   public uniqueWords () : readonly string[] {}
 
