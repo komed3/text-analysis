@@ -107,11 +107,19 @@ export class TextMetrics implements ITextMetrics {
     return Object.entries( this.wordFrequency() ).filter( ( [ , c ] ) => c === 1 ).map( ( [ word ] ) => word );
   }
 
-  public shortWords () : readonly string[] {
-    return Object.keys( this.wordFrequency() ).filter( word => [ ...word ].length <= 3 );
+  public shortWords ( max: number = 3 ) : readonly string[] {
+    return Object.keys( this.wordFrequency() ).filter( word => [ ...word ].length <= max );
   }
 
-  public longWords () : readonly string[] {
-    return Object.keys( this.wordFrequency() ).filter( word => [ ...word ].length > 6 );
+  public longWords ( min: number = 7 ) : readonly string[] {
+    return Object.keys( this.wordFrequency() ).filter( word => [ ...word ].length >= min );
+  }
+
+  public shortWordRatio ( max: number = 3 ) : number {
+    return this.wordSegments.filter( ( { text } ) => [ ...text ].length <= max ).length / this.wordSegments.length || 0;
+  }
+
+  public longWordRatio ( min: number = 7 ) : number {
+    return this.wordSegments.filter( ( { text } ) => [ ...text ].length >= min ).length / this.wordSegments.length || 0;
   }
 }
