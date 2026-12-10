@@ -8,6 +8,7 @@ export interface Metric {
 }
 
 export type Distribution = Readonly< Record< number, number > >;
+export type Frequency = Readonly< Record< string, number > >;
 
 export interface ITextMetrics {
   readonly codeUnits: number;
@@ -19,12 +20,22 @@ export interface ITextMetrics {
   readonly symbols: number;
   readonly emoji: number;
   readonly lineBreaks: number;
+
   readonly words: Metric;
   readonly sentences: Metric;
   readonly paragraphs: Metric;
+
   readonly shortestWord: string;
   readonly longestWord: string;
   readonly wordLengthDistribution: Distribution;
+  readonly sentenceLengthDistribution: Distribution;
+  readonly paragraphLengthDistribution: Distribution;
+
+  readonly uppercase: number;
+  readonly uppercaseRatio: number;
+  readonly hasNumbers: boolean;
+
+  wordFrequency () : Frequency;
 }
 
 export interface ISyllablesMetrics extends Metric {
