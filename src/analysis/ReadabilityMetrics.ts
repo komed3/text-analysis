@@ -68,4 +68,12 @@ export class ReadabilityMetrics {
   public automatedReadabilityIndex () : number {
     return this.words && this.sentences ? 4.71 * ( this.characters / this.words ) + 0.5 * this.wordsPerSentence - 21.43 : 0;
   }
+
+  public colemanLiau () : number {
+    return this.words ? 0.0588 * ( this.letters * 100 / this.words ) - 0.296 * ( this.sentences * 100 / this.words ) - 15.8 : 0;
+  }
+
+  public gunningFog () : number {
+    return this.words && this.sentences ? 0.4 * ( this.wordsPerSentence + this.polysyllabicWords / this.syllabifiedWords * 100 ) : 0;
+  }
 }
