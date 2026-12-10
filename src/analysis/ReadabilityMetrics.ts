@@ -46,4 +46,8 @@ export class ReadabilityMetrics {
   public fleschKincaid () : number {
     return this.words && this.sentences ? 0.39 * this.wordsPerSentence + 11.8 * this.syllablesPerWord - 15.59 : 0;
   }
+
+  public lix () : number {
+    return this.words && this.sentences ? this.wordsPerSentence + this.longWordRatio * 100 : 0;
+  }
 }
