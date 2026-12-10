@@ -1,6 +1,7 @@
 const { deepEqual } = require( 'node:assert/strict' );
 const test = require( 'node:test' );
 
+
 const { WordSegmenter } = require( '../../dist/cjs' );
 const segmenter = new WordSegmenter( { locale: 'en' } );
 
@@ -23,8 +24,12 @@ test( 'WordSegmenter', async t => {
   } );
 
   await t.test( 'recognizes locale-specific numeric notation', async () => {
-    assert.deepEqual( new WordSegmenter( { locale: 'de' } ).segment( '1.234,5' ), [
+    deepEqual( new WordSegmenter( { locale: 'de' } ).segment( '1.234,5' ), [
       { type: 'number', text: '1.234,5', start: 0, end: 7, length: 7, wordLike: true }
     ] );
+  } );
+
+  await t.test( 'returns no segments for empty text', async () => {
+    deepEqual( segmenter.segment( '' ), [] );
   } );
 } );
