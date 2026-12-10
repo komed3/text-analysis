@@ -1,38 +1,38 @@
 import type { ISegmenter, Segment, SegmenterOptions, SegmentType } from '../types/segments';
 
 
-const whitespace = /^\p{White_Space}+$/u;
-const emoji = /(?:\p{Emoji_Presentation}|\p{Regional_Indicator}|\p{Emoji_Modifier}|\uFE0F|\u20E3)/u;
-const format = /^\p{Cf}+$/u;
-const control = /^\p{Cc}+$/u;
-const number = /^\p{N}+$/u;
-const punctuation = /^\p{P}+$/u;
-const symbol = /^\p{S}+$/u;
-const word = /^[\p{L}\p{M}]+$/u;
-const mark = /^\p{M}+$/u;
-const privateUse = /^\p{Co}+$/u;
-const surrogate = /^\p{Cs}+$/u;
-const unassigned = /^\p{Cn}+$/u;
+const WHITESPACE = /^\p{White_Space}+$/u;
+const EMOJI = /(?:\p{Emoji_Presentation}|\p{Regional_Indicator}|\p{Emoji_Modifier}|\uFE0F|\u20E3)/u;
+const FORMAT = /^\p{Cf}+$/u;
+const CONTROL = /^\p{Cc}+$/u;
+const NUMBER = /^\p{N}+$/u;
+const PUNCTUATION = /^\p{P}+$/u;
+const SYMBOL = /^\p{S}+$/u;
+const WORD = /^[\p{L}\p{M}]+$/u;
+const MARK = /^\p{M}+$/u;
+const PRIVATE = /^\p{Co}+$/u;
+const SURROGATE = /^\p{Cs}+$/u;
+const UNASSIGNED = /^\p{Cn}+$/u;
 
 
 export class IntlSegmenter implements ISegmenter {
   private readonly segmenter: Intl.Segmenter;
 
   protected getType ( { segment, isWordLike }: Intl.SegmentData ) : SegmentType {
-    if ( isWordLike ) return number.test( segment ) ? 'number' : 'word';
+    if ( isWordLike ) return NUMBER.test( segment ) ? 'number' : 'word';
 
-    if ( whitespace.test( segment ) ) return 'whitespace';
-    if ( emoji.test( segment ) ) return 'emoji';
-    if ( format.test( segment ) ) return 'format';
-    if ( control.test( segment ) ) return 'control';
-    if ( number.test( segment ) ) return 'number';
-    if ( punctuation.test( segment ) ) return 'punctuation';
-    if ( symbol.test( segment ) ) return 'symbol';
-    if ( word.test( segment ) ) return 'word';
-    if ( mark.test( segment ) ) return 'mark';
-    if ( privateUse.test( segment ) ) return 'private';
-    if ( surrogate.test( segment ) ) return 'surrogate';
-    if ( unassigned.test( segment ) ) return 'unassigned';
+    if ( WHITESPACE.test( segment ) ) return 'whitespace';
+    if ( EMOJI.test( segment ) ) return 'emoji';
+    if ( FORMAT.test( segment ) ) return 'format';
+    if ( CONTROL.test( segment ) ) return 'control';
+    if ( NUMBER.test( segment ) ) return 'number';
+    if ( PUNCTUATION.test( segment ) ) return 'punctuation';
+    if ( SYMBOL.test( segment ) ) return 'symbol';
+    if ( WORD.test( segment ) ) return 'word';
+    if ( MARK.test( segment ) ) return 'mark';
+    if ( PRIVATE.test( segment ) ) return 'private';
+    if ( SURROGATE.test( segment ) ) return 'surrogate';
+    if ( UNASSIGNED.test( segment ) ) return 'unassigned';
 
     return 'other';
   }

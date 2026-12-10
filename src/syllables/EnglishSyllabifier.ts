@@ -2,8 +2,8 @@ import type { Nucleus } from '../types/syllables';
 import { Syllabifier } from './Syllabifier';
 
 
-const silentEnding = /[b-df-hj-np-tv-z]e$/iu;
-const silentEndingExceptions = /(?:le|ye|ue|oe|ee)$/iu;
+const SILENT = /[b-df-hj-np-tv-z]e$/iu;
+const EXCEPTIONS = /(?:le|ye|ue|oe|ee)$/iu;
 
 
 export class EnglishSyllabifier extends Syllabifier {
@@ -14,7 +14,7 @@ export class EnglishSyllabifier extends Syllabifier {
   ];
 
   protected override adjustNuclei ( word: string, nuclei: Nucleus[] ) : void {
-    if ( nuclei.length > 1 && silentEnding.test( word ) && ! silentEndingExceptions.test( word ) )
+    if ( nuclei.length > 1 && SILENT.test( word ) && ! EXCEPTIONS.test( word ) )
       if ( nuclei[ nuclei.length - 1 ].end === word.length ) nuclei.pop();
   }
 }
