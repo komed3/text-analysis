@@ -1,5 +1,6 @@
 import type { Distribution, ITextMetrics, Metric } from '../types/analysis';
 import type { ParserResult } from '../types/parser';
+import { getMetric } from './utils';
 
 
 const emptySentence = /^\s*$/u;
@@ -27,7 +28,9 @@ export class TextMetrics implements ITextMetrics {
   public readonly uppercaseRatio: number;
   public readonly hasNumbers: boolean;
 
-  public constructor ( private readonly result: ParserResult ) {}
+  public constructor ( private readonly result: ParserResult ) {
+
+  }
 
   public wordLengthDistribution () : Distribution {}
 
