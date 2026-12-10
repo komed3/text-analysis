@@ -24,14 +24,14 @@ import { TextMetrics } from './analysis/TextMetrics';
 import { TextParser } from './parsing/TextParser';
 import { Tree } from './parsing/Tree';
 import { factory, probe, Probe } from './Probe';
-import segmenter, { GraphemeSegmenter, ParagraphSegmenter, resolveSegmenter, SentenceSegmenter, WordSegmenter } from './segmentation';
-import syllabifier, { EnglishSyllabifier, GermanSyllabifier, resolveSyllabifier } from './syllables';
+import SEGMENTER, { GraphemeSegmenter, ParagraphSegmenter, resolveSegmenter, SentenceSegmenter, WordSegmenter } from './segmentation';
+import SYLLABIFIER, { EnglishSyllabifier, GermanSyllabifier, resolveSyllabifier } from './syllables';
 
 
 export {
   EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter, ParagraphSegmenter,
   probe, Probe, ReadabilityMetrics, ReadingDuration, resolveSegmenter, resolveSyllabifier,
-  segmenter, SentenceSegmenter, syllabifier, SyllablesMetrics, TextMetrics, TextParser,
+  SEGMENTER, SentenceSegmenter, SYLLABIFIER, SyllablesMetrics, TextMetrics, TextParser,
   Tree, WordSegmenter
 };
 
@@ -39,7 +39,7 @@ export {
 export const textprobe = Object.assign( Probe, {
   EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter, ParagraphSegmenter,
   probe, ReadabilityMetrics, ReadingDuration, resolveSegmenter, resolveSyllabifier,
-  segmenter, SentenceSegmenter, syllabifier, SyllablesMetrics, TextMetrics, TextParser,
+  SEGMENTER, SentenceSegmenter, SYLLABIFIER, SyllablesMetrics, TextMetrics, TextParser,
   Tree, WordSegmenter
 } );
 
