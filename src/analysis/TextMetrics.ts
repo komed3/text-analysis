@@ -122,4 +122,11 @@ export class TextMetrics implements ITextMetrics {
   public longWordRatio ( min: number = 7 ) : number {
     return this.wordSegments.filter( ( { text } ) => [ ...text ].length >= min ).length / this.wordSegments.length || 0;
   }
+
+  public honoresR () : number {
+    const frequency = Object.values( this.wordFrequency() ), count = this.wordSegments.length;
+    const vocabulary = frequency.length, hapax = frequency.filter( c => c === 1 ).length;
+
+    return count > 1 && vocabulary > hapax ? 100 * Math.log( count ) / ( 1 - hapax / vocabulary ) : 0;
+  }
 }
