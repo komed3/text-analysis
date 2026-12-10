@@ -1,4 +1,4 @@
-import type { Distribution, Metric } from '../types/analysis';
+import type { Distribution, ISyllablesMetrics, Metric } from '../types/analysis';
 import type { SyllableIterator } from '../types/syllables';
 import { getDistribution, getMetric } from './utils';
 
@@ -45,5 +45,13 @@ export class SyllablesMetrics implements ISyllablesMetrics {
 
     this.lengths = lengths;
     this.wordLengths = wordLengths;
+  }
+
+  public syllableLengthDistribution () : Distribution {
+    return getDistribution( this.lengths );
+  }
+
+  public syllablesPerWordDistribution () : Distribution {
+    return getDistribution( this.wordLengths );
   }
 }
