@@ -64,4 +64,8 @@ export class ReadabilityMetrics {
       0.2744 * h + 0.2656 * s - 1.6930
     ];
   }
+
+  public automatedReadabilityIndex () : number {
+    return this.words && this.sentences ? 4.71 * ( this.characters / this.words ) + 0.5 * this.wordsPerSentence - 21.43 : 0;
+  }
 }
