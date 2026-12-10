@@ -9,7 +9,7 @@ export abstract class Syllabifier implements ISyllabifier {
   protected adjustNuclei ( word: string, nuclei: Nucleus[] ) : void {}
 
   public syllabify ( word: string ) : SyllableResult {
-    if ( ! word ) return { word, syllables: [], count: 0 };
+    if ( ! word ) return { word, start: 0, syllables: [], count: 0 };
 
     const nuclei: Nucleus[] = [ ...word.matchAll( this.vowels ) ].map( match => ( {
       start: match.index ?? 0, end: ( match.index ?? 0 ) + match[ 0 ].length
@@ -32,15 +32,15 @@ export abstract class Syllabifier implements ISyllabifier {
       return { text: word.slice( start, end ), start, end, length: end - start };
     } );
 
-    return { word, syllables, count: syllables.length };
+    return { word, start: 0, syllables, count: syllables.length };
   }
 
   public *each ( segments: readonly Segment[], { types = [ 'word' ] }: SyllabifierOptions = {} ) : SyllableIterator {
-    for ( const { type, text, length } of segments ) {
+    for ( const { type, text, start, length } of segments ) {
       if ( ! types.includes( type ) ) continue;
 
-      if ( type === 'word' ) yield this.syllabify( text );
-      else yield { word: text, syllables: [ { text, start: 0, end: length, length } ], count: 1 };
+      if ( type === 'word' ) yield { ...this.syllabify( text ), start };
+      else yield { word: text, start, syllables: [ { text, start: 0, end: length, length } ], count: 1 };
     }
   }
 }
