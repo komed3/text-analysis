@@ -35,7 +35,7 @@ export abstract class Syllabifier implements ISyllabifier {
     return { word, start: 0, syllables, count: syllables.length };
   }
 
-  public *each ( segments: readonly Segment[], { types = [ 'word' ] }: SyllabifierOptions = {} ) : SyllableIterator {
+  public *each ( segments: readonly Segment[], { types = [ 'word', 'number' ] }: SyllabifierOptions = {} ) : SyllableIterator {
     for ( const { type, text, start, length } of segments ) {
       if ( ! types.includes( type ) ) continue;
 
