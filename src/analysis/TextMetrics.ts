@@ -1,6 +1,7 @@
 import type { Distribution, Frequency, ITextMetrics, Metric } from '../types/analysis';
 import type { ParserResult } from '../types/parser';
 import type { Segment } from '../types/segments';
+import { getMetric } from './utils';
 
 
 const EMPTY = /^\s*$/u;
@@ -11,6 +12,8 @@ const UPPER = /\p{Lu}/u;
 export class TextMetrics implements ITextMetrics {
   private readonly wordSegments: readonly Segment[];
   private frequency?: Frequency;
+
+  private getRangeLengths ( segments: readonly Segment[], test: ( text: string ) => boolean = () => true ) : number[] {}
 
   public readonly codeUnits: number;
   public readonly characters: number;
@@ -59,6 +62,26 @@ export class TextMetrics implements ITextMetrics {
       if ( length < shortestLen ) shortestWord = text, shortestLen = length;
       if ( length > longestLen ) longestWord = text, longestLen = length;
     }
+
+    this.codeUnits = text.length;
+    this.characters = graphemes.length;
+    this.letters = letters;
+    this.numbers = numbers;
+    this.whitespace = whitespace;
+    this.punctuation = punctuation;
+    this.symbols = symbols;
+    this.emoji = emoji;
+    this.lineBreaks = text.match( LINEBREAK )?.length ?? 0;
+
+    this.words = getMetric( wordLengths );
+    this.sentences = getMetric( this.getRangeLengths( sentences, text => ! EMPTY.test( text ) ) );
+    this.paragraphs = getMetric( this.getRangeLengths( paragraphs ) );
+
+    this.shortestWord = shortestWord;
+    this.longestWord = longestWord;
+    this.uppercase = uppercase;
+    this.uppercaseRatio = letters ? uppercase / letters : 0;
+    this.hasNumbers = numbers > 0;
   }
 
   public wordLengthDistribution () : Distribution {}
