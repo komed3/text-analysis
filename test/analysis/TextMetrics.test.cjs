@@ -69,4 +69,42 @@ test( 'TextMetrics', async t => {
   await t.test( 'calculates the Honoré R statistic', async () => {
     strictEqual( analyze( 'a b a c' ).honoresR(), 300 * Math.log( 4 ) );
   } );
+
+  await t.test( 'returns zero values for empty text', async () => {
+    const metrics = analyze( '' );
+
+    strictEqual( metrics.codeUnits, 0 );
+    strictEqual( metrics.characters, 0 );
+    strictEqual( metrics.letters, 0 );
+    strictEqual( metrics.numbers, 0 );
+    strictEqual( metrics.whitespace, 0 );
+    strictEqual( metrics.punctuation, 0 );
+    strictEqual( metrics.symbols, 0 );
+    strictEqual( metrics.emoji, 0 );
+    strictEqual( metrics.lineBreaks, 0 );
+
+    deepEqual( metrics.words, { count: 0, total: 0, average: 0, median: 0, min: 0, max: 0 } );
+    deepEqual( metrics.sentences, { count: 0, total: 0, average: 0, median: 0, min: 0, max: 0 } );
+    deepEqual( metrics.paragraphs, { count: 0, total: 0, average: 0, median: 0, min: 0, max: 0 } );
+
+    strictEqual( metrics.shortestWord, '' );
+    strictEqual( metrics.longestWord, '' );
+    strictEqual( metrics.uppercase, 0 );
+    strictEqual( metrics.uppercaseRatio, 0 );
+    strictEqual( metrics.hasNumbers, false );
+
+    deepEqual( metrics.wordLengthDistribution(), {} );
+    deepEqual( metrics.sentenceLengthDistribution(), {} );
+    deepEqual( metrics.paragraphLengthDistribution(), {});
+    deepEqual( { ...metrics.wordFrequency() }, {} );
+
+    deepEqual( metrics.uniqueWords(), [] );
+    deepEqual( metrics.hapaxLegomena(), [] );
+    deepEqual( metrics.shortWords(), [] );
+    deepEqual( metrics.longWords(), []);
+
+    strictEqual( metrics.shortWordRatio(), 0 );
+    strictEqual( metrics.longWordRatio(), 0 );
+    strictEqual( metrics.honoresR(), 0 );
+  } );
 } );
