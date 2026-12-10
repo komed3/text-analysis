@@ -5,6 +5,7 @@ import { TextMetrics } from './analysis/TextMetrics';
 import { TextParser } from './parsing/TextParser';
 import { Tree } from './parsing/Tree';
 import { EnglishSyllabifier, resolveSyllabifier } from './syllables';
+import type { ReadingDurationOptions } from './types/analysis';
 import type { ParserResult } from './types/parser';
 import type { ProbeOptions, ProbeStats } from './types/probe';
 import type { SyllableResult } from './types/syllables';
@@ -40,6 +41,10 @@ export class Probe {
 
   public get tree () : TreeNode {
     return new Tree( this.result ).root;
+  }
+
+  public duration ( options?: ReadingDurationOptions ) : number {
+    return this.readingDuration.calculate( options );
   }
 }
 
