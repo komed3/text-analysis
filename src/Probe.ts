@@ -1,3 +1,4 @@
+import { ReadabilityMetrics } from './analysis/ReadabilityMetrics';
 import { SyllablesMetrics } from './analysis/SyllablesMetrics';
 import { TextMetrics } from './analysis/TextMetrics';
 import { TextParser } from './parsing/TextParser';
@@ -12,6 +13,7 @@ import type { TreeNode } from './types/tree';
 export class Probe {
   private readonly textMetrics: TextMetrics;
   private readonly syllablesMetrics: SyllablesMetrics;
+  private readonly readabilityMetrics: ReadabilityMetrics;
 
   public readonly result: ParserResult;
   public readonly tree: TreeNode;
@@ -24,10 +26,15 @@ export class Probe {
 
     this.textMetrics = new TextMetrics( this.result );
     this.syllablesMetrics = new SyllablesMetrics( this.syllables );
+    this.readabilityMetrics = new ReadabilityMetrics( this.textMetrics, this.syllablesMetrics );
   }
 
   public get stats () : ProbeStats {
     return { text: this.textMetrics, syllables: this.syllablesMetrics };
+  }
+
+  public get readability () : ReadabilityMetrics {
+    return this.readabilityMetrics;
   }
 }
 
