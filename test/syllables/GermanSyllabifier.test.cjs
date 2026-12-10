@@ -29,6 +29,10 @@ test( 'GermanSyllabifier', async t => {
     deepEqual( syllabifier.syllabify( '' ), { word: '', start: 0, syllables: [], count: 0 } );
   } );
 
+  await t.test( 'separates adjacent vowel nuclei', async () => {
+    deepEqual( syllabifier.syllabify( 'Theater' ).syllables.map( ( { text } ) => text ), [ 'The', 'a', 'ter' ] );
+  } );
+
   await t.test( 'iterates over words and numbers with absolute offsets', async () => {
     deepEqual( [ ...syllabifier.each( [
       { type: 'word', text: 'Banane', start: 3, end: 9, length: 6 },
