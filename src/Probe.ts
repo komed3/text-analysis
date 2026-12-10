@@ -40,7 +40,7 @@ export class Probe {
   }
 
   public get tree () : TreeNode {
-    return new Tree( this.result ).root;
+    return new Tree( this.result, this.syllables ).root;
   }
 
   public duration ( options?: ReadingDurationOptions ) : number {
