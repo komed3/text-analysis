@@ -18,8 +18,7 @@ export class Tree {
       .sort( ( a, b ) => a.start - b.start || b.end - a.end );
 
     for ( const segment of segments ) {
-      while ( nodes.length > 1 && ( nodes.at( -1 )!.start > segment.start || nodes.at( -1 )!.end < segment.end ) )
-        nodes.pop();
+      while ( nodes.length > 1 && nodes.at( -1 )!.end <= segment.start ) nodes.pop();
 
       const node: MutableTreeNode = { ...segment, children: [] };
       nodes.at( -1 )!.children.push( node );
