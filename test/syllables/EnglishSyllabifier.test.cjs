@@ -6,4 +6,11 @@ const { EnglishSyllabifier } = require( '../../dist/cjs' );
 const syllabifier = new EnglishSyllabifier();
 
 
-test( 'EnglishSyllabifier', async t => {} );
+test( 'EnglishSyllabifier', async t => {
+  await t.test( 'syllabifies common English words', async () => {
+    deepEqual( syllabifier.syllabify( 'hello' ).syllables.map( ( { text } ) => text ), [ 'hel', 'lo' ] );
+    deepEqual( syllabifier.syllabify( 'banana' ).syllables.map( ( { text } ) => text ), [ 'ba', 'na', 'na' ] );
+    deepEqual( syllabifier.syllabify( 'computer' ).syllables.map( ( { text } ) => text ), [ 'com', 'pu', 'ter' ] );
+    deepEqual( syllabifier.syllabify( 'happy' ).syllables.map( ( { text } ) => text ), [ 'hap', 'py' ] );
+  } );
+} );
