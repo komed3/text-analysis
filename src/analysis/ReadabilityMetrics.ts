@@ -48,7 +48,9 @@ export class ReadabilityMetrics {
   }
 
   public lix () : number {
-    return this.sentences ? this.wordsPerSentence + this.longWordsLix * 100 : 0;
+    return this.sentences
+      ? this.wordsPerSentence + this.longWordsLix * 100
+      : 0;
   }
 
   public wstf () : readonly [ number, number, number, number ] {
@@ -75,8 +77,7 @@ export class ReadabilityMetrics {
 
   public colemanLiau () : number {
     return this.words
-      ? 0.0588 * ( this.letters * 100 / this.words ) -
-        0.296 * ( this.sentences * 100 / this.words ) - 15.8
+      ? 0.0588 * ( this.letters * 100 / this.words ) - 0.296 * ( this.sentences * 100 / this.words ) - 15.8
       : 0;
   }
 
