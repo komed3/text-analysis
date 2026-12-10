@@ -18,6 +18,7 @@ export type * from './types/tree';
 
 
 import { ReadabilityMetrics } from './analysis/ReadabilityMetrics';
+import { ReadingDuration } from './analysis/ReadingDuration';
 import { SyllablesMetrics } from './analysis/SyllablesMetrics';
 import { TextMetrics } from './analysis/TextMetrics';
 import { TextParser } from './parsing/TextParser';
@@ -28,18 +29,18 @@ import syllabifier, { EnglishSyllabifier, GermanSyllabifier, resolveSyllabifier 
 
 
 export {
-  EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter,
-  ParagraphSegmenter, probe, Probe, ReadabilityMetrics, resolveSegmenter,
-  resolveSyllabifier, segmenter, SentenceSegmenter, syllabifier,
-  SyllablesMetrics, TextMetrics, TextParser, Tree, WordSegmenter
+  EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter, ParagraphSegmenter,
+  probe, Probe, ReadabilityMetrics, ReadingDuration, resolveSegmenter, resolveSyllabifier,
+  segmenter, SentenceSegmenter, syllabifier, SyllablesMetrics, TextMetrics, TextParser,
+  Tree, WordSegmenter
 };
 
 
 export const textprobe = Object.assign( Probe, {
-  EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter,
-  ParagraphSegmenter, probe, ReadabilityMetrics, resolveSegmenter,
-  resolveSyllabifier, segmenter, SentenceSegmenter, syllabifier,
-  SyllablesMetrics, TextMetrics, TextParser, Tree, WordSegmenter
+  EnglishSyllabifier, factory, GermanSyllabifier, GraphemeSegmenter, ParagraphSegmenter,
+  probe, ReadabilityMetrics, ReadingDuration, resolveSegmenter, resolveSyllabifier,
+  segmenter, SentenceSegmenter, syllabifier, SyllablesMetrics, TextMetrics, TextParser,
+  Tree, WordSegmenter
 } );
 
 export default textprobe;
