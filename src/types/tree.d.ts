@@ -2,7 +2,7 @@ import type { SegmentType } from './segments';
 
 
 export interface TreeNode {
-  readonly type: 'text' | SegmentType;
+  readonly type: 'text' | 'syllable' | SegmentType;
   readonly text: string;
   readonly start: number;
   readonly length: number;
