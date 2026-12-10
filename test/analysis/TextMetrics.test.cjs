@@ -43,4 +43,12 @@ test( 'TextMetrics', async t => {
     deepEqual( metrics.sentenceLengthDistribution(), { 1: 1, 4: 1 } );
     deepEqual( metrics.paragraphLengthDistribution(), { 5: 1 } );
   } );
+
+  await t.test( 'calculates word frequencies and unique words', async () => {
+    const metrics = analyze( 'Hello hello HELLO world 42 42' );
+
+    deepEqual( { ...metrics.wordFrequency() }, { hello: 3, world: 1, 42: 2 } );
+    deepEqual( metrics.uniqueWords(), [ '42', 'hello', 'world' ] );
+    deepEqual( metrics.hapaxLegomena(), [ 'world' ] );
+  } );
 } );
