@@ -20,10 +20,11 @@ export abstract class Syllabifier implements ISyllabifier {
 
     for ( let i = 0; i < nuclei.length - 1; i++ ) {
       const cluster = word.slice( nuclei[ i ].end, nuclei[ i + 1 ].start ).toLowerCase();
-      if ( ! cluster ) continue;
+      const onsetLength = cluster
+  ? this.onsets.find( v => cluster.endsWith( v ) )?.length ?? 1
+  : 0;
 
-      const onsetLength = this.onsets.find( v => cluster.endsWith( v ) )?.length ?? 1;
-      boundaries.push( nuclei[ i + 1 ].start - onsetLength );
+boundaries.push( nuclei[ i + 1 ].start - onsetLength );
     }
 
     const positions = [ 0, ...boundaries, word.length ];
