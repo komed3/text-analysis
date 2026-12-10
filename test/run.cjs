@@ -9,3 +9,4 @@ require( './segmentation/WordSegmenter.test.cjs' );
 // --- parsing ---
 
 require( './parsing/TextParser.test.cjs' );
+require( './parsing/Tree.test.cjs' );
