@@ -9,6 +9,7 @@ export interface ProbeOptions {
   syllables?: SyllabifierOptions;
 }
 
-export interface ProbeStats extends ITextMetrics {
+export interface ProbeStats {
+  readonly text: ITextMetrics;
   readonly syllables: ISyllablesMetrics;
 }
