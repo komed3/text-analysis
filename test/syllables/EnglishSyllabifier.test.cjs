@@ -34,25 +34,12 @@ test( 'EnglishSyllabifier', async t => {
       { type: 'word', text: 'banana', start: 4, end: 10, length: 6 },
       { type: 'whitespace', text: ' ', start: 10, end: 11, length: 1 },
       { type: 'number', text: '42', start: 11, end: 13, length: 2 }
-    ] ) ], [
-      {
-        word: 'banana',
-        start: 4,
-        syllables: [
-          { text: 'ba', start: 0, end: 2, length: 2 },
-          { text: 'na', start: 2, end: 4, length: 2 },
-          { text: 'na', start: 4, end: 6, length: 2 }
-        ],
-        count: 3
-      },
-      {
-        word: '42',
-        start: 11,
-        syllables: [
-          { text: '42', start: 0, end: 2, length: 2 }
-        ],
-        count: 1
-      }
-    ] );
+    ] ) ], [ { word: 'banana', start: 4, syllables: [
+      { text: 'ba', start: 0, end: 2, length: 2 },
+      { text: 'na', start: 2, end: 4, length: 2 },
+      { text: 'na', start: 4, end: 6, length: 2 }
+    ], count: 3 }, { word: '42', start: 11, syllables: [
+      { text: '42', start: 0, end: 2, length: 2 }
+    ], count: 1 } ] );
   } );
 } );
