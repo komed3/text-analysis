@@ -2,6 +2,7 @@ import type { ISyllablesMetrics, ITextMetrics } from '../types/analysis';
 
 
 export class ReadabilityMetrics {
+  private readonly words: number;
   private readonly sentences: number;
   private readonly syllables: number;
   private readonly syllabifiedWords: number;
@@ -14,6 +15,7 @@ export class ReadabilityMetrics {
   private readonly characters: number;
 
   public constructor ( text: ITextMetrics, syllables: ISyllablesMetrics ) {
+    this.words = text.words.count;
     this.syllabifiedWords = syllables.words.count;
     this.sentences = text.sentences.count;
     this.syllables = syllables.count;
@@ -26,7 +28,7 @@ export class ReadabilityMetrics {
     this.polysyllabicWords = syllables.polysyllabicWords();
 
     this.letters = text.letters;
-    this.characters = text.characters - text.whitespace;
+    this.characters = text.letters + text.numbers;
   }
 
   public fleschReadingEase () : number {
@@ -68,8 +70,8 @@ export class ReadabilityMetrics {
   }
 
   public ari () : number {
-    return this.syllabifiedWords && this.sentences
-      ? 4.71 * ( this.characters / this.syllabifiedWords ) + 0.5 * this.wordsPerSentence - 21.43
+    return this.words && this.sentences
+      ? 4.71 * ( this.characters / this.words ) + 0.5 * this.wordsPerSentence - 21.43
       : 0;
   }
 
