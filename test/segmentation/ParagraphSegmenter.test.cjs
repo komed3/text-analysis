@@ -14,4 +14,11 @@ test( 'ParagraphSegmenter', async t => {
       { type: 'paragraph', text: 'Fourth.', start: 36, end: 43, length: 7 }
     ] );
   } );
+
+  await t.test( 'ignores leading and trailing blank lines', async () => {
+    deepEqual( segmenter.segment( '\n\nFirst\n\n\nSecond\n\n' ), [
+      { type: 'paragraph', text: 'First', start: 2, end: 7, length: 5 },
+      { type: 'paragraph', text: 'Second', start: 10, end: 16, length: 6 }
+    ] );
+  } );
 } );
