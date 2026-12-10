@@ -1,4 +1,5 @@
 import type { Metric } from '../types/analysis';
+import type { Segment } from '../types/segments';
 
 
 export const getMetric = ( values: readonly number[] ) : Metric => {
@@ -11,4 +12,22 @@ export const getMetric = ( values: readonly number[] ) : Metric => {
     count, total, average: total / count, min: sorted[ 0 ], max: sorted[ count - 1 ],
     median: count % 2 ? sorted[ middle ] : ( sorted[ middle - 1 ] + sorted[ middle ] ) / 2
   };
+};
+
+
+export const getRangeLengths = ( ranges: readonly Segment[], segments: readonly Segment[], valid?: ( item: Segment ) => boolean ) : number[] => {
+  const length = segments.length, lengths: number[] = [];
+  let idx = 0;
+
+  for ( const { start, end, ...segment } of ranges ) {
+    if ( valid && ! valid( { start, end, ...segment } ) ) continue;
+
+    let count = 0;
+    while ( idx < length && segments[ idx ].start < start ) idx++;
+    while ( idx < length && segments[ idx ].start < end ) count++, idx++;
+
+    lengths.push( count );
+  }
+
+  return lengths;
 };
