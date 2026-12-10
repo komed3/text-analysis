@@ -15,21 +15,17 @@ export class ReadabilityMetrics {
   private readonly characters: number;
 
   public constructor ( text: ITextMetrics, syllables: ISyllablesMetrics ) {
-    const distribution = syllables.syllablesPerWordDistribution();
-
     this.words = text.words.count;
     this.sentences = text.sentences.count;
-    this.syllables = syllables.words.total;
+    this.syllables = syllables.count;
     this.syllabifiedWords = syllables.words.count;
 
     this.wordsPerSentence = this.sentences ? this.words / this.sentences : 0;
     this.syllablesPerWord = this.syllabifiedWords ? this.syllables / this.syllabifiedWords : 0;
 
     this.longWordRatio = text.longWordRatio();
-    this.monosyllabicWords = distribution[ 1 ] ?? 0;
-    this.polysyllabicWords = Object.entries( distribution ).reduce(
-      ( total, [ c, words ] ) => Number( c ) >= 3 ? total + words : total, 0
-    );
+    this.monosyllabicWords = syllables.monosyllabicWords();
+    this.polysyllabicWords = syllables.polysyllabicWords();
 
     this.letters = text.letters;
     this.characters = text.characters - text.whitespace;
