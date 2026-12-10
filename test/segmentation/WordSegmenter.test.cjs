@@ -21,4 +21,10 @@ test( 'WordSegmenter', async t => {
       { type: 'word', text: "don't", start: 27, end: 32, length: 5, wordLike: true }
     ] );
   } );
+
+  await t.test( 'recognizes locale-specific numeric notation', async () => {
+    assert.deepEqual( new WordSegmenter( { locale: 'de' } ).segment( '1.234,5' ), [
+      { type: 'number', text: '1.234,5', start: 0, end: 7, length: 7, wordLike: true }
+    ] );
+  } );
 } );
