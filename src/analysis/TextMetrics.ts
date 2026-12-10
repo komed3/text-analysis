@@ -1,7 +1,7 @@
 import type { Distribution, Frequency, ITextMetrics, Metric } from '../types/analysis';
 import type { ParserResult } from '../types/parser';
 import type { Segment } from '../types/segments';
-import { getMetric } from './utils';
+import { getMetric, getRangeLengths } from './utils';
 
 
 const EMPTY = /^\s*$/u;
@@ -37,9 +37,9 @@ export class TextMetrics implements ITextMetrics {
     const { text, words, sentences, paragraphs, graphemes } = result;
     this.wordSegments = words.filter( ( { type, wordLike } ) => wordLike || type === 'word' || type === 'number' );
 
-    const len = graphemes.length, wordLengths: number[] = [];
+    const wordLengths = getRangeLengths( this.wordSegments, graphemes );
     let letters = 0, numbers = 0, whitespace = 0, punctuation = 0, symbols = 0, emoji = 0, uppercase = 0;
-    let idx = 0, shortestWord = '', longestWord = '', shortestLen = Infinity, longestLen = 0;
+    let shortestWord = '', longestWord = '', shortestLen = Infinity, longestLen = 0;
 
     for ( const { type, text } of graphemes ) {
       if ( type === 'word' ) letters++, uppercase += UPPER.test( text ) ? 1 : 0;
@@ -50,15 +50,11 @@ export class TextMetrics implements ITextMetrics {
       else if ( type === 'emoji' ) emoji++;
     }
 
-    for ( const { text, start, end } of this.wordSegments ) {
-      let length = 0;
+    for ( const [ idx, length ] of wordLengths.entries() ) {
+      const word = this.wordSegments[ idx ].text;
 
-      while ( idx < len && graphemes[ idx ].start < start ) idx++;
-      while ( idx < len && graphemes[ idx ].start < end ) length++, idx++;
-
-      wordLengths.push( length );
-      if ( length < shortestLen ) shortestWord = text, shortestLen = length;
-      if ( length > longestLen ) longestWord = text, longestLen = length;
+      if ( length < shortestLen ) shortestWord = word, shortestLen = length;
+      if ( length > longestLen ) longestWord = word, longestLen = length;
     }
 
     this.codeUnits = text.length;
@@ -72,8 +68,8 @@ export class TextMetrics implements ITextMetrics {
     this.lineBreaks = text.match( LINEBREAK )?.length ?? 0;
 
     this.words = getMetric( wordLengths );
-    this.sentences = getMetric( this.getRangeLengths( sentences, ( { text } ) => ! EMPTY.test( text ) ) );
-    this.paragraphs = getMetric( this.getRangeLengths( paragraphs ) );
+    this.sentences = getMetric( getRangeLengths( sentences, this.wordSegments, ( { text } ) => ! EMPTY.test( text ) ) );
+    this.paragraphs = getMetric( getRangeLengths( paragraphs, this.wordSegments ) );
 
     this.shortestWord = shortestWord;
     this.longestWord = longestWord;
