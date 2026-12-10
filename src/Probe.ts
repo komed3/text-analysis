@@ -5,14 +5,14 @@ import { Tree } from './parsing/Tree';
 import { EnglishSyllabifier, resolveSyllabifier } from './syllables';
 import type { ParserResult } from './types/parser';
 import type { ProbeOptions, ProbeStats } from './types/probe';
-import type { SyllableIterator } from './types/syllables';
+import type { SyllableResult } from './types/syllables';
 import type { TreeNode } from './types/tree';
 
 
 export class Probe {
   public readonly result: ParserResult;
   public readonly tree: TreeNode;
-  public readonly syllables: SyllableIterator;
+  public readonly syllables: readonly SyllableResult[];
 
   private textMetrics?: TextMetrics;
   private syllablesMetrics?: SyllablesMetrics;
@@ -20,7 +20,7 @@ export class Probe {
   public constructor ( public readonly text: string, { parser, syllabifier = EnglishSyllabifier, syllables }: ProbeOptions = {} ) {
     this.result = new TextParser( parser ).parse( text );
     this.tree = new Tree( this.result ).root;
-    this.syllables = resolveSyllabifier( syllabifier ).each( this.result.words, syllables );
+    this.syllables = [ ...resolveSyllabifier( syllabifier ).each( this.result.words, syllables ) ];
   }
 
   public get stats () : ProbeStats {
