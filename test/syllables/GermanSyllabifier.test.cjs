@@ -13,4 +13,10 @@ test( 'GermanSyllabifier', async t => {
     deepEqual( syllabifier.syllabify( 'Mutter' ).syllables.map( ( { text } ) => text ), [ 'Mut', 'ter' ] );
     deepEqual( syllabifier.syllabify( 'Schokolade' ).syllables.map( ( { text } ) => text ), [ 'Scho', 'ko', 'la', 'de' ] );
   } );
+
+  await t.test( 'recognizes German vowel combinations', async () => {
+    deepEqual( syllabifier.syllabify( 'Bäume' ).syllables.map( ( { text } ) => text ), [ 'Bäu', 'me' ] );
+    deepEqual( syllabifier.syllabify( 'Zeitung' ).syllables.map( ( { text } ) => text ), [ 'Zei', 'tung' ] );
+    deepEqual( syllabifier.syllabify( 'Freund' ).syllables.map( ( { text } ) => text ), [ 'Freund' ] );
+  } );
 } );
