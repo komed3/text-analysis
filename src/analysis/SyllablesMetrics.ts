@@ -39,5 +39,11 @@ export class SyllablesMetrics implements ISyllablesMetrics {
     this.median = median, this.min = min, this.max = max;
 
     this.words = getMetric( wordLengths );
+
+    this.shortestSyllable = shortestSyllable;
+    this.longestSyllable = longestSyllable;
+
+    this.lengths = lengths;
+    this.wordLengths = wordLengths;
   }
 }
