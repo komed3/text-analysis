@@ -14,4 +14,9 @@ export class ReadabilityMetrics {
     const { words: { count: wc }, sentences: { count: sc } } = this.text;
     return wc && sc ? 206.835 - 1.015 * this.wordsPerSentence - 84.6 * this.syllablesPerWord : 0;
   }
+
+  public fleschDE () : number {
+    const { words: { count: wc }, sentences: { count: sc } } = this.text;
+    return wc && sc ? 180 - this.wordsPerSentence - 58.5 * this.syllablesPerWord : 0;
+  }
 }
