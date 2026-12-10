@@ -39,7 +39,7 @@ export class Probe {
     return this.readabilityMetrics;
   }
 
-  public get tree () : TreeNode {
+  public tree () : TreeNode {
     return new Tree( this.result, this.syllables ).root;
   }
 
