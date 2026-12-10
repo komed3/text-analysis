@@ -6,6 +6,10 @@ require( './segmentation/ParagraphSegmenter.test.cjs' );
 require( './segmentation/SentenceSegmenter.test.cjs' );
 require( './segmentation/WordSegmenter.test.cjs' );
 
+// --- syllables ---
+
+require( './syllables/EnglishSyllabifier.test.cjs' );
+
 // --- parsing ---
 
 require( './parsing/TextParser.test.cjs' );
