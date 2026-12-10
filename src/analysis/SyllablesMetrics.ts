@@ -1,8 +1,12 @@
-import type { Distribution, ISyllablesMetrics } from '../types/analysis';
+import type { Distribution, Metric } from '../types/analysis';
 import type { SyllableIterator } from '../types/syllables';
+import { getDistribution, getMetric } from './utils';
 
 
 export class SyllablesMetrics implements ISyllablesMetrics {
+  private readonly lengths: readonly number[];
+  private readonly wordLengths: readonly number[];
+
   public readonly count: number;
   public readonly total: number;
   public readonly average: number;
@@ -10,9 +14,10 @@ export class SyllablesMetrics implements ISyllablesMetrics {
   public readonly min: number;
   public readonly max: number;
 
+  public readonly words: Metric;
+
   public readonly shortestSyllable: string;
   public readonly longestSyllable: string;
-  public readonly syllableLengthDistribution: Distribution;
 
   public constructor ( syllables: SyllableIterator ) {
     const syllableLengths: number[] = [], distribution: Record< number, number > = {};
