@@ -65,4 +65,8 @@ test( 'TextMetrics', async t => {
     strictEqual( metrics.longWordRatio(), 0 );
     strictEqual( metrics.longWordRatio( 5 ), 4 / 6 );
   } );
+
+  await t.test( 'calculates the Honoré R statistic', async () => {
+    strictEqual( analyze( 'a b a c' ).honoresR(), 300 * Math.log( 4 ) );
+  } );
 } );
