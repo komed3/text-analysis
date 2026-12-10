@@ -1,6 +1,6 @@
-import type { Distribution, ITextMetrics, Metric } from '../types/analysis';
+import type { Distribution, Frequency, ITextMetrics, Metric } from '../types/analysis';
 import type { ParserResult } from '../types/parser';
-import { getMetric } from './utils';
+import type { Segment } from '../types/segments';
 
 
 const emptySentence = /^\s*$/u;
@@ -8,6 +8,9 @@ const lineBreak = /\r\n|[\n\r\u2028\u2029]/gu;
 
 
 export class TextMetrics implements ITextMetrics {
+  private readonly wordSegments: readonly Segment[];
+  private frequency?: Frequency;
+
   public readonly codeUnits: number;
   public readonly characters: number;
   public readonly letters: number;
@@ -28,9 +31,7 @@ export class TextMetrics implements ITextMetrics {
   public readonly uppercaseRatio: number;
   public readonly hasNumbers: boolean;
 
-  public constructor ( private readonly result: ParserResult ) {
-
-  }
+  public constructor ( private readonly result: ParserResult ) {}
 
   public wordLengthDistribution () : Distribution {}
 
