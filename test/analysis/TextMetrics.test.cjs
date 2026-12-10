@@ -25,4 +25,14 @@ test( 'TextMetrics', async t => {
     strictEqual( metrics.uppercaseRatio, 0.5 );
     strictEqual( metrics.hasNumbers, true );
   } );
+
+  await t.test( 'calculates word, sentence and paragraph metrics', async () => {
+    const metrics = analyze( 'A bb bb 123. Longword!' );
+
+    deepEqual( metrics.words, { count: 5, total: 16, average: 3.2, median: 2, min: 1, max: 8 } );
+    deepEqual( metrics.sentences, { count: 2, total: 5, average: 2.5, median: 2.5, min: 1, max: 4 } );
+    deepEqual( metrics.paragraphs, { count: 1, total: 5, average: 5, median: 5, min: 5, max: 5 } );
+    strictEqual( metrics.shortestWord, 'A' );
+    strictEqual( metrics.longestWord, 'Longword' );
+  } );
 } );
