@@ -13,4 +13,9 @@ test( 'EnglishSyllabifier', async t => {
     deepEqual( syllabifier.syllabify( 'computer' ).syllables.map( ( { text } ) => text ), [ 'com', 'pu', 'ter' ] );
     deepEqual( syllabifier.syllabify( 'happy' ).syllables.map( ( { text } ) => text ), [ 'hap', 'py' ] );
   } );
+
+  await t.test( 'recognizes vowel combinations', async () => {
+    deepEqual( syllabifier.syllabify( 'beautiful' ).syllables.map( ( { text } ) => text ), [ 'beau', 'ti', 'ful' ] );
+    deepEqual( syllabifier.syllabify( 'teacher' ).syllables.map( ( { text } ) => text ), [ 'tea', 'cher' ] );
+  } );
 } );
