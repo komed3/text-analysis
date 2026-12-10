@@ -1,13 +1,8 @@
-import type { SegmentType } from './segments';
+import type { Segment, SegmentType } from './segments';
 
 
-export interface TreeNode {
+export interface TreeNode extends Omit< Segment, 'type' > {
   readonly type: 'text' | 'syllable' | SegmentType;
-  readonly text: string;
-  readonly start: number;
-  readonly end: number;
-  readonly length: number;
-  readonly wordLike?: boolean;
   readonly children: readonly TreeNode[];
 }
 
