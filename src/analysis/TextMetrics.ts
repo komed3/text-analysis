@@ -1,7 +1,7 @@
 import type { Distribution, Frequency, ITextMetrics, Metric } from '../types/analysis';
 import type { ParserResult } from '../types/parser';
 import type { Segment } from '../types/segments';
-import { getMetric, getRangeLengths } from './utils';
+import { getDistribution, getMetric, getRangeLengths } from './utils';
 
 
 const EMPTY = /^\s*$/u;
@@ -78,11 +78,17 @@ export class TextMetrics implements ITextMetrics {
     this.hasNumbers = numbers > 0;
   }
 
-  public wordLengthDistribution () : Distribution {}
+  public wordLengthDistribution () : Distribution {
+    return getDistribution( getRangeLengths( this.wordSegments, this.result.graphemes ) );
+  }
 
-  public sentenceLengthDistribution () : Distribution {}
+  public sentenceLengthDistribution () : Distribution {
+    return getDistribution( getRangeLengths( this.result.sentences, this.wordSegments, ( { text } ) => ! EMPTY.test( text ) ) );
+  }
 
-  public paragraphLengthDistribution () : Distribution {}
+  public paragraphLengthDistribution () : Distribution {
+    return getDistribution( getRangeLengths( this.result.paragraphs, this.wordSegments ) );
+  }
 
   public wordFrequency () : Frequency {}
 
