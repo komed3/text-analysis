@@ -7,7 +7,7 @@ export interface Metric {
   readonly max: number;
 }
 
-export interface TextMetrics {
+export interface ITextMetrics {
   readonly codeUnits: number;
   readonly characters: number;
   readonly letters: number;
@@ -25,4 +25,4 @@ export interface TextMetrics {
   readonly wordLengthDistribution: Readonly< Record< number, number > >;
 }
 
-export interface SyllablesMetrics {}
+export interface ISyllablesMetrics {}

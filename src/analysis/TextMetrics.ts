@@ -1,4 +1,4 @@
-import type { Metric, TextMetrics as ITextMetrics } from '../types/analysis';
+import type { ITextMetrics, Metric } from '../types/analysis';
 import type { ParserResult } from '../types/parser';
 
 

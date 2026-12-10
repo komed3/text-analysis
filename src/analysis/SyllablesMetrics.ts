@@ -1,4 +1,4 @@
-import type { SyllablesMetrics as ISyllablesMetrics } from '../types/analysis';
+import type { ISyllablesMetrics } from '../types/analysis';
 import { SyllableIterator } from '../types/syllables';
 
 
