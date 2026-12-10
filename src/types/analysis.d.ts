@@ -27,15 +27,18 @@ export interface ITextMetrics {
 
   readonly shortestWord: string;
   readonly longestWord: string;
-  readonly wordLengthDistribution: Distribution;
-  readonly sentenceLengthDistribution: Distribution;
-  readonly paragraphLengthDistribution: Distribution;
-
   readonly uppercase: number;
   readonly uppercaseRatio: number;
   readonly hasNumbers: boolean;
 
+  wordLengthDistribution () : Distribution;
+  sentenceLengthDistribution () : Distribution;
+  paragraphLengthDistribution () : Distribution;
   wordFrequency () : Frequency;
+  uniqueWords () : readonly string[];
+  hapaxLegomena () : readonly string[];
+  shortWords () : readonly string[];
+  longWords () : readonly string[];
 }
 
 export interface ISyllablesMetrics extends Metric {
