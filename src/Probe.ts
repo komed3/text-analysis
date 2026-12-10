@@ -16,12 +16,10 @@ export class Probe {
   private readonly readabilityMetrics: ReadabilityMetrics;
 
   public readonly result: ParserResult;
-  public readonly tree: TreeNode;
   public readonly syllables: readonly SyllableResult[];
 
   public constructor ( public readonly text: string, { parser, syllabifier = EnglishSyllabifier, syllables }: ProbeOptions = {} ) {
     this.result = new TextParser( parser ).parse( text );
-    this.tree = new Tree( this.result ).root;
     this.syllables = [ ...resolveSyllabifier( syllabifier ).each( this.result.words, syllables ) ];
 
     this.textMetrics = new TextMetrics( this.result );
@@ -35,6 +33,10 @@ export class Probe {
 
   public get readability () : ReadabilityMetrics {
     return this.readabilityMetrics;
+  }
+
+  public get tree () : TreeNode {
+    return new Tree( this.result ).root;
   }
 }
 
