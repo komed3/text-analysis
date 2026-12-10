@@ -33,5 +33,11 @@ export class SyllablesMetrics implements ISyllablesMetrics {
         if ( length > longestLen ) longestSyllable = text, longestLen = length;
       }
     }
+
+    const { count, total, average, median, min, max } = getMetric( lengths );
+    this.count = count, this.total = total, this.average = average;
+    this.median = median, this.min = min, this.max = max;
+
+    this.words = getMetric( wordLengths );
   }
 }
