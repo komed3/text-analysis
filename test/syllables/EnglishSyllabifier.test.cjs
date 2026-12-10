@@ -24,4 +24,8 @@ test( 'EnglishSyllabifier', async t => {
     deepEqual( syllabifier.syllabify( 'fire' ).syllables.map( ( { text } ) => text ), [ 'fire' ] );
     deepEqual( syllabifier.syllabify( 'table' ).syllables.map( ( { text } ) => text ), [ 'ta', 'ble' ] );
   } );
+
+  await t.test( 'returns no syllables for empty text', async () => {
+    deepEqual( syllabifier.syllabify( '' ), { word: '', start: 0, syllables: [], count: 0 } );
+  } );
 } );
