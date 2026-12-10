@@ -8,6 +8,7 @@ require( './segmentation/WordSegmenter.test.cjs' );
 
 // --- syllables ---
 
+require( './syllables/CustomSyllabifier.test.cjs' );
 require( './syllables/EnglishSyllabifier.test.cjs' );
 require( './syllables/GermanSyllabifier.test.cjs' );
 
