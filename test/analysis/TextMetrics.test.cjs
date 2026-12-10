@@ -35,4 +35,12 @@ test( 'TextMetrics', async t => {
     strictEqual( metrics.shortestWord, 'A' );
     strictEqual( metrics.longestWord, 'Longword' );
   } );
+
+  await t.test( 'calculates length distributions', async () => {
+    const metrics = analyze( 'A bb bb 123. Longword!' );
+
+    deepEqual( metrics.wordLengthDistribution(), { 1: 1, 2: 2, 3: 1, 8: 1 } );
+    deepEqual( metrics.sentenceLengthDistribution(), { 1: 1, 4: 1 } );
+    deepEqual( metrics.paragraphLengthDistribution(), { 5: 1 } );
+  } );
 } );
