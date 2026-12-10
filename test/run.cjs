@@ -19,4 +19,5 @@ require( './parsing/Tree.test.cjs' );
 
 // --- analysis ---
 
+require( './analysis/SyllablesMetrics.test.cjs' );
 require( './analysis/TextMetrics.test.cjs' );
