@@ -31,4 +31,8 @@ test( 'TextParser', async t => {
       { type: 'punctuation', text: '!', start: 2, end: 3, length: 1 }
     ] );
   } );
+
+  await t.test( 'returns empty segments for empty text', async () => {
+    deepEqual( parser.parse( '' ), { text: '', paragraphs: [], sentences: [], words: [], graphemes: [] } );
+  } );
 } );
