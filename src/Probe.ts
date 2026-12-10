@@ -10,24 +10,24 @@ import type { TreeNode } from './types/tree';
 
 
 export class Probe {
+  private readonly textMetrics: TextMetrics;
+  private readonly syllablesMetrics: SyllablesMetrics;
+
   public readonly result: ParserResult;
   public readonly tree: TreeNode;
   public readonly syllables: readonly SyllableResult[];
-
-  private textMetrics?: TextMetrics;
-  private syllablesMetrics?: SyllablesMetrics;
 
   public constructor ( public readonly text: string, { parser, syllabifier = EnglishSyllabifier, syllables }: ProbeOptions = {} ) {
     this.result = new TextParser( parser ).parse( text );
     this.tree = new Tree( this.result ).root;
     this.syllables = [ ...resolveSyllabifier( syllabifier ).each( this.result.words, syllables ) ];
+
+    this.textMetrics = new TextMetrics( this.result );
+    this.syllablesMetrics = new SyllablesMetrics( this.syllables );
   }
 
   public get stats () : ProbeStats {
-    return {
-      text: this.textMetrics ??= new TextMetrics( this.result ),
-      syllables: this.syllablesMetrics ??= new SyllablesMetrics( this.syllables )
-    };
+    return { text: this.textMetrics, syllables: this.syllablesMetrics };
   }
 }
 
