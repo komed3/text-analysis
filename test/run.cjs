@@ -1,5 +1,6 @@
 // --- segmentation ---
 
+require( './segmentation/CustomSegmenter.test.cjs' );
 require( './segmentation/GraphemeSegmenter.test.cjs' );
 require( './segmentation/ParagraphSegmenter.test.cjs' );
 require( './segmentation/SentenceSegmenter.test.cjs' );
