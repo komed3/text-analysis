@@ -1,4 +1,5 @@
 import { ReadabilityMetrics } from './analysis/ReadabilityMetrics';
+import { ReadingDuration } from './analysis/ReadingDuration';
 import { SyllablesMetrics } from './analysis/SyllablesMetrics';
 import { TextMetrics } from './analysis/TextMetrics';
 import { TextParser } from './parsing/TextParser';
@@ -14,6 +15,7 @@ export class Probe {
   private readonly textMetrics: TextMetrics;
   private readonly syllablesMetrics: SyllablesMetrics;
   private readonly readabilityMetrics: ReadabilityMetrics;
+  private readonly readingDuration: ReadingDuration;
 
   public readonly result: ParserResult;
   public readonly syllables: readonly SyllableResult[];
@@ -25,6 +27,7 @@ export class Probe {
     this.textMetrics = new TextMetrics( this.result );
     this.syllablesMetrics = new SyllablesMetrics( this.syllables );
     this.readabilityMetrics = new ReadabilityMetrics( this.textMetrics, this.syllablesMetrics );
+    this.readingDuration = new ReadingDuration( this.textMetrics );
   }
 
   public get stats () : ProbeStats {
