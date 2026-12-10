@@ -2,7 +2,6 @@ import type { ISyllablesMetrics, ITextMetrics } from '../types/analysis';
 
 
 export class ReadabilityMetrics {
-  private readonly words: number;
   private readonly sentences: number;
   private readonly syllables: number;
   private readonly syllabifiedWords: number;
@@ -15,12 +14,11 @@ export class ReadabilityMetrics {
   private readonly characters: number;
 
   public constructor ( text: ITextMetrics, syllables: ISyllablesMetrics ) {
-    this.words = text.words.count;
+    this.syllabifiedWords = syllables.words.count;
     this.sentences = text.sentences.count;
     this.syllables = syllables.count;
-    this.syllabifiedWords = syllables.words.count;
 
-    this.wordsPerSentence = this.sentences ? this.words / this.sentences : 0;
+    this.wordsPerSentence = this.sentences ? this.syllabifiedWords / this.sentences : 0;
     this.syllablesPerWord = this.syllabifiedWords ? this.syllables / this.syllabifiedWords : 0;
 
     this.longWordRatio = text.longWordRatio();
@@ -32,25 +30,25 @@ export class ReadabilityMetrics {
   }
 
   public fleschReadingEase () : number {
-    return this.words && this.sentences && this.syllabifiedWords
+    return this.sentences && this.syllabifiedWords
       ? 206.835 - 1.015 * this.wordsPerSentence - 84.6 * this.syllablesPerWord
       : 0;
   }
 
   public fleschDE () : number {
-    return this.words && this.sentences && this.syllabifiedWords
+    return this.sentences && this.syllabifiedWords
       ? 180 - this.wordsPerSentence - 58.5 * this.syllablesPerWord
       : 0;
   }
 
   public fleschKincaid () : number {
-    return this.words && this.sentences && this.syllabifiedWords
+    return this.sentences && this.syllabifiedWords
       ? 0.39 * this.wordsPerSentence + 11.8 * this.syllablesPerWord - 15.59
       : 0;
   }
 
   public lix () : number {
-    return this.words && this.sentences
+    return this.sentences
       ? this.wordsPerSentence + this.longWordRatio * 100
       : 0;
   }
@@ -70,19 +68,20 @@ export class ReadabilityMetrics {
   }
 
   public ari () : number {
-    return this.words && this.sentences
-      ? 4.71 * ( this.characters / this.words ) + 0.5 * this.wordsPerSentence - 21.43
+    return this.syllabifiedWords && this.sentences
+      ? 4.71 * ( this.characters / this.syllabifiedWords ) + 0.5 * this.wordsPerSentence - 21.43
       : 0;
   }
 
   public colemanLiau () : number {
-    return this.words
-      ? 0.0588 * ( this.letters * 100 / this.words ) - 0.296 * ( this.sentences * 100 / this.words ) - 15.8
+    return this.syllabifiedWords
+      ? 0.0588 * ( this.letters * 100 / this.syllabifiedWords ) - 0.296 *
+        ( this.sentences * 100 / this.syllabifiedWords ) - 15.8
       : 0;
   }
 
   public gunningFog () : number {
-    return this.words && this.sentences && this.syllabifiedWords
+    return this.sentences && this.syllabifiedWords
       ? 0.4 * ( this.wordsPerSentence + this.polysyllabicWords / this.syllabifiedWords * 100 )
       : 0;
   }
