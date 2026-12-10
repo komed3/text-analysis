@@ -50,4 +50,18 @@ export class ReadabilityMetrics {
   public lix () : number {
     return this.words && this.sentences ? this.wordsPerSentence + this.longWordRatio * 100 : 0;
   }
+
+  public wstf () : readonly [ number, number, number, number ] {
+    if ( ! this.syllabifiedWords || ! this.sentences ) return [ 0, 0, 0, 0 ];
+
+    const h = this.polysyllabicWords / this.syllabifiedWords * 100, s = this.wordsPerSentence;
+    const l = this.longWordRatio * 100, m = this.monosyllabicWords / this.syllabifiedWords * 100;
+
+    return [
+      0.1935 * h + 0.1672 * s + 0.1297 * l - 0.0327 * m - 0.8750,
+      0.2007 * h + 0.1682 * s + 0.1373 * l - 2.7790,
+      0.2963 * h + 0.1905 * s - 1.1144,
+      0.2744 * h + 0.2656 * s - 1.6930
+    ];
+  }
 }
