@@ -21,4 +21,11 @@ test( 'ParagraphSegmenter', async t => {
       { type: 'paragraph', text: 'Second', start: 10, end: 16, length: 6 }
     ] );
   } );
+
+  await t.test( 'supports Unicode line separators', async () => {
+    deepEqual( segmenter.segment( 'One\u2028\u2028Two' ), [
+      { type: 'paragraph', text: 'One', start: 0, end: 3, length: 3 },
+      { type: 'paragraph', text: 'Two', start: 5, end: 8, length: 3 }
+    ] );
+  } );
 } );
