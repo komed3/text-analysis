@@ -1,4 +1,4 @@
-import type { ITextMetrics, Metric } from '../types/analysis';
+import type { Distribution, ITextMetrics, Metric } from '../types/analysis';
 import type { ParserResult } from '../types/parser';
 
 
@@ -23,7 +23,7 @@ export class TextMetrics implements ITextMetrics {
 
   public readonly shortestWord: string;
   public readonly longestWord: string;
-  public readonly wordLengthDistribution: Readonly< Record< number, number > >;
+  public readonly wordLengthDistribution: Distribution;
 
   private getStats ( values: readonly number[] ) : Metric {
     if ( ! values.length ) return { count: 0, total: 0, average: 0, median: 0, min: 0, max: 0 };
