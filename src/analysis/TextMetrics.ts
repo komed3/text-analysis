@@ -104,10 +104,14 @@ export class TextMetrics implements ITextMetrics {
   }
 
   public hapaxLegomena () : readonly string[] {
-    return Object.entries( this.wordFrequency() ).filter( ( [ , c ] ) => c === 1 ).map( ( [ w ] ) => w );
+    return Object.entries( this.wordFrequency() ).filter( ( [ , c ] ) => c === 1 ).map( ( [ word ] ) => word );
   }
 
-  public shortWords () : readonly string[] {}
+  public shortWords () : readonly string[] {
+    return Object.keys( this.wordFrequency() ).filter( word => [ ...word ].length <= 3 );
+  }
 
-  public longWords () : readonly string[] {}
+  public longWords () : readonly string[] {
+    return Object.keys( this.wordFrequency() ).filter( word => [ ...word ].length > 6 );
+  }
 }
