@@ -1,4 +1,4 @@
-import type { Metric } from '../types/analysis';
+import type { Distribution, Metric } from '../types/analysis';
 import type { Segment } from '../types/segments';
 
 
@@ -31,3 +31,8 @@ export const getRangeLengths = ( ranges: readonly Segment[], segments: readonly 
 
   return lengths;
 };
+
+
+export const getDistribution = ( values: readonly number[] ) : Distribution => values.reduce< Record< number, number > >(
+  ( result, v ) => { result[ v ] = ( result[ v ] ?? 0 ) + 1; return result }, {}
+);
