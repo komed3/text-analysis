@@ -1,4 +1,4 @@
-const { deepEqual, ok } = require( 'node:assert/strict' );
+const { deepEqual, ok, strictEqual } = require( 'node:assert/strict' );
 const test = require( 'node:test' );
 
 
@@ -16,5 +16,10 @@ test( 'CustomSegmenter', async t => {
     deepEqual( new TextParser( { segmenters: { word: CustomSegmenter } } ).parse( 'custom text' ).words, [
       { type: 'other', text: 'custom text', start: 0, end: 11, length: 11 }
     ] );
+  } );
+
+  await t.test( 'returns a custom segmenter instance unchanged', async () => {
+    const segmenter = new CustomSegmenter();
+    strictEqual( resolveSegmenter( segmenter ), segmenter );
   } );
 } );
