@@ -35,7 +35,7 @@ export class TextMetrics implements ITextMetrics {
 
   public constructor ( private readonly result: ParserResult ) {
     const { text, words, sentences, paragraphs, graphemes } = result;
-    this.wordSegments = words.filter( ( { type, wordLike } ) => wordLike || type === 'word' );
+    this.wordSegments = words.filter( ( { type, wordLike } ) => wordLike || type === 'word' || type === 'number' );
 
     const wordLengths = getRangeLengths( this.wordSegments, graphemes );
     let letters = 0, numbers = 0, whitespace = 0, punctuation = 0, symbols = 0, emoji = 0, uppercase = 0;
