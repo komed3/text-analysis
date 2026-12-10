@@ -19,4 +19,9 @@ test( 'GermanSyllabifier', async t => {
     deepEqual( syllabifier.syllabify( 'Zeitung' ).syllables.map( ( { text } ) => text ), [ 'Zei', 'tung' ] );
     deepEqual( syllabifier.syllabify( 'Freund' ).syllables.map( ( { text } ) => text ), [ 'Freund' ] );
   } );
+
+  await t.test( 'recognizes German consonant clusters', async () => {
+    deepEqual( syllabifier.syllabify( 'Mädchen' ).syllables.map( ( { text } ) => text ), [ 'Mäd', 'chen' ] );
+    deepEqual( syllabifier.syllabify( 'Wasser' ).syllables.map( ( { text } ) => text ), [ 'Was', 'ser' ] );
+  } );
 } );
