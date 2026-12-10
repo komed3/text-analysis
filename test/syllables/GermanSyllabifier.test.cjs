@@ -24,4 +24,8 @@ test( 'GermanSyllabifier', async t => {
     deepEqual( syllabifier.syllabify( 'Mädchen' ).syllables.map( ( { text } ) => text ), [ 'Mäd', 'chen' ] );
     deepEqual( syllabifier.syllabify( 'Wasser' ).syllables.map( ( { text } ) => text ), [ 'Was', 'ser' ] );
   } );
+
+  await t.test( 'returns no syllables for empty text', async () => {
+    deepEqual( syllabifier.syllabify( '' ), { word: '', start: 0, syllables: [], count: 0 } );
+  } );
 } );
