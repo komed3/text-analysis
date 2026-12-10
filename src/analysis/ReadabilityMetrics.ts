@@ -36,19 +36,19 @@ export class ReadabilityMetrics {
   }
 
   public fleschReadingEase () : number {
-    return this.words && this.sentences
+    return this.words && this.sentences && this.syllabifiedWords
       ? 206.835 - 1.015 * this.wordsPerSentence - 84.6 * this.syllablesPerWord
       : 0;
   }
 
   public fleschDE () : number {
-    return this.words && this.sentences
+    return this.words && this.sentences && this.syllabifiedWords
       ? 180 - this.wordsPerSentence - 58.5 * this.syllablesPerWord
       : 0;
   }
 
   public fleschKincaid () : number {
-    return this.words && this.sentences
+    return this.words && this.sentences && this.syllabifiedWords
       ? 0.39 * this.wordsPerSentence + 11.8 * this.syllablesPerWord - 15.59
       : 0;
   }
@@ -86,7 +86,7 @@ export class ReadabilityMetrics {
   }
 
   public gunningFog () : number {
-    return this.words && this.sentences
+    return this.words && this.sentences && this.syllabifiedWords
       ? 0.4 * ( this.wordsPerSentence + this.polysyllabicWords / this.syllabifiedWords * 100 )
       : 0;
   }
