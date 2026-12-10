@@ -6,4 +6,11 @@ const { GermanSyllabifier } = require( '../../dist/cjs' );
 const syllabifier = new GermanSyllabifier();
 
 
-test( 'GermanSyllabifier', async t => {} );
+test( 'GermanSyllabifier', async t => {
+  await t.test( 'syllabifies common German words', async () => {
+    deepEqual( syllabifier.syllabify( 'Banane' ).syllables.map( ( { text } ) => text ), [ 'Ba', 'na', 'ne' ] );
+    deepEqual( syllabifier.syllabify( 'Silbe' ).syllables.map( ( { text } ) => text ), [ 'Sil', 'be' ] );
+    deepEqual( syllabifier.syllabify( 'Mutter' ).syllables.map( ( { text } ) => text ), [ 'Mut', 'ter' ] );
+    deepEqual( syllabifier.syllabify( 'Schokolade' ).syllables.map( ( { text } ) => text ), [ 'Scho', 'ko', 'la', 'de' ] );
+  } );
+} );
