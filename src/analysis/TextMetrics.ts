@@ -36,10 +36,9 @@ export class TextMetrics implements ITextMetrics {
     const { text, words, sentences, paragraphs, graphemes } = result;
     this.wordSegments = words.filter( ( { type, wordLike } ) => wordLike || type === 'word' || type === 'number' );
 
-    const wordLengths: number[] = [];
-    let graphemeIdx = 0;
+    const len = graphemes.length, wordLengths: number[] = [];
     let letters = 0, numbers = 0, whitespace = 0, punctuation = 0, symbols = 0, emoji = 0, uppercase = 0;
-    let shortestWord = '', longestWord = '', shortestLen = Infinity, longestLen = 0;
+    let idx = 0, shortestWord = '', longestWord = '', shortestLen = Infinity, longestLen = 0;
 
     for ( const { type, text } of graphemes ) {
       if ( type === 'word' ) letters++, uppercase += UPPER.test( text ) ? 1 : 0;
@@ -48,6 +47,17 @@ export class TextMetrics implements ITextMetrics {
       else if ( type === 'punctuation' ) punctuation++;
       else if ( type === 'symbol' ) symbols++;
       else if ( type === 'emoji' ) emoji++;
+    }
+
+    for ( const { text, start, end } of this.wordSegments ) {
+      let length = 0;
+
+      while ( idx < len && graphemes[ idx ].start < start ) idx++;
+      while ( idx < len && graphemes[ idx ].start < end ) length++, idx++;
+
+      wordLengths.push( length );
+      if ( length < shortestLen ) shortestWord = text, shortestLen = length;
+      if ( length > longestLen ) longestWord = text, longestLen = length;
     }
   }
 
