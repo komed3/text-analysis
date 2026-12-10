@@ -17,6 +17,7 @@ export interface SyllabifierOptions {
 
 export interface SyllableResult {
   readonly word: string;
+  readonly start: number;
   readonly syllables: readonly Syllable[];
   readonly count: number;
 }
