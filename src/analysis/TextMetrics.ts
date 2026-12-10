@@ -13,7 +13,24 @@ export class TextMetrics implements ITextMetrics {
   private readonly wordSegments: readonly Segment[];
   private frequency?: Frequency;
 
-  private getRangeLengths ( segments: readonly Segment[], test: ( text: string ) => boolean = () => true ) : number[] {}
+  private getRangeLengths ( segments: readonly Segment[], valide: ( segment: Segment ) => boolean = () => true ) : number[] {
+    const len = this.wordSegments.length, lengths: number[] = [];
+    let idx = 0;
+
+    for ( const segment of segments ) {
+      if ( ! valide( segment ) ) continue;
+
+      const { start, end } = segment;
+      let count = 0;
+
+      while ( idx < len && this.wordSegments[ idx ].start < start ) idx++;
+      while ( idx < len && this.wordSegments[ idx ].start < end ) count++, idx++;
+
+      lengths.push( count );
+    }
+
+    return lengths;
+  }
 
   public readonly codeUnits: number;
   public readonly characters: number;
@@ -74,7 +91,7 @@ export class TextMetrics implements ITextMetrics {
     this.lineBreaks = text.match( LINEBREAK )?.length ?? 0;
 
     this.words = getMetric( wordLengths );
-    this.sentences = getMetric( this.getRangeLengths( sentences, text => ! EMPTY.test( text ) ) );
+    this.sentences = getMetric( this.getRangeLengths( sentences, ( { text } ) => ! EMPTY.test( text ) ) );
     this.paragraphs = getMetric( this.getRangeLengths( paragraphs ) );
 
     this.shortestWord = shortestWord;
