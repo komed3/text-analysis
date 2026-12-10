@@ -34,4 +34,9 @@ test( 'Tree', async t => {
     const { children } = new Tree( result ).root.children[ 0 ].children[ 0 ].children[ 0 ];
     deepEqual( children.map( ( { text } ) => text ), [ 'H', 'i' ] );
   } );
+
+  await t.test( 'creates an empty root for empty text', async () => {
+    const tree = new Tree( { text: '', paragraphs: [], sentences: [], words: [], graphemes: [] } ).root;
+    deepEqual( tree, { type: 'text', text: '', start: 0, end: 0, length: 0, children: [] } );
+  } );
 } );
