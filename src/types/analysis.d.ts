@@ -60,3 +60,9 @@ export interface ISyllablesMetrics extends Metric {
   monosyllabicWords () : number;
   polysyllabicWords ( min?: number ) : number;
 }
+
+export interface ReadingDurationOptions {
+  wordsPerMinute?: number;
+  sentencePause?: number;
+  paragraphPause?: number;
+}
