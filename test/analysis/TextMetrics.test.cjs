@@ -32,6 +32,7 @@ test( 'TextMetrics', async t => {
     deepEqual( metrics.words, { count: 5, total: 16, average: 3.2, median: 2, min: 1, max: 8 } );
     deepEqual( metrics.sentences, { count: 2, total: 5, average: 2.5, median: 2.5, min: 1, max: 4 } );
     deepEqual( metrics.paragraphs, { count: 1, total: 5, average: 5, median: 5, min: 5, max: 5 } );
+
     strictEqual( metrics.shortestWord, 'A' );
     strictEqual( metrics.longestWord, 'Longword' );
   } );
@@ -50,5 +51,18 @@ test( 'TextMetrics', async t => {
     deepEqual( { ...metrics.wordFrequency() }, { hello: 3, world: 1, 42: 2 } );
     deepEqual( metrics.uniqueWords(), [ '42', 'hello', 'world' ] );
     deepEqual( metrics.hapaxLegomena(), [ 'world' ] );
+  } );
+
+  await t.test( 'filters short and long words', async () => {
+    const metrics = analyze( 'Hello hello HELLO world 42 42' );
+
+    deepEqual( metrics.shortWords(), [ '42' ] );
+    deepEqual( metrics.longWords(), [] );
+
+    deepEqual( metrics.longWords( 5 ), [ 'hello', 'world' ] );
+
+    strictEqual( metrics.shortWordRatio(), 2 / 6 );
+    strictEqual( metrics.longWordRatio(), 0 );
+    strictEqual( metrics.longWordRatio( 5 ), 4 / 6 );
   } );
 } );
