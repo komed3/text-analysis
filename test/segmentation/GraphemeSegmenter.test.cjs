@@ -20,4 +20,8 @@ test( 'GraphemeSegmenter', async t => {
       { type: 'emoji', text: '👩‍💻', start: 13, end: 18, length: 5 }
     ] );
   } );
+
+  await t.test( 'returns no segments for empty text', async () => {
+    assert.deepEqual( segmenter.segment( '' ), [] );
+  } );
 } );
