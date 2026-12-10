@@ -29,4 +29,9 @@ test( 'Tree', async t => {
     deepEqual( word.children.map( ( { type } ) => type ), [ 'syllable', 'syllable' ] );
     deepEqual( word.children.map( ( { children } ) => children[ 0 ].text ), [ 'H', 'i' ] );
   } );
+
+  await t.test( 'builds the tree without syllables', async () => {
+    const { children } = new Tree( result ).root.children[ 0 ].children[ 0 ].children[ 0 ];
+    deepEqual( children.map( ( { text } ) => text ), [ 'H', 'i' ] );
+  } );
 } );
