@@ -406,6 +406,37 @@ Numeric segments are included in word statistics.
 
 ### Syllables Metrics
 
+`SyllablesMetrics` provides statistics about syllable counts, syllable lengths and the distribution of syllables across words.
+
+#### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `count` | `number` | Total number of syllables |
+| `total` | `number` | Combined length of all syllables |
+| `average` | `number` | Average syllable length |
+| `median` | `number` | Median syllable length |
+| `min` | `number` | Minimum syllable length |
+| `max` | `number` | Maximum syllable length |
+| `words` | `Metric` | Statistics for the number of syllables per word |
+| `shortestSyllable` | `string` | Shortest syllable |
+| `longestSyllable` | `string` | Longest syllable |
+
+The `words` property uses the same `Metric` structure as the text metrics. Its values describe the number of syllables per word rather than word lengths.
+
+#### Methods
+
+| Method | Description |
+| --- | --- |
+| `syllableLengthDistribution()` | Distribution of syllable lengths |
+| `syllablesPerWordDistribution()` | Distribution of syllable counts per word |
+| `monosyllabicWords()` | Number of words with exactly one syllable |
+| `polysyllabicWords( min = 3 )` | Number of words with at least the specified number of syllables |
+
+Both distribution methods return a frequency map in which each key represents a length or syllable count and its value represents the corresponding frequency.
+
+`polysyllabicWords()` defaults to a minimum of three syllables. Pass `2` to include two-syllable words.
+
 ### Readability Metrics
 
 ### Reading Duration
