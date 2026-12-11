@@ -2,12 +2,12 @@
 
 `textprobe` is a TypeScript library for text analysis. It provides text segmentation, syllabification, text and syllable metrics, readability scores and reading duration estimates. Segmenters and syllabifiers can be replaced with custom implementations.
 
-- **Text segmentation** – paragraphs, sentences, words, numbers and graphemes.
-- **Syllabification** – heuristic syllable recognition for English and German.
-- **Text metrics** – character counts, word frequencies, length distributions and statistical measures.
-- **Syllable metrics** – syllable counts, distributions and monosyllabic or polysyllabic word counts.
-- **Readability metrics** – Flesch Reading Ease, Flesch-Kincaid, LIX, WSTF and other indices.
-- **Reading duration** – estimates based on reading speed and optional pauses.
+- **[Text segmentation](#segmentation)** – paragraphs, sentences, words, numbers and graphemes.
+- **[Syllabification](#syllabification)** – heuristic syllable recognition for English and German.
+- **[Text metrics](#text-metrics)** – character counts, word frequencies, length distributions and statistical measures.
+- **[Syllable metrics](#syllable-metrics)** – syllable counts, distributions and monosyllabic or polysyllabic word counts.
+- **[Readability metrics](#readability-metrics)** – Flesch Reading Ease, Flesch-Kincaid, LIX, WSTF and other indices.
+- **[Reading duration](#reading-duration)** – estimates based on reading speed and optional pauses.
 - **Custom implementations** – support for user-defined segmenters and syllabifiers.
 
 
@@ -406,12 +406,12 @@ Numeric segments are included in word statistics.
 
 ### Syllables Metrics
 
-`SyllablesMetrics` provides statistics about syllable counts, syllable lengths and the distribution of syllables across words.
+`SyllableMetrics` provides statistics about syllable counts, syllable lengths and the distribution of syllables across words.
 
 ```js
 const result = new TextParser().parse( 'Hello world!' );
 const syllables = new EnglishSyllabifier().each( result.words );
-const metrics = new SyllablesMetrics( syllables );
+const metrics = new SyllableMetrics( syllables );
 
 console.log( metrics.count );
 console.log( metrics.monosyllabicWords() );
@@ -454,8 +454,8 @@ Both distribution methods return a frequency map in which each key represents a 
 const result = new TextParser().parse( 'Hello world! This is an example text.' );
 const syllables = new EnglishSyllabifier().each( result.words );
 const textMetrics = new TextMetrics( result );
-const syllablesMetrics = new SyllablesMetrics( syllables );
-const metrics = new ReadabilityMetrics( textMetrics, syllablesMetrics );
+const SyllableMetrics = new SyllableMetrics( syllables );
+const metrics = new ReadabilityMetrics( textMetrics, SyllableMetrics );
 
 console.log( metrics.fleschReadingEase() );
 console.log( metrics.lix() );
