@@ -33,4 +33,10 @@ test( 'ReadingDuration', async t => {
       words: { count: 200 }, sentences: { count: 1 }, paragraphs: { count: 1 }
     } ).calculate( { sentencePause: 2, paragraphPause: 5 } ), 60 );
   } );
+
+  await t.test( 'returns zero for empty input', async () => {
+    strictEqual( new ReadingDuration( {
+      words: { count: 0 }, sentences: { count: 0 }, paragraphs: { count: 0 }
+    } ).calculate(), 0 );
+  } );
 } );
