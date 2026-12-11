@@ -14,4 +14,10 @@ test( 'ReadingDuration', async t => {
   await t.test( 'uses custom words per minute', async () => {
     strictEqual( new ReadingDuration( text ).calculate( { wordsPerMinute: 100 } ), 240 );
   } );
+
+  await t.test( 'adds sentence and paragraph pauses', async () => {
+    strictEqual( new ReadingDuration( text ).calculate( {
+      wordsPerMinute: 100, sentencePause: 2, paragraphPause: 5
+    } ), 297 );
+  } );
 } );
