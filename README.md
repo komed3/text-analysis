@@ -448,6 +448,20 @@ Both distribution methods return a frequency map in which each key represents a 
 
 ### Readability Metrics
 
+`ReadabilityMetrics` calculates readability scores based on text and syllable statistics.
+
+```js
+const result = new TextParser().parse( 'Hello world! This is an example text.' );
+const syllables = new EnglishSyllabifier().each( result.words );
+const textMetrics = new TextMetrics( result );
+const syllablesMetrics = new SyllablesMetrics( syllables );
+const metrics = new ReadabilityMetrics( textMetrics, syllablesMetrics );
+
+console.log( metrics.fleschReadingEase() );
+console.log( metrics.lix() );
+console.log( metrics.wstf() );
+```
+
 ### Reading Duration
 
 
