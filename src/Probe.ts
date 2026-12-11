@@ -1,11 +1,11 @@
 import { ReadabilityMetrics } from './analysis/ReadabilityMetrics';
 import { ReadingDuration } from './analysis/ReadingDuration';
-import { SyllablesMetrics } from './analysis/SyllablesMetrics';
+import { SyllableMetrics } from './analysis/SyllableMetrics';
 import { TextMetrics } from './analysis/TextMetrics';
 import { TextParser } from './parsing/TextParser';
 import { Tree } from './parsing/Tree';
 import { EnglishSyllabifier, resolveSyllabifier } from './syllables';
-import type { ReadingDurationOptions } from './types/analysis';
+import type { ISyllableMetrics, ITextMetrics, ReadingDurationOptions } from './types/analysis';
 import type { ParserResult } from './types/parser';
 import type { ProbeOptions, ProbeStats } from './types/probe';
 import type { SyllableResult } from './types/syllables';
@@ -13,8 +13,8 @@ import type { TreeNode } from './types/tree';
 
 
 export class Probe {
-  private readonly textMetrics: TextMetrics;
-  private readonly syllablesMetrics: SyllablesMetrics;
+  private readonly textMetrics: ITextMetrics;
+  private readonly syllableMetrics: ISyllableMetrics;
   private readonly readabilityMetrics: ReadabilityMetrics;
   private readonly readingDuration: ReadingDuration;
 
@@ -26,13 +26,13 @@ export class Probe {
     this.syllables = [ ...resolveSyllabifier( syllabifier ).each( this.result.words, syllables ) ];
 
     this.textMetrics = new TextMetrics( this.result );
-    this.syllablesMetrics = new SyllablesMetrics( this.syllables );
-    this.readabilityMetrics = new ReadabilityMetrics( this.textMetrics, this.syllablesMetrics );
+    this.syllableMetrics = new SyllableMetrics( this.syllables );
+    this.readabilityMetrics = new ReadabilityMetrics( this.textMetrics, this.syllableMetrics );
     this.readingDuration = new ReadingDuration( this.textMetrics );
   }
 
   public get stats () : ProbeStats {
-    return { text: this.textMetrics, syllables: this.syllablesMetrics };
+    return { text: this.textMetrics, syllables: this.syllableMetrics };
   }
 
   public get readability () : ReadabilityMetrics {

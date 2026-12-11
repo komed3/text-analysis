@@ -1,4 +1,4 @@
-import type { ISyllablesMetrics, ITextMetrics } from '../types/analysis';
+import type { ISyllableMetrics, ITextMetrics } from '../types/analysis';
 
 
 export class ReadabilityMetrics {
@@ -13,7 +13,7 @@ export class ReadabilityMetrics {
   private readonly letters: number;
   private readonly characters: number;
 
-  public constructor ( text: ITextMetrics, syllables: ISyllablesMetrics ) {
+  public constructor ( text: ITextMetrics, syllables: ISyllableMetrics ) {
     this.words = syllables.words.count;
     this.sentences = text.sentences.count;
 
