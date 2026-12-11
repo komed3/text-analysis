@@ -33,4 +33,8 @@ test( 'ReadabilityMetrics', async t => {
 
     metrics.wstf().forEach( ( value, i ) => closeTo( value, expected[ i ] ) );
   } );
+
+  await t.test( 'calculates Automated Readability Index', async () => {
+    closeTo( metrics.ari(), 5.7975 );
+  } );
 } );
