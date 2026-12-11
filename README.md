@@ -263,6 +263,9 @@ const custom = resolveSyllabifier( CustomSyllabifier );
 
 The built-in identifiers are `english` and `german`. The `SYLLABIFIER` export provides the corresponding factory functions.
 
+> [!NOTE]
+> The built-in syllabifiers use heuristic rules and do not provide dictionary-based or phonetic syllabification. Their results are therefore approximate and may contain errors, particularly for exceptions and irregular pronunciations. Individual errors may partially average out when analyzing longer texts, but systematic deviations are possible. For applications requiring more accurate results, a custom syllabifier can be provided through the `ISyllabifier` interface.
+
 
 ## Tree Builder
 
