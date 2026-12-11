@@ -50,4 +50,8 @@ test( 'ReadabilityMetrics', async t => {
     const smog = new ReadabilityMetrics( { ...text, sentences: { count: 30 } }, syllables );
     closeTo( smog.smog(), 6.0791494911 );
   } );
+
+  await t.test( 'returns zero for SMOG texts below 30 sentences', async () => {
+    strictEqual( metrics.smog(), 0 );
+  } );
 } );
