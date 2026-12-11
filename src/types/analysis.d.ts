@@ -48,7 +48,7 @@ export interface ITextMetrics {
   honoresR () : number;
 }
 
-export interface ISyllablesMetrics extends Metric {
+export interface ISyllableMetrics extends Metric {
   readonly words: Metric;
 
   readonly shortestSyllable: string;
