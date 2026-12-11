@@ -11,4 +11,8 @@ const syllables = { count: 150, words: { count: 20 }, monosyllabicWords: () => 5
 const metrics = new ReadabilityMetrics( text, syllables );
 
 
-test( 'ReadabilityMetrics', async t => {} );
+test( 'ReadabilityMetrics', async t => {
+  await t.test( 'calculates Flesch Reading Ease', async () => {
+    closeTo( metrics.fleschReadingEase(), -432.74 );
+  } );
+} );
