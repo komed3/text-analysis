@@ -197,6 +197,38 @@ console.log( result.syllables.map( syllable => syllable.text ) );
 console.log( result.count );
 ```
 
+#### Syllable Types
+
+A `Syllable` contains the following properties:
+
+| Property | Description |
+| --- | --- |
+| `text` | Syllable text |
+| `start` | Start position relative to the word |
+| `end` | End position relative to the word |
+| `length` | Syllable length |
+
+`SyllableResult` describes the result for a single word:
+
+| Property | Description |
+| --- | --- |
+| `word` | Original word |
+| `start` | Start position of the word in the input text |
+| `syllables` | Array of `Syllable` objects |
+| `count` | Number of syllables |
+
+`SyllableIterator` is an iterable of `SyllableResult` objects. The `each()` method uses it to process multiple segments while retaining their absolute positions in the input text.
+
+By default, `each()` processes segments of type `word` and `number`. The `SyllabifierOptions.types` property can be used to specify other segment types.
+
+```js
+const syllables = syllabifier.each( parser.parse( 'Hello world 😀!' ).words, {
+  types: [ 'word', 'emoji' ]
+} );
+
+for ( const result of syllables ) console.log( result.word, result.count );
+```
+
 
 ## Tree Builder
 
