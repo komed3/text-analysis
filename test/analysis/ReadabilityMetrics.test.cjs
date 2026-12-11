@@ -17,4 +17,19 @@ test( 'ReadabilityMetrics', async t => {
     strictEqual( metrics.wordsPerSentence, 5 );
     strictEqual( metrics.syllablesPerWord, 7.5 );
   } );
+
+  await t.test( 'uses the configured long-word ratios', async () => {
+    strictEqual( metrics.longWordsLix, 0.3 );
+    strictEqual( metrics.longWordsWstf, 0.5 );
+  } );
+
+  await t.test( 'uses monosyllabic and polysyllabic word counts', async () => {
+    strictEqual( metrics.monosyllabicWords, 5 );
+    strictEqual( metrics.polysyllabicWords, 8 );
+  } );
+
+  await t.test( 'uses letters and letters plus numbers as character counts', async () => {
+    strictEqual( metrics.letters, 100 );
+    strictEqual( metrics.characters, 105 );
+  } );
 } );
