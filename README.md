@@ -549,9 +549,16 @@ The `syllabifier` option accepts the built-in identifiers `english` and `german`
 
 The `syllables` option accepts `SyllabifierOptions`, which controls the segment types processed by the syllabifier.
 
-### Configuration
-
 ### Instance Methods
+
+The `Probe` instance provides access to the generated tree and reading duration:
+
+| Method | Return type | Description |
+|---|---|---|
+| `tree()` | `TreeNode` | Creates the hierarchical tree from the parser and syllable results. |
+| `duration( options? )` | `number` | Calculates the estimated reading duration in seconds. |
+
+The `duration()` method accepts the same options as `ReadingDuration.calculate()`, including reading speed and optional sentence and paragraph pauses.
 
 ### Convenience Functions
 
