@@ -37,4 +37,19 @@ test( 'Probe', async t => {
     strictEqual( typeof readability.lix, 'function' );
     strictEqual( typeof readability.smog, 'function' );
   } );
+
+  await t.test( 'builds a tree including syllables', async () => {
+    const { type, children } = new Probe( input, options ).tree();
+    const paragraph = children[ 0 ];
+    const sentence = paragraph.children[ 0 ];
+    const word = sentence.children[ 0 ];
+    const syllable = word.children[ 0 ];
+
+    strictEqual( type, 'text' );
+    strictEqual( paragraph.type, 'paragraph' );
+    strictEqual( sentence.type, 'sentence' );
+    strictEqual( word.type, 'word' );
+    strictEqual( syllable.type, 'syllable' );
+    strictEqual( syllable.text, 'Hi' );
+  } );
 } );
