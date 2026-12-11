@@ -27,4 +27,10 @@ test( 'ReadingDuration', async t => {
     strictEqual( duration.calculate( { sentencePause: 2 } ), 158 );
     strictEqual( duration.calculate( { paragraphPause: 5 } ), 135 );
   } );
+
+  await t.test( 'does not add pauses for a single sentence or paragraph', async () => {
+    strictEqual( new ReadingDuration( {
+      words: { count: 200 }, sentences: { count: 1 }, paragraphs: { count: 1 }
+    } ).calculate( { sentencePause: 2, paragraphPause: 5 } ), 60 );
+  } );
 } );
