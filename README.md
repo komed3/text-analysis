@@ -81,6 +81,17 @@ The browser bundle exposes the default export as `textprobe`, including individu
 
 ## Text Parsing
 
+`TextParser` splits text into paragraphs, sentences, words and graphemes. The resulting `ParserResult` contains the original text and the corresponding segment arrays.
+
+```js
+import { TextParser } from 'textprobe';
+
+const parser = new TextParser();
+const result = parser.parse( 'Hello world! This is an example.' );
+
+console.log( result.words );
+```
+
 ### Segmentation
 
 ### Syllabification
