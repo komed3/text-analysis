@@ -180,6 +180,23 @@ The built-in identifiers are `paragraph`, `sentence`, `word` and `grapheme`. The
 
 ### Syllabification
 
+`Syllabifier` is the abstract base class for the built-in syllabifiers. `EnglishSyllabifier` and `GermanSyllabifier` provide heuristic syllable recognition for their respective languages.
+
+The `ISyllabifier` interface defines two methods:
+
+- `syllabify( word )` returns a `SyllableResult` for a single word.
+- `each( segments, options )` returns an iterator over the syllabified segments.
+
+```js
+import { EnglishSyllabifier } from 'textprobe';
+
+const syllabifier = new EnglishSyllabifier();
+const result = syllabifier.syllabify( 'example' );
+
+console.log( result.syllables.map( syllable => syllable.text ) );
+console.log( result.count );
+```
+
 
 ## Tree Builder
 
