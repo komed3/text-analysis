@@ -482,6 +482,8 @@ The calculations use word and sentence counts, letter and character counts, syll
 
 `ReadingDuration` estimates the time required to read a text based on its word count, reading speed and optional pauses. The result is returned in seconds.
 
+The `Probe.duration()` method provides a convenience wrapper for this calculation.
+
 ```js
 const result = new TextParser().parse( 'Hello world! This is an example text.' );
 const metrics = new TextMetrics( result );
