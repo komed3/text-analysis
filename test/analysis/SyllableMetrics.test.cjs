@@ -2,11 +2,11 @@ const { deepEqual, strictEqual } = require( 'node:assert/strict' );
 const test = require( 'node:test' );
 
 
-const { SyllablesMetrics } = require( '../../dist/cjs' );
+const { SyllableMetrics } = require( '../../dist/cjs' );
 const syllable = ( text, start = 0 ) => ( { text, start, end: start + text.length, length: text.length } );
 const word = ( text, parts ) => ( { word: text, start: 0, syllables: parts, count: parts.length } );
 
-const analyze = () => new SyllablesMetrics( [
+const analyze = () => new SyllableMetrics( [
   word( 'cat', [ syllable( 'cat' ) ] ),
   word( 'hello', [ syllable( 'hel' ), syllable( 'lo', 3 ) ] ),
   word( 'banana', [ syllable( 'ba' ), syllable( 'na', 2 ), syllable( 'na', 4 ) ] ),
@@ -14,7 +14,7 @@ const analyze = () => new SyllablesMetrics( [
 ] );
 
 
-test( 'SyllablesMetrics', async t => {
+test( 'SyllableMetrics', async t => {
   await t.test( 'calculates syllable metrics', async () => {
     const metrics = analyze();
 
@@ -48,7 +48,7 @@ test( 'SyllablesMetrics', async t => {
   } );
 
   await t.test( 'returns zero values for empty input', async () => {
-    const metrics = new SyllablesMetrics( [] );
+    const metrics = new SyllableMetrics( [] );
 
     strictEqual( metrics.count, 0 );
     strictEqual( metrics.total, 0 );
