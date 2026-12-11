@@ -1,0 +1,6 @@
+const { strictEqual } = require( 'node:assert/strict' );
+const test = require( 'node:test' );
+
+
+const { ReadingDuration } = require( '../../dist/cjs' );
+const text = { words: { count: 400 }, sentences: { count: 20 }, paragraphs: { count: 4 } };

@@ -20,5 +20,6 @@ require( './parsing/Tree.test.cjs' );
 // --- analysis ---
 
 require( './analysis/ReadabilityMetrics.test.cjs' );
+require( './analysis/ReadingDuration.test.cjs' );
 require( './analysis/SyllablesMetrics.test.cjs' );
 require( './analysis/TextMetrics.test.cjs' );
