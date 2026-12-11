@@ -41,4 +41,8 @@ test( 'ReadabilityMetrics', async t => {
   await t.test( 'calculates Coleman-Liau Index', async () => {
     closeTo( metrics.colemanLiau(), 7.68 );
   } );
+
+  await t.test( 'calculates Gunning Fog Index', async () => {
+    closeTo( metrics.gunningFog(), 18 );
+  } );
 } );
