@@ -3,7 +3,6 @@ const test = require( 'node:test' );
 
 
 const { SyllablesMetrics } = require( '../../dist/cjs' );
-
 const syllable = ( text, start = 0 ) => ( { text, start, end: start + text.length, length: text.length } );
 const word = ( text, parts ) => ( { word: text, start: 0, syllables: parts, count: parts.length } );
 
@@ -13,3 +12,22 @@ const analyze = () => new SyllablesMetrics( [
   word( 'banana', [ syllable( 'ba' ), syllable( 'na', 2 ), syllable( 'na', 4 ) ] ),
   word( 'computer', [ syllable( 'com' ), syllable( 'put', 3 ), syllable( 'er', 6 ) ] )
 ] );
+
+
+test( 'SyllablesMetrics', async t => {
+  await t.test( 'calculates syllable metrics', async () => {
+    const metrics = analyze();
+
+    strictEqual( metrics.count, 9 );
+    strictEqual( metrics.total, 25 );
+    strictEqual( metrics.average, 25 / 9 );
+    strictEqual( metrics.median, 3 );
+    strictEqual( metrics.min, 2 );
+    strictEqual( metrics.max, 3 );
+
+    deepEqual( metrics.words, { count: 4, total: 9, average: 2.25, median: 2.5, min: 1, max: 3 } );
+
+    strictEqual( metrics.shortestSyllable, 'lo' );
+    strictEqual( metrics.longestSyllable, 'cat' );
+  } );
+} );
