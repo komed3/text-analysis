@@ -59,4 +59,9 @@ test( 'Probe', async t => {
     strictEqual( result.duration(), 0.6 );
     strictEqual( result.duration( { wordsPerMinute: 120, sentencePause: 2, paragraphPause: 3 } ), 6 );
   } );
+
+  await t.test( 'supports the probe factory function', async () => {
+    strictEqual( probe( input, options ).text, input );
+    strictEqual( factory( options )( input ).text, input );
+  } );
 } );
