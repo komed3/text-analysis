@@ -602,6 +602,21 @@ The package provides separate entry points for CommonJS, ESM and the browser bun
 
 ### Default Export
 
+`textprobe` is available as both a named export and the default export. It is the `Probe` class constructor extended with the other runtime exports as static properties.
+
+```ts
+import textprobe, { Probe, probe } from 'textprobe';
+
+const analysis = new textprobe( 'Hello world!' );
+const result = probe( 'Hello world!' );
+
+const parser = new textprobe.TextParser();
+const segmenter = new textprobe.SEGMENTER.word();
+const syllabifier = new textprobe.SYLLABIFIER.english();
+```
+
+Named imports provide direct access to individual components. The default export provides access through the `textprobe` namespace and can also be used directly as the `Probe` constructor.
+
 
 ## License
 
