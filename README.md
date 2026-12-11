@@ -229,6 +229,27 @@ const syllables = syllabifier.each( parser.parse( 'Hello world 😀!' ).words, {
 for ( const result of syllables ) console.log( result.word, result.count );
 ```
 
+#### Custom Syllabifiers
+
+Custom syllabifiers implement `ISyllabifier` and provide both `syllabify()` and `each()`.
+
+```ts
+import type { ISyllabifier, SyllableResult, Segment, SyllabifierOptions, SyllableIterator } from 'textprobe';
+
+class CustomSyllabifier implements ISyllabifier {
+  public syllabify ( word: string ) : SyllableResult {
+    // Return the syllables and their positions.
+    return { word, start: 0, syllables: [], count: 0 };
+  }
+
+  public *each ( segments: readonly Segment[], options?: SyllabifierOptions ) : SyllableIterator {
+    // Yield a SyllableResult for each supported segment.
+  }
+}
+```
+
+A custom syllabifier can be supplied as a class or an existing instance.
+
 
 ## Tree Builder
 
