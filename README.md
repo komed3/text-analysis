@@ -65,6 +65,19 @@ console.log( analysis.tree() );
 
 ### Browser Bundle
 
+The browser bundle exposes the default export as `textprobe`, including individual modules as static properties.
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/textprobe@1.0.0/dist/bundle.js"></script>
+<script>
+  const analysis = new textprobe( 'Hello world!' );
+
+  console.log( analysis.stats.text.words.count );
+  console.log( analysis.readability );
+  console.log( analysis.tree() );
+</script>
+```
+
 
 ## Text Parsing
 
