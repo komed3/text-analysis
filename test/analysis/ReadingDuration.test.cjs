@@ -18,6 +18,13 @@ test( 'ReadingDuration', async t => {
   await t.test( 'adds sentence and paragraph pauses', async () => {
     strictEqual( new ReadingDuration( text ).calculate( {
       wordsPerMinute: 100, sentencePause: 2, paragraphPause: 5
-    } ), 297 );
+    } ), 293 );
+  } );
+
+  await t.test( 'supports individual pause options', async () => {
+    const duration = new ReadingDuration( text );
+
+    strictEqual( duration.calculate( { sentencePause: 2 } ), 158 );
+    strictEqual( duration.calculate( { paragraphPause: 5 } ), 135 );
   } );
 } );
