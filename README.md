@@ -462,6 +462,22 @@ console.log( metrics.lix() );
 console.log( metrics.wstf() );
 ```
 
+#### Methods
+
+| Method | Description |
+| --- | --- |
+| `fleschReadingEase()` | Flesch Reading Ease score |
+| `fleschDE()` | German Flesch Reading Ease variant |
+| `fleschKincaid()` | Flesch-Kincaid Grade Level |
+| `lix()` | LIX readability index |
+| `wstf()` | Wiener Sachtextformel, returning four variants (WSTF 1–4) |
+| `ari()` | Automated Readability Index |
+| `colemanLiau()` | Coleman-Liau Index |
+| `gunningFog()` | Gunning Fog Index |
+| `smog()` | SMOG readability index |
+
+The calculations use word and sentence counts, letter and character counts, syllable counts and word-length ratios. Methods return `0` when their required input is insufficient. `smog()` requires at least 30 sentences.
+
 ### Reading Duration
 
 
