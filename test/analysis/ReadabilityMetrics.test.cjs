@@ -23,4 +23,8 @@ test( 'ReadabilityMetrics', async t => {
   await t.test( 'calculates Flesch-Kincaid Grade Level', async () => {
     closeTo( metrics.fleschKincaid(), 74.86 );
   } );
+
+  await t.test( 'calculates LIX', async () => {
+    closeTo( metrics.lix(), 35 );
+  } );
 } );
