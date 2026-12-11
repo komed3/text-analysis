@@ -535,6 +535,22 @@ The instance exposes three readonly properties and three analysis accessors:
 
 ### Configuration
 
+`ProbeOptions` combines the configuration of the parser and syllabifier:
+
+| Option | Description |
+|---|---|
+| `parser` | Parser options, including locale and custom segmenters. |
+| `syllabifier` | Syllabifier identifier, class or instance. |
+| `syllables` | Options passed to the syllabifier's `each()` method. |
+
+The `parser` option accepts the `ParserOptions` configuration described in [Text Parsing](#text-parsing). It can be used to specify the locale and replace individual segmenters.
+
+The `syllabifier` option accepts the built-in identifiers `english` and `german`, a custom syllabifier class or an existing instance. If omitted, `EnglishSyllabifier` is used.
+
+The `syllables` option accepts `SyllabifierOptions`, which controls the segment types processed by the syllabifier.
+
+### Configuration
+
 ### Instance Methods
 
 ### Convenience Functions
