@@ -37,4 +37,13 @@ test( 'SyllablesMetrics', async t => {
     deepEqual( metrics.syllableLengthDistribution(), { 2: 5, 3: 4 } );
     deepEqual( metrics.syllablesPerWordDistribution(), { 1: 1, 2: 1, 3: 2 } );
   } );
+
+  await t.test( 'counts monosyllabic and polysyllabic words', async () => {
+    const metrics = analyze();
+
+    strictEqual( metrics.monosyllabicWords(), 1 );
+    strictEqual( metrics.polysyllabicWords(), 2 );
+    strictEqual( metrics.polysyllabicWords( 2 ), 3 );
+    strictEqual( metrics.polysyllabicWords( 3 ), 2 );
+  } );
 } );
