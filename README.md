@@ -296,6 +296,17 @@ const tree = new Tree( result, syllables ).root;
 
 The syllable iterator is optional. If omitted, the tree is built without syllable nodes.
 
+### Structure
+
+The tree has a single root node of type `text`. Its children represent the parsed segments. Nodes are nested according to their positions in the original text:
+
+- Paragraphs contain sentences.
+- Sentences contain words.
+- Words can contain syllables.
+- Graphemes represent the smallest segmented text units.
+
+Each node retains its original text and position information. The builder uses the segment offsets to determine the hierarchy and adds the syllable offsets relative to their corresponding words.
+
 
 ## Analysis
 
