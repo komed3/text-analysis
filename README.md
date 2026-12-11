@@ -165,6 +165,19 @@ const parser = new TextParser( {
 } );
 ```
 
+#### Segmenter Resolver
+
+`resolveSegmenter()` resolves a segmenter identifier, class or instance to an `ISegmenter` instance.
+
+```js
+import { resolveSegmenter } from 'textprobe';
+
+const segmenter = resolveSegmenter( 'word' );
+const custom = resolveSegmenter( CustomSegmenter );
+```
+
+The built-in identifiers are `paragraph`, `sentence`, `word` and `grapheme`. The `SEGMENTER` export provides the corresponding factory functions.
+
 ### Syllabification
 
 
