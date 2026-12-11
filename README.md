@@ -586,6 +586,20 @@ The returned function accepts an input string and creates a new `Probe` instance
 
 ## Public Exports
 
+The package entry point provides named runtime exports for all public components:
+
+- **Core:** `Probe`, `probe`, `factory`.
+- **Parsing:** `TextParser`, `Tree`.
+- **Segmenters:** `ParagraphSegmenter`, `SentenceSegmenter`, `WordSegmenter`, `GraphemeSegmenter`.
+- **Segmenter resolver and factory:** `resolveSegmenter`, `SEGMENTER`.
+- **Syllabifiers:** `EnglishSyllabifier`, `GermanSyllabifier`.
+- **Syllabifier resolver and factory:** `resolveSyllabifier`, `SYLLABIFIER`.
+- **Analysis:** `TextMetrics`, `SyllableMetrics`, `ReadabilityMetrics`, `ReadingDuration`.
+
+The TypeScript interfaces and types are also exported from the package entry point. They cover the public APIs for analysis metrics and options, parser results and configuration, probes, segments, syllabifiers and syllable results, and tree nodes.
+
+The package provides separate entry points for CommonJS, ESM and the browser bundle. TypeScript declarations are included with the package.
+
 ### Default Export
 
 
