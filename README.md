@@ -45,6 +45,24 @@ console.log( analysis.tree() );
 
 ### CommonJS
 
+```js
+const textprobe = require( 'textprobe' ).default;
+const { Probe, probe } = require( 'textprobe' );
+
+// Default export
+const analysis = new textprobe( 'Hello world!' );
+
+// Named export
+const namedAnalysis = new Probe( 'Hello world!' );
+
+// Convenience function
+const result = probe( 'Hello world!' );
+
+console.log( analysis.stats.text.words.count );
+console.log( analysis.readability );
+console.log( analysis.tree() );
+```
+
 ### Browser Bundle
 
 
