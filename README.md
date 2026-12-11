@@ -307,6 +307,23 @@ The tree has a single root node of type `text`. Its children represent the parse
 
 Each node retains its original text and position information. The builder uses the segment offsets to determine the hierarchy and adds the syllable offsets relative to their corresponding words.
 
+### TreeNode
+
+`TreeNode` describes a node in the tree:
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `type` | `SegmentType \| 'text' \| 'syllable'` | Node type |
+| `text` | `string` | Text represented by the node |
+| `start` | `number` | Start offset in the source text |
+| `end` | `number` | End offset in the source text |
+| `length` | `number` | Length of the text |
+| `children` | `readonly TreeNode[]` | Nested child nodes |
+
+The root node represents the complete input text and has the type `text`. Syllable nodes use the additional type `syllable`; all other node types correspond to the parser's `SegmentType`.
+
+The tree and its child collections are exposed as readonly structures.
+
 
 ## Analysis
 
