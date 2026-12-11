@@ -480,6 +480,40 @@ The calculations use word and sentence counts, letter and character counts, syll
 
 ### Reading Duration
 
+`ReadingDuration` estimates the time required to read a text based on its word count, reading speed and optional pauses. The result is returned in seconds.
+
+```js
+const result = new TextParser().parse( 'Hello world! This is an example text.' );
+const metrics = new TextMetrics( result );
+const duration = new ReadingDuration( metrics );
+
+// Default reading speed: 200 words per minute
+console.log( duration.calculate() );
+
+// Custom reading speed and pauses
+console.log( duration.calculate( {
+  wordsPerMinute: 250,
+  sentencePause: 1,
+  paragraphPause: 2
+} ) );
+```
+
+#### Method
+
+| Method | Description |
+| --- | --- |
+| `calculate( options? )` | Calculates the estimated reading duration in seconds |
+
+#### Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `wordsPerMinute` | `number` | `200` | Reading speed in words per minute |
+| `sentencePause` | `number` | `0` | Additional pause in seconds between sentences |
+| `paragraphPause` | `number` | `0` | Additional pause in seconds between paragraphs |
+
+The calculation adds the estimated reading time to the pauses between sentences and paragraphs. No pause is added before the first sentence or paragraph.
+
 
 ## High-level API
 
