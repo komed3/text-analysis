@@ -21,7 +21,7 @@ require( './parsing/Tree.test.cjs' );
 
 require( './analysis/ReadabilityMetrics.test.cjs' );
 require( './analysis/ReadingDuration.test.cjs' );
-require( './analysis/SyllablesMetrics.test.cjs' );
+require( './analysis/SyllableMetrics.test.cjs' );
 require( './analysis/TextMetrics.test.cjs' );
 
 // --- public API ---
