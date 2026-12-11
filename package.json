@@ -1,6 +1,6 @@
 {
   "name": "textprobe",
-  "description": "Library for text analysis, linguistic statistics and readability metrics",
+  "description": "Text analysis library for segmentation, syllabification, linguistic metrics, readability scores and reading time estimates",
   "license": "MIT",
   "version": "1.0.0",
   "author": {
@@ -16,6 +16,9 @@
     "linguistics",
     "readability",
     "text-metrics",
+    "syllabification",
+    "syllables",
+    "reading-time",
     "unicode",
     "typescript",
     "javascript"
