@@ -375,6 +375,26 @@ console.log( analysis.duration() );
 | `min` | Minimum length |
 | `max` | Maximum length |
 
+#### Methods
+
+| Method | Description |
+| --- | --- |
+| `wordLengthDistribution()` | Distribution of word lengths |
+| `sentenceLengthDistribution()` | Distribution of sentence lengths in words |
+| `paragraphLengthDistribution()` | Distribution of paragraph lengths in words |
+| `wordFrequency()` | Word frequency map |
+| `uniqueWords()` | List of unique words |
+| `hapaxLegomena()` | Words occurring exactly once |
+| `shortWords( max = 3 )` | Unique words up to the specified length |
+| `longWords( min = 7 )` | Unique words from the specified length |
+| `shortWordRatio( max = 3 )` | Ratio of words up to the specified length |
+| `longWordRatio( min = 7 )` | Ratio of words from the specified length |
+| `honoresR()` | Honoré's R statistic |
+
+Length distributions map each length to its frequency. Word frequencies are case-insensitive and normalized to NFC. Word length is measured in graphemes; short- and long-word ratios consider all word occurrences, while the corresponding word-list methods return unique words.
+
+Numeric segments are included in word statistics.
+
 ### Syllables Metrics
 
 ### Readability Metrics
