@@ -64,4 +64,16 @@ test( 'Probe', async t => {
     strictEqual( probe( input, options ).text, input );
     strictEqual( factory( options )( input ).text, input );
   } );
+
+  await t.test( 'supports empty input', async () => {
+    const result = new Probe( '', options );
+
+    deepEqual( result.result, { text: '', paragraphs: [], sentences: [], words: [], graphemes: [] } );
+    deepEqual( result.tree(), { type: 'text', text: '', start: 0, end: 0, length: 0, children: [] } );
+
+    strictEqual( result.syllables.length, 0 );
+    strictEqual( result.stats.text.words.count, 0 );
+    strictEqual( result.stats.syllables.count, 0 );
+    strictEqual( result.duration(), 0 );
+  } );
 } );
