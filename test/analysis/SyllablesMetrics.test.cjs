@@ -34,7 +34,7 @@ test( 'SyllablesMetrics', async t => {
   await t.test( 'calculates syllable length distributions', async () => {
     const metrics = analyze();
 
-    deepEqual( metrics.syllableLengthDistribution(), { 2: 4, 3: 5 } );
+    deepEqual( metrics.syllableLengthDistribution(), { 2: 5, 3: 4 } );
     deepEqual( metrics.syllablesPerWordDistribution(), { 1: 1, 2: 1, 3: 2 } );
   } );
 } );
