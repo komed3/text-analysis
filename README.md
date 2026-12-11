@@ -250,6 +250,19 @@ class CustomSyllabifier implements ISyllabifier {
 
 A custom syllabifier can be supplied as a class or an existing instance.
 
+#### Syllabifier Resolver
+
+`resolveSyllabifier()` resolves a syllabifier identifier, class or instance to an `ISyllabifier` instance.
+
+```js
+import { resolveSyllabifier } from 'textprobe';
+
+const syllabifier = resolveSyllabifier( 'english' );
+const custom = resolveSyllabifier( CustomSyllabifier );
+```
+
+The built-in identifiers are `english` and `german`. The `SYLLABIFIER` export provides the corresponding factory functions.
+
 
 ## Tree Builder
 
