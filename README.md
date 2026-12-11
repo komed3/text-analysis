@@ -271,6 +271,31 @@ The built-in identifiers are `english` and `german`. The `SYLLABIFIER` export pr
 
 The `Tree` class builds a hierarchical tree from a `ParserResult` and optional syllable results. The resulting structure represents the relationships between paragraphs, sentences, words, syllables and graphemes.
 
+### Usage
+
+A tree can be obtained directly from a `Probe` instance:
+
+```ts
+import { Probe } from 'textprobe';
+
+const analysis = new Probe( 'Hello world!' );
+const tree = analysis.tree();
+
+console.log( tree );
+```
+
+Alternatively, the `Tree` class can be used with an existing parser result and syllable iterator:
+
+```ts
+import { TextParser, Tree, EnglishSyllabifier } from 'textprobe';
+
+const result = new TextParser().parse( 'Hello world!' );
+const syllables = new EnglishSyllabifier().each( result.words );
+const tree = new Tree( result, syllables ).root;
+```
+
+The syllable iterator is optional. If omitted, the tree is built without syllable nodes.
+
 
 ## Analysis
 
