@@ -18,4 +18,15 @@ test( 'Probe', async t => {
 
     deepEqual( syllables.map( ( { word, count } ) => [ word, count ] ), [ [ 'Hi', 1 ], [ 'Hi', 1 ] ] );
   } );
+
+  await t.test( 'exposes text and syllable metrics', async () => {
+    const { stats: { text, syllables } } = new Probe( input, options );
+
+    strictEqual( text.words.count, 2 );
+    strictEqual( text.sentences.count, 2 );
+    strictEqual( text.paragraphs.count, 2 );
+
+    strictEqual( syllables.count, 2 );
+    strictEqual( syllables.words.count, 2 );
+  } );
 } );
