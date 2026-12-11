@@ -562,6 +562,27 @@ The `duration()` method accepts the same options as `ReadingDuration.calculate()
 
 ### Convenience Functions
 
+`probe()` provides a functional alternative to constructing a `Probe` instance directly:
+
+```ts
+const analysis = probe( text, options );
+```
+
+It accepts the same inputs and options as the `Probe` constructor and returns a `Probe` instance.
+
+`factory()` creates a reusable analysis function with shared configuration:
+
+```ts
+const analyze = factory( {
+  parser: { options: { locale: 'de' } },
+  syllabifier: 'german'
+} );
+
+const analysis = analyze( text );
+```
+
+The returned function accepts an input string and creates a new `Probe` instance for each analysis. The configured options are reused across calls.
+
 
 ## Public Exports
 
