@@ -22,7 +22,26 @@ npm install textprobe
 
 ## Usage
 
+`textprobe` supports both a default export and named exports. The default export provides access to the `Probe` class and public modules; named exports allow individual imports.
+
 ### ESM
+
+```js
+import textprobe, { Probe, probe } from 'textprobe';
+
+// Default export
+const analysis = new textprobe( 'Hello world!' );
+
+// Named export
+const namedAnalysis = new Probe( 'Hello world!' );
+
+// Convenience function
+const result = probe( 'Hello world!' );
+
+console.log( analysis.stats.text.words.count );
+console.log( analysis.readability );
+console.log( analysis.tree() );
+```
 
 ### CommonJS
 
