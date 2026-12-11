@@ -519,6 +519,20 @@ The calculation adds the estimated reading time to the pauses between sentences 
 
 ## High-level API
 
+`Probe` provides the high-level interface for text analysis. Its constructor parses the input text, performs syllabification and initializes the corresponding metrics.
+
+```ts
+const analysis = new Probe( text, options );
+```
+
+The instance exposes three readonly properties and three analysis accessors:
+
+- `text`: Original input string.
+- `result`: The generated `ParserResult`, including the parsed segments.
+- `syllables`: Syllable results for the parsed words and numbers.
+- `stats`: Text and syllable metrics.
+- `readability`: Readability metrics based on the text and syllable statistics.
+
 ### Configuration
 
 ### Instance Methods
