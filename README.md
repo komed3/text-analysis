@@ -340,6 +340,41 @@ console.log( analysis.duration() );
 
 ### Text Metrics
 
+`TextMetrics` provides character, word, sentence and paragraph statistics based on the parser result.
+
+#### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `codeUnits` | `number` | Number of UTF-16 code units |
+| `characters` | `number` | Number of graphemes |
+| `letters` | `number` | Number of letters |
+| `numbers` | `number` | Number of numeric graphemes |
+| `whitespace` | `number` | Number of whitespace graphemes |
+| `punctuation` | `number` | Number of punctuation graphemes |
+| `symbols` | `number` | Number of symbol graphemes |
+| `emoji` | `number` | Number of emoji graphemes |
+| `lineBreaks` | `number` | Number of line breaks |
+| `words` | `Metric` | Word count and length statistics |
+| `sentences` | `Metric` | Sentence count and word-count statistics |
+| `paragraphs` | `Metric` | Paragraph count and word-count statistics |
+| `shortestWord` | `string` | Shortest word |
+| `longestWord` | `string` | Longest word |
+| `uppercase` | `number` | Number of uppercase letters |
+| `uppercaseRatio` | `number` | Ratio of uppercase letters to all letters |
+| `hasNumbers` | `boolean` | Whether the text contains numbers |
+
+`Metric` contains the following numeric properties:
+
+| Property | Description |
+| --- | --- |
+| `count` | Number of entries |
+| `total` | Sum of their lengths |
+| `average` | Average length |
+| `median` | Median length |
+| `min` | Minimum length |
+| `max` | Maximum length |
+
 ### Syllables Metrics
 
 ### Readability Metrics
