@@ -45,4 +45,9 @@ test( 'ReadabilityMetrics', async t => {
   await t.test( 'calculates Gunning Fog Index', async () => {
     closeTo( metrics.gunningFog(), 18 );
   } );
+
+  await t.test( 'calculates SMOG', async () => {
+    const smog = new ReadabilityMetrics( { ...text, sentences: { count: 30 } }, syllables );
+    closeTo( smog.smog(), 6.0791494911 );
+  } );
 } );
