@@ -12,4 +12,9 @@ test( 'ReadabilityMetrics', async t => {
   await t.test( 'uses the syllable word count as the word basis', async () => {
     strictEqual( metrics.words, 20 );
   } );
+
+  await t.test( 'calculates words and syllables per sentence and word', async () => {
+    strictEqual( metrics.wordsPerSentence, 5 );
+    strictEqual( metrics.syllablesPerWord, 7.5 );
+  } );
 } );
