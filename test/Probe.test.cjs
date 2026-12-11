@@ -52,4 +52,11 @@ test( 'Probe', async t => {
     strictEqual( syllable.type, 'syllable' );
     strictEqual( syllable.text, 'Hi' );
   } );
+
+  await t.test( 'calculates reading duration', async () => {
+    const result = new Probe( input, options );
+
+    strictEqual( result.duration(), 0.6 );
+    strictEqual( result.duration( { wordsPerMinute: 120, sentencePause: 2, paragraphPause: 3 } ), 6 );
+  } );
 } );
