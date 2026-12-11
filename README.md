@@ -9,3 +9,12 @@
 - **Readability metrics** – Flesch Reading Ease, Flesch-Kincaid, LIX, WSTF and other indices.
 - **Reading duration** – estimates based on reading speed and optional pauses.
 - **Custom implementations** – support for user-defined segmenters and syllabifiers.
+
+
+## Installation
+
+The package requires **Node.js 18 or later**.
+
+```bash
+npm install textprobe
+```
