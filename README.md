@@ -342,6 +342,15 @@ console.log( analysis.duration() );
 
 `TextMetrics` provides character, word, sentence and paragraph statistics based on the parser result.
 
+```js
+const result = new TextParser().parse( 'Hello world!' );
+const metrics = new TextMetrics( result );
+
+console.log( metrics.letters );
+console.log( metrics.words.count );
+console.log( metrics.honoresR() );
+```
+
 #### Properties
 
 | Property | Type | Description |
