@@ -15,4 +15,8 @@ test( 'ReadabilityMetrics', async t => {
   await t.test( 'calculates Flesch Reading Ease', async () => {
     closeTo( metrics.fleschReadingEase(), -432.74 );
   } );
+
+  await t.test( 'calculates German Flesch', async () => {
+    closeTo( metrics.fleschDE(), -263.75 );
+  } );
 } );
