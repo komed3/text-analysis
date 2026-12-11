@@ -19,4 +19,8 @@ test( 'ReadabilityMetrics', async t => {
   await t.test( 'calculates German Flesch', async () => {
     closeTo( metrics.fleschDE(), -263.75 );
   } );
+
+  await t.test( 'calculates Flesch-Kincaid Grade Level', async () => {
+    closeTo( metrics.fleschKincaid(), 74.86 );
+  } );
 } );
