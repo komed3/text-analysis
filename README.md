@@ -140,6 +140,31 @@ const parser = new TextParser( {
 
 The available locale option accepts a locale string or an array of locale strings. If omitted, the runtime's default locale is used.
 
+#### Custom Segmenters
+
+Custom segmenters implement the `ISegmenter` interface. Its `segment()` method receives the input text and returns a readonly array of `Segment` objects.
+
+```ts
+import type { ISegmenter, Segment } from 'textprobe';
+
+class CustomSegmenter implements ISegmenter {
+  public segment ( text: string ) : readonly Segment[] {
+    // Return segments with their types and positions.
+    return [];
+  }
+}
+```
+
+A custom segmenter can be supplied as a class or an existing instance:
+
+```js
+const parser = new TextParser( {
+  segmenters: {
+    word: CustomSegmenter
+  }
+} );
+```
+
 ### Syllabification
 
 
