@@ -19,6 +19,7 @@ The package requires **Node.js 18 or later**.
 npm install textprobe
 ```
 
+
 ## Usage
 
 ### ESM
