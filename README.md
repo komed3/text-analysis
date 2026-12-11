@@ -408,6 +408,15 @@ Numeric segments are included in word statistics.
 
 `SyllablesMetrics` provides statistics about syllable counts, syllable lengths and the distribution of syllables across words.
 
+```js
+const result = new TextParser().parse( 'Hello world!' );
+const syllables = new EnglishSyllabifier().each( result.words );
+const metrics = new SyllablesMetrics( syllables );
+
+console.log( metrics.count );
+console.log( metrics.monosyllabicWords() );
+```
+
 #### Properties
 
 | Property | Type | Description |
