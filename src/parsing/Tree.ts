@@ -15,7 +15,7 @@ export class Tree {
     } ) ) );
 
     const segments = [ ...paragraphs, ...sentences, ...words, ...syllableSegments, ...graphemes ]
-      .sort( ( a, b ) => a.start - b.start || b.end - a.end );
+      .sort( ( a, b ) => a.start - b.start );
 
     for ( const segment of segments ) {
       while ( nodes.length > 1 && nodes.at( -1 )!.end <= segment.start ) nodes.pop();
