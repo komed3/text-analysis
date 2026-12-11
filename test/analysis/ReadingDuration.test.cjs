@@ -10,4 +10,8 @@ test( 'ReadingDuration', async t => {
   await t.test( 'calculates duration with default options', async () => {
     strictEqual( new ReadingDuration( text ).calculate(), 120 );
   } );
+
+  await t.test( 'uses custom words per minute', async () => {
+    strictEqual( new ReadingDuration( text ).calculate( { wordsPerMinute: 100 } ), 240 );
+  } );
 } );
