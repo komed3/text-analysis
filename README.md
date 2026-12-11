@@ -269,6 +269,8 @@ The built-in identifiers are `english` and `german`. The `SYLLABIFIER` export pr
 
 ## Tree Builder
 
+The `Tree` class builds a hierarchical tree from a `ParserResult` and optional syllable results. The resulting structure represents the relationships between paragraphs, sentences, words, syllables and graphemes.
+
 
 ## Analysis
 
