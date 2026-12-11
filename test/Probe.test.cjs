@@ -29,4 +29,12 @@ test( 'Probe', async t => {
     strictEqual( syllables.count, 2 );
     strictEqual( syllables.words.count, 2 );
   } );
+
+  await t.test( 'exposes readability metrics', async () => {
+    const { readability } = new Probe( input, options );
+
+    strictEqual( typeof readability.fleschReadingEase, 'function' );
+    strictEqual( typeof readability.lix, 'function' );
+    strictEqual( typeof readability.smog, 'function' );
+  } );
 } );
