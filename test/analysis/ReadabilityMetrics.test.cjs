@@ -27,4 +27,10 @@ test( 'ReadabilityMetrics', async t => {
   await t.test( 'calculates LIX', async () => {
     closeTo( metrics.lix(), 35 );
   } );
+
+  await t.test( 'calculates all WSTF values', async () => {
+    const expected = [ 13.3685, 12.955, 11.6901, 10.611 ];
+
+    metrics.wstf().forEach( ( value, i ) => closeTo( value, expected[ i ] ) );
+  } );
 } );
