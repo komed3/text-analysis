@@ -94,6 +94,35 @@ console.log( result.words );
 
 ### Segmentation
 
+Each segment is represented by a `Segment` object:
+
+| Property | Description |
+| --- | --- |
+| `type` | Segment type (`SegmentType`) |
+| `text` | Original segment text |
+| `start` | Start position in the input text |
+| `end` | End position in the input text |
+| `length` | Segment length |
+| `wordLike` | Optional flag indicating word-like segments |
+
+`SegmentType` distinguishes the following types:
+
+- `paragraph`, `sentence`, `word`, `number`
+- `punctuation`, `whitespace`, `symbol`, `emoji`
+- `mark`, `format`, `control`
+- `private`, `surrogate`, `unassigned`, `other`
+
+The built-in segmenters are:
+
+| Segmenter | Identifier | Description |
+| --- | --- | --- |
+| `ParagraphSegmenter` | `paragraph` | Splits text at blank lines while preserving single line breaks. |
+| `SentenceSegmenter` | `sentence` | Splits text into sentences, retaining following whitespace. |
+| `WordSegmenter` | `word` | Identifies words, numbers, punctuation and whitespace. |
+| `GraphemeSegmenter` | `grapheme` | Splits text into Unicode grapheme clusters. |
+
+The sentence, word and grapheme segmenters use `Intl.Segmenter` and accept locale options. The paragraph segmenter uses its own line-break detection.
+
 ### Syllabification
 
 
