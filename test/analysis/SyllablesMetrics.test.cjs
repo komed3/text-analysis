@@ -19,9 +19,9 @@ test( 'SyllablesMetrics', async t => {
     const metrics = analyze();
 
     strictEqual( metrics.count, 9 );
-    strictEqual( metrics.total, 25 );
-    strictEqual( metrics.average, 25 / 9 );
-    strictEqual( metrics.median, 3 );
+    strictEqual( metrics.total, 22 );
+    strictEqual( metrics.average, 22 / 9 );
+    strictEqual( metrics.median, 2 );
     strictEqual( metrics.min, 2 );
     strictEqual( metrics.max, 3 );
 
