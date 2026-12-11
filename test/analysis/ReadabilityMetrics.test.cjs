@@ -37,4 +37,8 @@ test( 'ReadabilityMetrics', async t => {
   await t.test( 'calculates Automated Readability Index', async () => {
     closeTo( metrics.ari(), 5.7975 );
   } );
+
+  await t.test( 'calculates Coleman-Liau Index', async () => {
+    closeTo( metrics.colemanLiau(), 7.68 );
+  } );
 } );
