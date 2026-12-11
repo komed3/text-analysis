@@ -23,3 +23,7 @@ require( './analysis/ReadabilityMetrics.test.cjs' );
 require( './analysis/ReadingDuration.test.cjs' );
 require( './analysis/SyllablesMetrics.test.cjs' );
 require( './analysis/TextMetrics.test.cjs' );
+
+// --- public API ---
+
+require( './Probe.test.cjs' );
