@@ -1,4 +1,4 @@
-const { strictEqual } = require( 'node:assert/strict' );
+const { deepEqual, strictEqual } = require( 'node:assert/strict' );
 const test = require( 'node:test' );
 
 
@@ -53,5 +53,22 @@ test( 'ReadabilityMetrics', async t => {
 
   await t.test( 'returns zero for SMOG texts below 30 sentences', async () => {
     strictEqual( metrics.smog(), 0 );
+  } );
+
+  await t.test( 'returns zero values for empty input', async () => {
+    const empty = new ReadabilityMetrics(
+      { letters: 0, numbers: 0, sentences: { count: 0 }, longWordRatio: () => 0 },
+      { count: 0, words: { count: 0 }, monosyllabicWords: () => 0, polysyllabicWords: () => 0 }
+    );
+
+    strictEqual( empty.fleschReadingEase(), 0 );
+    strictEqual( empty.fleschDE(), 0 );
+    strictEqual( empty.fleschKincaid(), 0 );
+    strictEqual( empty.lix(), 0 );
+    deepEqual( empty.wstf(), [ 0, 0, 0, 0 ] );
+    strictEqual( empty.ari(), 0 );
+    strictEqual( empty.colemanLiau(), 0 );
+    strictEqual( empty.gunningFog(), 0 );
+    strictEqual( empty.smog(), 0 );
   } );
 } );
