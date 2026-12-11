@@ -46,4 +46,26 @@ test( 'SyllablesMetrics', async t => {
     strictEqual( metrics.polysyllabicWords( 2 ), 3 );
     strictEqual( metrics.polysyllabicWords( 3 ), 2 );
   } );
+
+  await t.test( 'returns zero values for empty input', async () => {
+    const metrics = new SyllablesMetrics( [] );
+
+    strictEqual( metrics.count, 0 );
+    strictEqual( metrics.total, 0 );
+    strictEqual( metrics.average, 0 );
+    strictEqual( metrics.median, 0 );
+    strictEqual( metrics.min, 0 );
+    strictEqual( metrics.max, 0 );
+
+    deepEqual( metrics.words, { count: 0, total: 0, average: 0, median: 0, min: 0, max: 0 } );
+
+    strictEqual( metrics.shortestSyllable, '' );
+    strictEqual( metrics.longestSyllable, '' );
+
+    deepEqual( metrics.syllableLengthDistribution(), {} );
+    deepEqual( metrics.syllablesPerWordDistribution(), {} );
+
+    strictEqual( metrics.monosyllabicWords(), 0 );
+    strictEqual( metrics.polysyllabicWords(), 0 );
+  } );
 } );
