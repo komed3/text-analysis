@@ -123,6 +123,23 @@ The built-in segmenters are:
 
 The sentence, word and grapheme segmenters use `Intl.Segmenter` and accept locale options. The paragraph segmenter uses its own line-break detection.
 
+#### Options
+
+`ParserOptions` allows individual segmenters to be replaced and a locale to be specified for the built-in segmenters.
+
+```js
+class MyParaphaphSegmenter { ... }
+
+const parser = new TextParser( {
+  options: { locale: 'de' },
+  segmenters: {
+    paragraph: MyParaphaphSegmenter
+  }
+} );
+```
+
+The available locale option accepts a locale string or an array of locale strings. If omitted, the runtime's default locale is used.
+
 ### Syllabification
 
 
