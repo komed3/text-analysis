@@ -1,9 +1,9 @@
-import type { Distribution, ISyllablesMetrics, Metric } from '../types/analysis';
+import type { Distribution, ISyllableMetrics, Metric } from '../types/analysis';
 import type { SyllableIterator } from '../types/syllables';
 import { getDistribution, getMetric } from './utils';
 
 
-export class SyllablesMetrics implements ISyllablesMetrics {
+export class SyllableMetrics implements ISyllableMetrics {
   private readonly lengths: readonly number[];
   private readonly wordLengths: readonly number[];
 
