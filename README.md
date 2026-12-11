@@ -327,6 +327,17 @@ The tree and its child collections are exposed as readonly structures.
 
 ## Analysis
 
+The `Probe` class provides access to text and syllable statistics through its `stats` property. Readability metrics are available through `readability`, while reading duration can be calculated using `duration()`.
+
+```ts
+const analysis = new Probe( 'Hello world!' );
+
+console.log( analysis.stats.text );
+console.log( analysis.stats.syllables );
+console.log( analysis.readability );
+console.log( analysis.duration() );
+```
+
 ### Text Metrics
 
 ### Syllables Metrics
